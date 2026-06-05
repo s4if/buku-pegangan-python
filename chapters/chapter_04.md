@@ -8,7 +8,7 @@ Python memiliki filosofi utama: **fokus pada kejelasan kode**. Bahasa ini diranc
 
 Python pertama kali diciptakan oleh **Guido van Rossum** pada akhir tahun 1980-an di Centrum Wiskunde & Informatica (CWI), Belanda. Nama "Python" bukan berasal dari ular, melainkan terinspirasi dari acara komedi Inggris **“Monty Python's Flying Circus”**.
 
-Rilis resmi pertama Python terjadi pada tahun **1991**. Sejak itu Python terus berkembang dengan komunitas yang sangat aktif. Saat ini, versi terbaru Python yang stabil adalah **Python 3.x** (per Agustus 2025, versi stabil terbaru adalah **Python 3.13**). Versi Python 2 sudah **tidak lagi didukung (end of life)** sejak Januari 2020.
+Rilis resmi pertama Python terjadi pada tahun **1991**. Sejak itu Python terus berkembang dengan komunitas yang sangat aktif. Saat ini, versi terbaru Python yang stabil adalah **Python 3.x** (selalu gunakan versi terbaru yang tersedia di [python.org](https://www.python.org/downloads/)). Versi Python 2 sudah **tidak lagi didukung (end of life)** sejak Januari 2020.
 
 ## Tujuan dan Filosofi Python
 
@@ -81,7 +81,7 @@ Dalam pembelajaran dan praktikum pemrograman dasar, **Python 3** selalu digunaka
 Untuk menggunakan Python, kita perlu menginstal **Python Runtime**.
 
 * **Windows:**
-  Python dapat diunduh dari [python.org](https://www.python.org/downloads/) dan dipasang langsung.
+  Python dapat diunduh dari [python.org](https://www.python.org/downloads/) dan dipasang langsung. **Centang opsi "Add Python to PATH"** saat instalasi agar Python bisa dijalankan dari Command Prompt.
 
 * **Linux & macOS:**
   Umumnya Python sudah tersedia bawaan, namun bisa diperbarui melalui package manager.
@@ -100,6 +100,45 @@ atau
 ```bash
 python3
 ```
+
+### pip: Pengelola Paket Python
+
+Python memiliki alat bawaan bernama **pip** (_Package Installer for Python_) yang digunakan untuk menginstal library atau modul tambahan dari internet. pip biasanya sudah terpasang otomatis saat instalasi Python.
+
+Untuk mengecek apakah pip tersedia, jalankan:
+
+```bash
+pip --version
+```
+
+Contoh menginstal library dengan pip:
+
+```bash
+pip install requests
+```
+
+### Virtual Environment (venv)
+
+Saat mengerjakan banyak proyek Python, tiap proyek bisa jadi membutuhkan library dengan versi berbeda. **Virtual environment** adalah lingkungan Python terisolasi yang mencegah konflik antar proyek.
+
+Membuat virtual environment:
+
+```bash
+python -m venv nama_proyek
+```
+
+Mengaktifkannya:
+
+* **Windows:**
+  ```bash
+  nama_proyek\Scripts\activate
+  ```
+* **Linux/macOS:**
+  ```bash
+  source nama_proyek/bin/activate
+  ```
+
+Setelah aktif, semua library yang diinstal dengan pip hanya berlaku di lingkungan tersebut.
 
 ## Contoh Program Sederhana
 

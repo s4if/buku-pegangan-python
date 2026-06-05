@@ -454,6 +454,71 @@ print("10 % 5 =", kalkulator('%', 10, 5))  # Operasi tidak valid
 10 % 5 = Error: Operasi tidak valid
 ```
 
+## Studi Kasus: Memproses Data dari Sumber Eksternal
+
+Di dunia nyata, fungsi sering digunakan untuk memproses data yang berasal dari luar program — seperti file, API, atau database. Mari kita lihat contoh fungsi yang memproses daftar data (simulasi data yang nantinya bisa berasal dari file JSON atau CSV):
+
+```python
+# Data pengguna (simulasi data yang dibaca dari file/API)
+data_pengguna = [
+    {"nama": "Budi", "usia": 17, "kota": "Jakarta"},
+    {"nama": "Siti", "usia": 16, "kota": "Bandung"},
+    {"nama": "Andi", "usia": 18, "kota": "Surabaya"},
+    {"nama": "Dewi", "usia": 15, "kota": "Jakarta"},
+    {"nama": "Eko", "usia": 17, "kota": "Bandung"},
+]
+
+def filter_berdasarkan_kota(data, kota_target):
+    """Menyaring data pengguna berdasarkan kota"""
+    hasil = []
+    for item in data:
+        if item["kota"] == kota_target:
+            hasil.append(item)
+    return hasil
+
+def hitung_rata_rata_usia(data):
+    """Menghitung rata-rata usia dari data yang diberikan"""
+    if len(data) == 0:
+        return 0
+    total = 0
+    for item in data:
+        total += item["usia"]
+    return total / len(data)
+
+def ringkasan(data, nama_dataset):
+    """Menampilkan ringkasan data"""
+    print(f"\\n=== Ringkasan {nama_dataset} ===")
+    print(f"Jumlah data: {len(data)}")
+    print(f"Rata-rata usia: {hitung_rata_rata_usia(data):.1f} tahun")
+
+# Menggunakan fungsi-fungsi di atas
+ringkasan(data_pengguna, "Semua Pengguna")
+
+warga_jakarta = filter_berdasarkan_kota(data_pengguna, "Jakarta")
+ringkasan(warga_jakarta, "Warga Jakarta")
+
+warga_bandung = filter_berdasarkan_kota(data_pengguna, "Bandung")
+ringkasan(warga_bandung, "Warga Bandung")
+```
+
+**Output:**
+
+```text
+=== Ringkasan Semua Pengguna ===
+Jumlah data: 5
+Rata-rata usia: 16.6 tahun
+
+=== Ringkasan Warga Jakarta ===
+Jumlah data: 2
+Rata-rata usia: 16.0 tahun
+
+=== Ringkasan Warga Bandung ===
+Jumlah data: 2
+Rata-rata usia: 16.5 tahun
+```
+
+Pola pemrosesan data seperti ini sangat umum — Anda membaca data mentah, menyaring, menghitung, dan menampilkan ringkasan. Di bab-bab selanjutnya, kita akan mengganti data simulasi ini dengan data asli dari file, API, atau hasil scraping web.
+
 ## Kesimpulan
 
 Fungsi adalah blok bangunan fundamental dalam pemrograman Python yang memungkinkan:

@@ -1,481 +1,359 @@
-# Pemrograman Berbasis Objek di Python
+# Integrasi Fungsi, Struktur Data, dan File I/O dalam Python
 
 ## Pendahuluan
 
-Dalam pengembangan perangkat lunak, terdapat berbagai paradigma pemrograman yang membantu developer dalam menyusun kode secara efektif. Salah satu paradigma yang paling populer dan powerful adalah **Pemrograman Berbasis Objek** (Object-Oriented Programming/OOP). Python sebagai bahasa pemrograman modern mendukung penuh paradigma ini, memungkinkan developer untuk membuat kode yang terstruktur, mudah dikelola, dan dapat digunakan kembali.
+Pada bab ini, kita akan melihat bagaimana sebuah program dapat berkembang dari skrip sederhana menjadi tool yang terstruktur dan mudah dikembangkan. Proses ini disebut **refactoring** (merapikan kode tanpa mengubah fungsionalitas) dan **evolusi kode**.
 
-Sebelum membahas OOP, mari kita review pendekatan tradisional yang biasa digunakan yaitu **pemrograman prosedural/fungsional**. Dalam paradigma ini, program dibangun dari fungsi-fungsi yang mengolah data. Konsep DRY (Don't Repeat Yourself) diterapkan dengan membuat fungsi untuk menghindari duplikasi kode.
+Kita akan membangun sebuah **File Organizer** — tool CLI yang mengorganisir file-file di sebuah folder berdasarkan jenisnya. Ini adalah kasus nyata yang sering dibutuhkan: memisahkan gambar, dokumen, video, dan file lainnya ke dalam subfolder masing-masing.
 
-Contoh program sederhana pertarungan monster dengan pendekatan prosedural:
+Melalui proses ini, kamu akan melihat bagaimana fungsi, struktur kontrol, struktur data, dan file I/O terintegrasi dalam satu program nyata.
 
-```python
-from random import randint
-from time import sleep
+## Langkah 1: Versi Dasar File Organizer
 
-monster1 = { 'nama':'orc', 'hp':300, 'dmg':35}
-monster2 = { 'nama':'skeleton', 'hp':250, 'dmg':40}
+**Tujuan:** Membuat skrip sederhana yang memindahkan file berdasarkan ekstensi.
 
-def serang(monster, musuh):
-    real_dmg = randint(-15,15) + monster['dmg']
-    musuh['hp'] -= real_dmg
-    print(f"\n{monster['nama']} menyerang {musuh['nama']} dengan damage {real_dmg}\n")
-    sleep(1)
-
-print("Game {} vs {} dimulai!".format(monster1['nama'], monster2['nama']))
-
-while True:
-    serang(monster1, monster2)
-    serang(monster2, monster1)
-    
-    print(">> {} HP :  {}".format(monster1['nama'], monster1['hp']))
-    print(">> {} HP :  {}".format(monster2['nama'], monster2['hp']))
-    sleep(1)
-    
-    if monster1['hp'] <= 0 or monster2['hp'] <= 0: 
-        if monster1['hp'] < monster2['hp']:
-            print("{} Menang!".format(monster2['nama']))
-            break
-        elif monster2['hp'] < monster1['hp']:
-            print("{} Menang!".format(monster1['nama']))
-            break
-        else:
-            print("Imbang")
-            break
-```
-
-Program di atas sudah menerapkan konsep DRY dengan baik, namun memiliki kelemahan fundamental: **data dan fungsi terpisah**. Dictionary monster hanya menyimpan data, sedangkan fungsi serang berdiri sendiri. Pada program kecil, pendekatan ini masih dapat dikelola, tetapi ketika program semakin kompleks, pengelolaan data dan fungsi menjadi semakin sulit.
-
-## Konsep Dasar OOP
-
-Object-Oriented Programming (OOP) adalah paradigma pemrograman yang memandang program sebagai kumpulan objek yang berinteraksi. Setiap objek memiliki karakteristik (property) dan perilaku (method). Pendekatan ini lebih alami karena merepresentasikan dunia nyata di mana segala sesuatu adalah objek dengan sifat dan kemampuan tertentu.
-
-### Kelas dan Objek
-
-**Kelas** adalah blueprint atau cetakan untuk membuat objek. **Objek** adalah instance (perwujudan) dari kelas. Analoginya, kelas adalah resep kue, sedangkan objek adalah kue yang dibuat dari resep tersebut.
-
-Mari kita lihat contoh implementasi OOP untuk program pertarungan monster:
+**Kode:**
 
 ```python
-from random import randint
-from time import sleep
+import os
+import shutil
+from pathlib import Path
 
-class Monster():
-    def __init__(self, nama, hp, dmg):
-        self.nama = nama  # properti nama
-        self.hp = hp      # properti health points
-        self.dmg = dmg    # properti damage
-    
-    def serang(self, musuh):
-        actual_dmg = (self.dmg + randint(-15, 15))
-        musuh.hp = musuh.hp - actual_dmg
-        print("{} menyerang {} dengan damage {}"
-              .format(self.nama, musuh.nama, actual_dmg))
+# Folder target
+folder = Path("downloads")
+folder.mkdir(exist_ok=True)
 
-# Membuat objek dari kelas Monster
-monster1 = Monster("Orc", 200, 30)
-monster2 = Monster("Skeleton", 180, 35)
+# Kategori file
+ekstensi_gambar = ['.jpg', '.jpeg', '.png', '.gif', '.bmp']
+ekstensi_dokumen = ['.pdf', '.doc', '.docx', '.txt', '.xlsx']
+ekstensi_video = ['.mp4', '.mkv', '.avi', '.mov']
 
-# Memulai pertarungan
-while True:
-    monster1.serang(monster2)
-    sleep(0.5)
-    monster2.serang(monster1)
-    sleep(0.5)
-    
-    print(">> {} HP :  {}".format(monster1.nama, monster1.hp))
-    print(">> {} HP :  {}".format(monster2.nama, monster2.hp))
-    sleep(0.5)
-    
-    if monster1.hp <= 0 or monster2.hp <= 0:
-        if monster1.hp == monster2.hp: 
-            print("Imbang")
-        elif monster1.hp > monster2.hp: 
-            print("{} Menang!".format(monster1.nama))
-        else: 
-            print("{} Menang!".format(monster2.nama))
-        break
-```
-
-### Method Khusus \_\_init\_\_
-
-Method `__init__` adalah method khusus yang otomatis dipanggil ketika objek dibuat dari kelas. Method ini digunakan untuk menginisialisasi properti objek. Parameter `self` merujuk pada objek itu sendiri, mirip dengan kata kunci `this` di bahasa pemrograman lain.
-
-### Properti dan Method
-
-**Properti** adalah variabel yang dimiliki objek, menyimpan data atau state objek tersebut. **Method** adalah fungsi yang dimiliki objek, mendefinisikan perilaku atau aksi yang dapat dilakukan objek.
-
-Dalam contoh di atas, `nama`, `hp`, dan `dmg` adalah properti, sedangkan `serang` adalah method. Perhatikan bagaimana data dan fungsi yang terkait sekarang disatukan dalam satu entitas (objek), membuat kode lebih terorganisir dan mudah dipahami.
-
-## Karakteristik OOP
-
-OOP memiliki tiga karakteristik utama yang membuatnya powerful: Inheritance (Pewarisan), Polymorphism (Polimorfisme), dan Abstraction (Abstraksi).
-
-### Inheritance (Pewarisan)
-
-Inheritance memungkinkan kita membuat kelas baru yang mewarisi properti dan method dari kelas yang sudah ada. Kelas yang diwarisi disebut kelas induk (parent class), sedangkan kelas yang mewarisi disebut kelas anak (child class).
-
-Mari kita lihat contoh implementasi inheritance:
-
-```python
-from random import randint
-from time import sleep
-
-class Monster():
-    def __init__(self, nama, hp, dmg):
-        self.nama = nama
-        self.hp = hp
-        self.dmg = dmg
-    
-    def serang(self, musuh):
-        actual_dmg = (self.dmg + randint(-15, 15))
-        musuh.hp = musuh.hp - actual_dmg
-        print("{} menyerang {} dengan damage {}"
-              .format(self.nama, musuh.nama, actual_dmg))
-
-class Wisp(Monster):  # Wisp mewarisi dari Monster
-    def fireball(self, musuh):
-        musuh.hp = musuh.hp - 40
-        print("{} melemparkan bola api ke {} dengan damage 40"
-              .format(self.nama, musuh.nama))
-
-# Membuat objek
-monster1 = Monster("Orc", 200, 30)
-monster2 = Wisp("Will o Wisp", 180, 15)  # Wisp memiliki semua properti dan method Monster
-
-while True:
-    monster1.serang(monster2)
-    sleep(0.5)
-    monster2.serang(monster1)  # Method warisan dari Monster
-    monster2.fireball(monster1)  # Method khusus Wisp
-    sleep(0.5)
-    
-    print(">> {} HP :  {}".format(monster1.nama, monster1.hp))
-    print(">> {} HP :  {}".format(monster2.nama, monster2.hp))
-    sleep(0.5)
-    
-    if monster1.hp <= 0 or monster2.hp <= 0:
-        if monster1.hp == monster2.hp: 
-            print("Imbang")
-        elif monster1.hp > monster2.hp: 
-            print("{} Menang!".format(monster1.nama))
-        else: 
-            print("{} Menang!".format(monster2.nama))
-        break
-```
-
-Dalam contoh di atas, kelas `Wisp` mewarisi semua properti dan method dari kelas `Monster`, tetapi juga memiliki method tambahan `fireball`. Ini adalah contoh bagaimana inheritance mempromosikan reuseability tanpa harus menulis ulang kode.
-
-### Polymorphism (Polimorfisme)
-
-Polymorphism memungkinkan objek dari kelas yang berbeda merespon method dengan nama yang sama secara berbeda. Dalam Python, polymorphism dicapai dengan mendefinisikan ulang method di kelas anak.
-
-Contoh polymorphism:
-
-```python
-from random import randint
-from time import sleep
-
-class Monster():
-    def __init__(self, nama, hp, dmg):
-        self.nama = nama
-        self.hp = hp
-        self.dmg = dmg
-    
-    def serang(self, musuh):
-        actual_dmg = (self.dmg + randint(-15, 15))
-        musuh.hp = musuh.hp - actual_dmg
-        print("{} menyerang {} dengan damage {}"
-              .format(self.nama, musuh.nama, actual_dmg))
-
-class Ghoul(Monster):
-    def serang(self, musuh):  # Mendefinisikan ulang method serang
-        actual_dmg = (self.dmg + randint(-15, 15))
-        musuh.hp = musuh.hp - actual_dmg
-        self.hp = self.hp + actual_dmg // 4  # Lifesteal: menyembuh 25% damage
-        print("{} menyerang {} dengan damage {}, dan lifesteal {} poin"
-              .format(self.nama, musuh.nama, actual_dmg, (actual_dmg // 4)))
-
-monster1 = Monster("Orc", 200, 30)
-monster2 = Ghoul("Ghoul", 180, 35)
-
-while True:
-    monster1.serang(monster2)  # Memanggil method serang dari Monster
-    sleep(0.5)
-    monster2.serang(monster1)  # Memanggil method serang dari Ghoul (polymorphism)
-    sleep(0.5)
-    
-    print(">> {} HP :  {}".format(monster1.nama, monster1.hp))
-    print(">> {} HP :  {}".format(monster2.nama, monster2.hp))
-    sleep(0.5)
-    
-    if monster1.hp <= 0 or monster2.hp <= 0:
-        if monster1.hp == monster2.hp: 
-            print("Imbang")
-        elif monster1.hp > monster2.hp: 
-            print("{} Menang!".format(monster1.nama))
-        else: 
-            print("{} Menang!".format(monster2.nama))
-        break
-```
-
-Pada contoh di atas, baik `Monster` maupun `Ghoul` memiliki method `serang`, tetapi implementasinya berbeda. Ghoul memiliki kemampuan lifesteal yang tidak dimiliki Monster biasa. Inilah yang disebut polymorphism: method dengan nama sama tetapi perilaku berbeda.
-
-### Abstraction (Abstraksi)
-
-Abstraction adalah konsep menyembunyikan detail implementasi dan hanya menampilkan fungsionalitas esensial. Dalam Python, abstraction dapat dicapai menggunakan abstract base classes (ABC) dari modul `abc`.
-
-Contoh abstraction:
-
-```python
-from random import randint
-from time import sleep
-from abc import ABC, abstractmethod
-
-class Monster(ABC):  # Kelas abstrak
-    @abstractmethod
-    def __init__(self, nama):
-        pass
-
-    @abstractmethod
-    def serang(self, musuh):  # Method abstrak
-        pass
-
-class Orc(Monster):
-    def __init__(self, nama):
-        self.nama = nama
-        self.hp, self.dmg = 200, 30
+# Proses setiap file
+for item in folder.iterdir():
+    if item.is_file():
+        ekstensi = item.suffix.lower()
         
-    def serang(self, musuh):
-        actual_dmg = (self.dmg + randint(-15, 15))
-        musuh.hp = musuh.hp - actual_dmg
-        print("{} menyerang {} dengan damage {}"
-              .format(self.nama, musuh.nama, actual_dmg))
+        if ekstensi in ekstensi_gambar:
+            target = folder / "gambar"
+            target.mkdir(exist_ok=True)
+            shutil.move(str(item), str(target / item.name))
+            print(f"  [GAMBAR] {item.name}")
+            
+        elif ekstensi in ekstensi_dokumen:
+            target = folder / "dokumen"
+            target.mkdir(exist_ok=True)
+            shutil.move(str(item), str(target / item.name))
+            print(f"  [DOKUMEN] {item.name}")
+            
+        elif ekstensi in ekstensi_video:
+            target = folder / "video"
+            target.mkdir(exist_ok=True)
+            shutil.move(str(item), str(target / item.name))
+            print(f"  [VIDEO] {item.name}")
+            
+        else:
+            target = folder / "lainnya"
+            target.mkdir(exist_ok=True)
+            shutil.move(str(item), str(target / item.name))
+            print(f"  [LAINNYA] {item.name}")
 
-class Ghoul(Monster):
-    def __init__(self, nama):
-        self.nama = nama
-        self.hp, self.dmg = 150, 35
-
-    def serang(self, musuh):
-        actual_dmg = (self.dmg + randint(-15, 15))
-        musuh.hp = musuh.hp - actual_dmg
-        self.hp = self.hp + actual_dmg // 4
-        print("{} menyerang {} dengan damage {}, dan lifesteal {} poin"
-              .format(self.nama, musuh.nama, actual_dmg, (actual_dmg // 4)))
-
-# monster0 = Monster("Monster")  # Error: tidak bisa instansiasi kelas abstrak
-monster1 = Orc("Orc")
-monster2 = Ghoul("Ghoul")
-
-# Kode lain sama seperti sebelumnya
+print("\\nOrganisasi selesai!")
 ```
 
-Kelas abstrak `Monster` mendefinisikan struktur dasar yang harus diikuti oleh semua kelas turunannya. Setiap kelas turunan harus mengimplementasikan method `__init__` dan `serang`. Ini memastikan konsistensi antarmuka (nama method dan parameter sama) meskipun implementasi bisa berbeda.
+**Penjelasan:**
 
-## Pengembangan Program Pertarungan Monster
+Kode di atas berfungsi, tapi memiliki beberapa masalah:
+1. **Duplikasi kode** — logika pemindahan file ditulis berulang untuk tiap kategori
+2. **Sulit menambah kategori baru** — harus menambah blok `elif` baru
+3. **Kategori hard-coded** — ekstensi ditulis langsung di kode
 
-Mari kita kembangkan program pertarungan monster dengan memanfaatkan semua konsep OOP yang telah dipelajari:
+Mari kita rapikan.
+
+## Langkah 2: Refactoring dengan Fungsi
+
+**Tujuan:** Memecah kode menjadi fungsi-fungsi yang jelas tanggung jawabnya.
+
+**Kode:**
 
 ```python
-from random import randint
-from time import sleep
-from abc import ABC, abstractmethod
+import shutil
+from pathlib import Path
 
-class Monster(ABC):
-    @abstractmethod
-    def __init__(self, nama):
-        pass
+# Kategori file (sekarang dalam bentuk dictionary)
+KATEGORI = {
+    "gambar": ['.jpg', '.jpeg', '.png', '.gif', '.bmp'],
+    "dokumen": ['.pdf', '.doc', '.docx', '.txt', '.xlsx', '.pptx'],
+    "video": ['.mp4', '.mkv', '.avi', '.mov'],
+    "musik": ['.mp3', '.wav', '.flac', '.aac'],
+    "coding": ['.py', '.js', '.html', '.css', '.json', '.csv'],
+}
 
-    @abstractmethod
-    def serang(self, musuh):
-        pass
+def dapatkan_kategori(ekstensi):
+    """Mencari kategori berdasarkan ekstensi file"""
+    for kategori, ekstensi_list in KATEGORI.items():
+        if ekstensi in ekstensi_list:
+            return kategori
+    return "lainnya"
 
-class Orc(Monster):
-    def __init__(self, nama):
-        self.nama = nama
-        self.hp, self.dmg = 200, 30
-        
-    def serang(self, musuh):
-        actual_dmg = (self.dmg + randint(-15, 15))
-        musuh.hp = musuh.hp - actual_dmg
-        print("{} menyerang {} dengan damage {}"
-              .format(self.nama, musuh.nama, actual_dmg))
+def pindahkan_file(file_path, folder_tujuan, kategori):
+    """Memindahkan file ke folder kategori-nya"""
+    target_folder = folder_tujuan / kategori
+    target_folder.mkdir(exist_ok=True)
+    shutil.move(str(file_path), str(target_folder / file_path.name))
+    return kategori
 
-class Ghoul(Monster):
-    def __init__(self, nama):
-        self.nama = nama
-        self.hp, self.dmg = 150, 35
-
-    def serang(self, musuh):
-        actual_dmg = (self.dmg + randint(-15, 15))
-        musuh.hp = musuh.hp - actual_dmg
-        self.hp = self.hp + actual_dmg // 4
-        print("{} menyerang {} dengan damage {}, dan lifesteal {} poin"
-              .format(self.nama, musuh.nama, actual_dmg, (actual_dmg // 4)))
-
-def pilih_monster(id):
-    print(f'\nSilahkan pilih monster ke-{id}')
-    nama = input('Masukkan Nama Monster : ')
-    print('Silahkan pilih tipe monster')
-    print('1 -> Orc (HP:200, DMG:30)')
-    print('2 -> Ghoul (HP:150, DMG:35, Lifesteal:25%)')
+def organisasi_folder(folder_path):
+    """Mengorganisir semua file dalam folder"""
+    folder = Path(folder_path)
     
-    tipe = int(input('Silahkan Pilih: '))
+    if not folder.exists():
+        print(f"Error: Folder '{folder_path}' tidak ditemukan.")
+        return
     
-    if tipe == 1:
-        return Orc(nama)
-    elif tipe == 2:
-        return Ghoul(nama)
-    else:
-        print("Pilihan tidak valid, menggunakan Orc secara default")
-        return Orc(nama)
+    statistik = {}
+    total = 0
+    
+    for item in folder.iterdir():
+        if item.is_file():
+            ekstensi = item.suffix.lower()
+            kategori = dapatkan_kategori(ekstensi)
+            pindahkan_file(item, folder, kategori)
+            
+            statistik[kategori] = statistik.get(kategori, 0) + 1
+            total += 1
+    
+    return statistik, total
 
-# Program utama
-print("=== GAME PERTARUNGAN MONSTER ===")
-monster1 = pilih_monster(1)
-monster2 = pilih_monster(2)
+def tampilkan_laporan(statistik, total):
+    """Menampilkan laporan hasil organisasi"""
+    print("\\n=== LAPORAN ORGANISASI FILE ===")
+    print(f"Total file diproses: {total}")
+    print("-" * 30)
+    for kategori, jumlah in sorted(statistik.items()):
+        print(f"  {kategori:12} : {jumlah:3} file")
+    print("=" * 35)
 
-print(f"\nPertarungan {monster1.nama} ({monster1.__class__.__name__})", end=" ")
-print(f"vs {monster2.nama} ({monster2.__class__.__name__}) dimulai!")
+# Main
+def main():
+    folder_target = input("Masukkan path folder: ").strip()
+    hasil = organisasi_folder(folder_target)
+    
+    if hasil:
+        statistik, total = hasil
+        tampilkan_laporan(statistik, total)
+        print("\\nOrganisasi selesai!")
 
-round = 1
-while True:
-    print(f"\n=== ROUND {round} ===")
-    monster1.serang(monster2)
-    sleep(1)
-    monster2.serang(monster1)
-    sleep(1)
-    
-    print("\nStatus setelah serangan:")
-    print(">> {} HP :  {}".format(monster1.nama, max(0, monster1.hp)))
-    print(">> {} HP :  {}".format(monster2.nama, max(0, monster2.hp)))
-    sleep(1)
-    
-    if monster1.hp <= 0 or monster2.hp <= 0:
-        print("\n=== HASIL AKHIR ===")
-        if monster1.hp <= 0 and monster2.hp <= 0:
-            print("KEDUA MONSTER KO! Pertarungan imbang!")
-        elif monster1.hp <= 0:
-            print("{} KO! {} Menang!".format(monster1.nama, monster2.nama))
-        else:
-            print("{} KO! {} Menang!".format(monster2.nama, monster1.nama))
-        break
-    
-    round += 1
+if __name__ == "__main__":
+    main()
 ```
 
-**Contoh Output:**
+**Penjelasan 'Bagaimana' dan 'Mengapa':**
+
+- **Fungsi `dapatkan_kategori`**: Bertugas satu hal — menerjemahkan ekstensi ke nama kategori. Menggunakan dictionary `KATEGORI` yang mudah diperluas.
+- **Fungsi `pindahkan_file`**: Bertanggung jawab memindahkan satu file. Menerima parameter sehingga bisa digunakan ulang.
+- **Fungsi `organisasi_folder`**: Mengatur alur utama — iterasi file, cek kategori, pindahkan, catat statistik. Hasilnya dikembalikan sebagai data, bukan langsung dicetak.
+- **Fungsi `tampilkan_laporan`**: Memisahkan logika tampilan dari logika pemrosesan.
+- **Prinsip DRY**: Tidak ada lagi kode `shutil.move` yang berulang-ulang.
+
+**Output yang diharapkan:**
 
 ```text
-=== GAME PERTARUNGAN MONSTER ===
+Masukkan path folder: downloads
 
-Silahkan pilih monster ke-1
-Masukkan Nama Monster : Orki
-Silahkan pilih tipe monster
-1 -> Orc (HP:200, DMG:30)
-2 -> Ghoul (HP:150, DMG:35, Lifesteal:25%)
-Silahkan Pilih: 1
+=== LAPORAN ORGANISASI FILE ===
+Total file diproses: 15
+------------------------------
+  coding       :   3 file
+  dokumen      :   5 file
+  gambar       :   4 file
+  lainnya      :   1 file
+  video        :   2 file
+===================================
 
-Silahkan pilih monster ke-2
-Masukkan Nama Monster : Gogol
-Silahkan pilih tipe monster
-1 -> Orc (HP:200, DMG:30)
-2 -> Ghoul (HP:150, DMG:35, Lifesteal:25%)
-Silahkan Pilih: 2
-
-Pertarungan Orki (Orc) vs Gogol (Ghoul) dimulai!
-
-=== ROUND 1 ===
-Orki menyerang Gogol dengan damage 43
-Gogol menyerang Orki dengan damage 23, dan lifesteal 5 poin
-
-Status setelah serangan:
->> Orki HP :  177
->> Gogol HP :  112
-
-=== ROUND 2 ===
-Orki menyerang Gogol dengan damage 18
-Gogol menyerang Orki dengan damage 31, dan lifesteal 7 poin
-
-Status setelah serangan:
->> Orki HP :  146
->> Gogol HP :  101
-
-=== ROUND 3 ===
-Orki menyerang Gogol dengan damage 33
-Gogol menyerang Orki dengan damage 47, dan lifesteal 11 poin
-
-Status setelah serangan:
->> Orki HP :  99
->> Gogol HP :  79
-
-=== ROUND 4 ===
-Orki menyerang Gogol dengan damage 20
-Gogol menyerang Orki dengan damage 47, dan lifesteal 11 poin
-
-Status setelah serangan:
->> Orki HP :  52
->> Gogol HP :  70
-
-=== ROUND 5 ===
-Orki menyerang Gogol dengan damage 44
-Gogol menyerang Orki dengan damage 34, dan lifesteal 8 poin
-
-Status setelah serangan:
->> Orki HP :  18
->> Gogol HP :  34
-
-=== ROUND 6 ===
-Orki menyerang Gogol dengan damage 41
-Gogol menyerang Orki dengan damage 24, dan lifesteal 6 poin
-
-Status setelah serangan:
->> Orki HP :  0
->> Gogol HP :  0
-
-=== HASIL AKHIR ===
-KEDUA MONSTER KO! Pertarungan imbang!
+Organisasi selesai!
 ```
 
-Program yang telah dikembangkan ini menunjukkan kekuatan OOP:
+## Langkah 3: Evolusi — Menambahkan Fitur Preview dan Konfirmasi
 
-1. **Abstraction**: Kelas abstrak `Monster` memastikan semua monster memiliki antarmuka yang konsisten
-2. **Inheritance**: Semua kelas monster mewarisi dari kelas dasar yang sama
-3. **Polymorphism**: Setiap monster memiliki implementasi method `serang` yang berbeda
-4. **Encapsulation**: Data dan behavior dikemas dalam objek yang kohesif
+**Tujuan:** Menambahkan fitur preview (melihat file yang akan dipindahkan) dan konfirmasi pengguna sebelum eksekusi.
 
-## Kelebihan dan Kelemahan OOP
+**Kode:**
 
-### Kelebihan OOP
+```python
+import shutil
+from pathlib import Path
+import argparse
 
-1. **Modularity**: Kode terbagi menjadi objek-objek independen yang mudah dipahami dan maintain
-2. **Reusability**: Melalui inheritance, kode dapat digunakan kembali tanpa duplikasi
-3. **Scalability**: Struktur OOP memudahkan pengembangan program kompleks
-4. **Maintainability**: Perubahan pada satu bagian biasanya tidak mempengaruhi bagian lain
+KATEGORI = {
+    "gambar": ['.jpg', '.jpeg', '.png', '.gif', '.bmp', '.svg'],
+    "dokumen": ['.pdf', '.doc', '.docx', '.txt', '.xlsx', '.pptx'],
+    "video": ['.mp4', '.mkv', '.avi', '.mov', '.webm'],
+    "musik": ['.mp3', '.wav', '.flac', '.aac', '.ogg'],
+    "coding": ['.py', '.js', '.html', '.css', '.json', '.csv', '.md'],
+    "arsip": ['.zip', '.rar', '.7z', '.tar', '.gz'],
+}
 
-### Kelemahan OOP
+def dapatkan_kategori(ekstensi):
+    for kategori, ekstensi_list in KATEGORI.items():
+        if ekstensi in ekstensi_list:
+            return kategori
+    return "lainnya"
 
-1. **Learning Curve**: Konsep OOP lebih sulit dipahami pemula
-2. **Overhead**: Program OOP cenderung lebih besar dan lebih lambat
-3. **Tidak Cocok untuk Semua Masalah**: Beberapa masalah lebih cocok diselesaikan dengan paradigma lain
+def preview_organisasi(folder_path):
+    """Melihat file mana saja yang akan dipindahkan"""
+    folder = Path(folder_path)
+    if not folder.exists():
+        print(f"Error: Folder '{folder_path}' tidak ditemukan.")
+        return None
+    
+    rencana = {}
+    for item in folder.iterdir():
+        if item.is_file():
+            ekstensi = item.suffix.lower()
+            kategori = dapatkan_kategori(ekstensi)
+            if kategori not in rencana:
+                rencana[kategori] = []
+            rencana[kategori].append(item.name)
+    
+    print("\\n=== RENCANA ORGANISASI ===")
+    for kategori in sorted(rencana.keys()):
+        print(f"\\n📁 {kategori}/")
+        for nama in rencana[kategori]:
+            print(f"   ↳ {nama}")
+    
+    total = sum(len(files) for files in rencana.values())
+    print(f"\\nTotal: {total} file akan dipindahkan.")
+    return rencana
 
-## 5.6 Kesimpulan
+def eksekusi_organisasi(folder_path):
+    """Menjalankan pemindahan file"""
+    folder = Path(folder_path)
+    statistik = {}
+    
+    for item in folder.iterdir():
+        if item.is_file():
+            ekstensi = item.suffix.lower()
+            kategori = dapatkan_kategori(ekstensi)
+            
+            target_folder = folder / kategori
+            target_folder.mkdir(exist_ok=True)
+            shutil.move(str(item), str(target_folder / item.name))
+            
+            statistik[kategori] = statistik.get(kategori, 0) + 1
+    
+    return statistik
 
-Pemrograman Berbasis Objek adalah paradigma powerful yang membantu developer membuat kode yang terstruktur, modular, dan mudah dikelola. Python mendukung penuh OOP dengan sintaks yang jelas dan intuitif.
+def tampilkan_laporan(statistik):
+    total = sum(statistik.values())
+    print("\\n=== HASIL ORGANISASI ===")
+    for kategori, jumlah in sorted(statistik.items()):
+        print(f"  {kategori:12} : {jumlah:3} file dipindahkan")
+    print(f"  {'TOTAL':12} : {total:3} file")
 
-Dalam bab ini, kita telah mempelajari:
+def main():
+    parser = argparse.ArgumentParser(description="File Organizer - Atur file berdasarkan jenisnya")
+    parser.add_argument("folder", help="Path folder yang akan diorganisir")
+    parser.add_argument("-y", "--yes", action="store_true", help="Langsung eksekusi tanpa konfirmasi")
+    args = parser.parse_args()
+    
+    rencana = preview_organisasi(args.folder)
+    if rencana is None:
+        return
+    
+    if args.yes:
+        statistik = eksekusi_organisasi(args.folder)
+        tampilkan_laporan(statistik)
+    else:
+        konfirmasi = input("\\nLanjutkan pemindahan? (y/n): ").strip().lower()
+        if konfirmasi == 'y':
+            statistik = eksekusi_organisasi(args.folder)
+            tampilkan_laporan(statistik)
+        else:
+            print("Operasi dibatalkan.")
 
-1. Konsep dasar kelas dan objek
-2. Tiga pilar OOP: Inheritance, Polymorphism, dan Abstraction
-3. Penerapan OOP dalam pengembangan game sederhana
-4. Kelebihan dan kelemahan pendekatan OOP
+if __name__ == "__main__":
+    main()
+```
 
-Dengan memahami OOP, Anda dapat membuat program yang lebih terorganisir dan siap untuk dikembangkan lebih lanjut.
+**Contoh menjalankan di terminal:**
+
+```bash
+python organizer.py downloads
+```
+
+```text
+=== RENCANA ORGANISASI ===
+
+📁 coding/
+   ↳ main.py
+   ↳ config.json
+   ↳ README.md
+
+📁 dokumen/
+   ↳ laporan.docx
+   ↳ presentasi.pptx
+   ↳ catatan.txt
+
+📁 gambar/
+   ↳ foto_profil.jpg
+   ↳ logo.png
+
+Total: 8 file akan dipindahkan.
+
+Lanjutkan pemindahan? (y/n): y
+
+=== HASIL ORGANISASI ===
+  coding       :   3 file dipindahkan
+  dokumen      :   3 file dipindahkan
+  gambar       :   2 file dipindahkan
+  TOTAL        :   8 file
+```
+
+Atau langsung eksekusi tanpa konfirmasi:
+
+```bash
+python organizer.py downloads -y
+```
+
+## Pelajaran dari Evolusi Kode
+
+1. **Langkah 1 (Dasar):** Kode berfungsi tapi tidak modular. Duplikasi di mana-mana dan sulit dikembangkan.
+
+2. **Langkah 2 (Refactoring):** Fungsi-fungsi dibuat dengan tanggung jawab yang jelas. Kategori dipindahkan ke dictionary sehingga mudah diperluas. Fungsi `pindahkan_file` dan `dapatkan_kategori` bisa digunakan ulang. Statistik dikembalikan sebagai data, bukan langsung dicetak — ini penting untuk fleksibilitas.
+
+3. **Langkah 3 (Evolusi):** Fitur baru (preview dan konfirmasi) ditambahkan tanpa mengubah fungsi inti yang sudah ada. Program sekarang bisa dipanggil dari command line dengan argumen — lebih profesional.
+
+**Prinsip penting yang dipelajari:**
+- **Pisahkan logika dari tampilan**: Fungsi inti mengembalikan data, fungsi terpisah menangani output
+- **Gunakan struktur data yang tepat**: Dictionary memudahkan mapping ekstensi → kategori
+- **Gunakan library bawaan**: `argparse`, `pathlib`, `shutil` — semuanya sudah tersedia tanpa install
+- **Mulai sederhana, lalu refactor**: Bangun dulu yang berfungsi, rapikan setelahnya
+
+## Keterbatasan untuk Pengembangan Lebih Lanjut
+
+Tool ini sudah berfungsi baik, tetapi masih bisa dikembangkan:
+
+1. **Membaca konfigurasi dari file eksternal** — Misal `kategori.json` yang bisa diedit tanpa mengubah kode
+2. **Mendukung nested folder** — Memproses file di subfolder
+3. **Undo operasi** — Menyimpan log pemindahan sehingga bisa dikembalikan
+4. **Menggunakan OOP** — Membungkus logika ke dalam kelas `FileOrganizer`
+
+Poin-poin di atas akan dieksplorasi di bab-bab selanjutnya saat kita mempelajari OOP.
+
+## Ringkasan
+
+Dalam bab ini, kita telah melihat bagaimana sebuah tool CLI nyata (File Organizer) dibangun dan dievolusi:
+
+1. Dari kode prosedural sederhana
+2. Menjadi kode modular dengan fungsi
+3. Hingga tool CLI lengkap dengan argumen dan fitur preview
+
+Pola pengembangan ini — mulai sederhana → refactor → tambah fitur — adalah cara kerja profesional di industri. Dengan fondasi fungsi, struktur data, dan file I/O yang sudah kita kuasai, kita siap melangkah ke topik yang lebih kompleks.
 
 ## Latihan
 
-1. Tambahkan kelas monster baru dengan kemampuan khusus dan integrasikan dengan program yang sudah dibuat, misal: **Fenrir** - Memiliki chance 25% untuk menghasilkan serangan critical yang bernilai 2-5 kali nilai dmg
-
-2. Implementasikan skill pada masing-masing monster yang akan dijalankan secara random.
-
-Dengan menyelesaikan latihan ini, Anda akan semakin mahir dalam menerapkan konsep OOP dalam Python.
+1. Tambahkan dukungan untuk `--dry-run` — menampilkan rencana tanpa benar-benar memindahkan file
+2. Modifikasi agar bisa membaca kategori dari file konfigurasi JSON eksternal
+3. Tambahkan fitur log: simpan riwayat pemindahan ke file `organizer.log`
+4. Buat agar tool bisa memproses file di subfolder secara rekursif
+5. Tambahkan opsi `--undo` yang membaca file log dan mengembalikan file ke posisi semula
