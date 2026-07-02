@@ -8,68 +8,65 @@ Dalam bab-bab sebelumnya, kita telah menulis program dengan pendekatan **prosedu
 - Memiliki **data** (disebut *attribute* atau *property*)
 - Memiliki **perilaku** (disebut *method*)
 
-Pendekatan ini lebih alami karena merepresentasikan cara kita memandang dunia — segala sesuatu adalah objek dengan sifat dan kemampuan tertentu.
+Pendekatan ini lebih alami karena merepresentasikan cara kita memandang dunia — segala sesuatu adalah objek dengan sifat dan kemampuan tertentu. Bayangkan sebuah game: hero punya HP dan ATK, monster bisa menyerang, dan weapon bisa dipakai. Semua itu adalah objek yang berinteraksi satu sama lain.
 
 ## Mengapa OOP? Sebuah Ilustrasi
 
-Mari bandingkan pendekatan prosedural vs OOP untuk kasus sederhana: mengelola data scraper.
+Mari bandingkan pendekatan prosedural vs OOP untuk kasus sederhana: membuat karakter game.
 
 ### Pendekatan Prosedural
 
 ```python
 # Data terpisah dari fungsi
-scraper_config = {
-    "url": "https://quotes.toscrape.com",
-    "headers": {"User-Agent": "MyBot/1.0"},
-    "delay": 2
+hero = {
+    "nama": "Arif",
+    "hp": 100,
+    "atk": 20
+}
+enemy = {
+    "nama": "Goblin",
+    "hp": 50,
+    "atk": 10
 }
 
-def fetch_page(config):
-    import requests
-    from time import sleep
-    sleep(config["delay"])
-    return requests.get(config["url"], headers=config["headers"])
+def attack(attacker, target):
+    target["hp"] -= attacker["atk"]
+    print(f"{attacker['nama']} menyerang {target['nama']}!")
 
-def save_results(data, filename):
-    import json
-    with open(filename, "w") as f:
-        json.dump(data, f, indent=4)
+def is_alive(character):
+    return character["hp"] > 0
+
+attack(hero, enemy)
+print(is_alive(enemy))
 ```
 
-**Masalah:** Data dan fungsi terpisah. `scraper_config` bisa diubah dari mana saja. Fungsi-fungsi tidak "tahu" bahwa mereka adalah bagian dari sebuah scraper.
+**Masalah:** Data dan fungsi terpisah. `hero` dan `enemy` hanyalah dictionary biasa yang bisa diubah dari mana saja. Fungsi `attack` tidak "tahu" bahwa ia milik sebuah karakter — ia bisa dipakai untuk menyerang dictionary mana pun, bahkan yang bukan karakter sekalipun.
 
 ### Pendekatan OOP
 
 ```python
-import requests
-import json
-from time import sleep
+class Hero:
+    def __init__(self, nama, hp, atk):
+        self.nama = nama
+        self.hp = hp
+        self.atk = atk
 
-class Scraper:
-    def __init__(self, url, delay=2):
-        self.url = url
-        self.delay = delay
-        self.headers = {"User-Agent": "MyBot/1.0"}
-        self.results = []
-    
-    def fetch(self):
-        sleep(self.delay)
-        response = requests.get(self.url, headers=self.headers)
-        response.raise_for_status()
-        return response
-    
-    def save_results(self, filename):
-        with open(filename, "w") as f:
-            json.dump(self.results, f, indent=4)
-        print(f"Hasil disimpan ke {filename}")
+    def attack(self, target):
+        target.hp -= self.atk
+        print(f"{self.nama} menyerang {target.nama}!")
+
+    def is_alive(self):
+        return self.hp > 0
 
 # Menggunakan kelas
-scraper = Scraper("https://quotes.toscrape.com", delay=1)
-response = scraper.fetch()
-scraper.save_results("output.json")
+hero = Hero("Arif", 100, 20)
+goblin = Hero("Goblin", 50, 10)
+
+hero.attack(goblin)
+print(goblin.is_alive())
 ```
 
-Data dan fungsi sekarang **bersatu dalam satu objek**. Lebih rapi, lebih jelas kepemilikannya.
+Data dan fungsi sekarang **bersatu dalam satu objek**. `hero` punya `hp` sendiri dan cara menyerangnya sendiri. Lebih rapi, lebih jelas kepemilikannya.
 
 ## Konsep Dasar OOP
 
@@ -80,45 +77,52 @@ Data dan fungsi sekarang **bersatu dalam satu objek**. Lebih rapi, lebih jelas k
 > **Analogi:** Kelas adalah resep kue. Objek adalah kue yang dibuat dari resep tersebut. Satu resep bisa menghasilkan banyak kue.
 
 ```python
-class Mahasiswa:
-    def __init__(self, nama, nim, jurusan):
+class Hero:
+    def __init__(self, nama, hp, atk):
         self.nama = nama
-        self.nim = nim
-        self.jurusan = jurusan
-    
-    def perkenalan(self):
-        return f"Halo, saya {self.nama} dari jurusan {self.jurusan}"
+        self.hp = hp
+        self.atk = atk
+
+    def greet(self):
+        return f"Halo, aku {self.nama} dengan HP {self.hp} dan ATK {self.atk}"
 
 # Membuat objek (instance)
-mhs1 = Mahasiswa("Budi", "2024001", "RPL")
-mhs2 = Mahasiswa("Siti", "2024002", "TKJ")
+hero1 = Hero("Arif", 100, 20)
+hero2 = Hero("Nadia", 80, 25)
 
-print(mhs1.perkenalan())  # Halo, saya Budi dari jurusan RPL
-print(mhs2.perkenalan())  # Halo, saya Siti dari jurusan TKJ
+print(hero1.greet())  # Halo, aku Arif dengan HP 100 dan ATK 20
+print(hero2.greet())  # Halo, aku Nadia dengan HP 80 dan ATK 25
 ```
 
 - `__init__` adalah **constructor** — dipanggil otomatis saat objek dibuat
 - `self` merujuk pada objek itu sendiri (mirip `this` di bahasa lain)
-- `nama`, `nim`, `jurusan` adalah **attribute** (data objek)
-- `perkenalan` adalah **method** (fungsi yang dimiliki objek)
+- `nama`, `hp`, `atk` adalah **attribute** (data objek)
+- `greet` adalah **method** (fungsi yang dimiliki objek)
 
 ### Attribute vs Method
 
-```python
-class Cuaca:
-    def __init__(self, kota, suhu):
-        self.kota = kota          # attribute
-        self.suhu = suhu          # attribute
-    
-    def status(self):             # method
-        if self.suhu > 30:
-            return "Panas"
-        elif self.suhu < 20:
-            return "Dingin"
-        return "Sejuk"
+**Attribute** adalah data yang dimiliki sebuah objek — nilainya bisa dibaca dan diubah. **Method** adalah fungsi yang melekat pada objek — perilaku atau aksi yang bisa dilakukan objek tersebut.
 
-cuaca_jkt = Cuaca("Jakarta", 33)
-print(f"{cuaca_jkt.kota}: {cuaca_jkt.suhu}°C — {cuaca_jkt.status()}")
+Cara mudah membedakannya:
+- **Attribute** menjawab pertanyaan *"objek ini tahu apa?"* → `nama`, `hp`, `atk`, `damage`
+- **Method** menjawab pertanyaan *"objek ini bisa apa?"* → `attack()`, `heal()`, `upgrade()`
+
+Perhatikan juga cara aksesnya: attribute ditulis **tanpa kurung** (`sword.damage`), sedangkan method **dengan kurung** (`sword.upgrade()`) karena ia adalah pemanggilan fungsi.
+
+```python
+class Weapon:
+    def __init__(self, nama, damage):
+        self.nama = nama          # attribute
+        self.damage = damage      # attribute
+
+    def upgrade(self):            # method
+        self.damage += 5
+        return f"{self.nama} ditingkatkan! Damage sekarang {self.damage}"
+
+sword = Weapon("Excalibur", 30)
+print(f"{sword.nama}: damage {sword.damage}")
+print(sword.upgrade())   # Excalibur ditingkatkan! Damage sekarang 35
+print(sword.upgrade())   # Excalibur ditingkatkan! Damage sekarang 40
 ```
 
 ## Inheritance (Pewarisan)
@@ -126,90 +130,82 @@ print(f"{cuaca_jkt.kota}: {cuaca_jkt.suhu}°C — {cuaca_jkt.status()}")
 Inheritance memungkinkan kita membuat kelas baru yang **mewarisi** attribute dan method dari kelas yang sudah ada. Ini menghindari duplikasi kode.
 
 ```python
-class Scraper:
-    """Scraper dasar - bisa digunakan untuk website apa pun"""
-    def __init__(self, url, delay=2):
-        self.url = url
-        self.delay = delay
-        self.headers = {"User-Agent": "PythonOOPBot/1.0"}
-        self.results = []
-    
-    def fetch(self):
-        import requests
-        from time import sleep
-        sleep(self.delay)
-        response = requests.get(self.url, headers=self.headers)
-        response.raise_for_status()
-        return response
-    
-    def save(self, filename):
-        import json
-        with open(filename, "w") as f:
-            json.dump(self.results, f, indent=4)
+class Character:
+    """Kelas dasar untuk semua karakter game"""
+    def __init__(self, nama, hp, atk):
+        self.nama = nama
+        self.hp = hp
+        self.atk = atk
 
-# Kelas turunan: QuotesScraper mewarisi semua dari Scraper
-class QuotesScraper(Scraper):
-    """Scraper khusus untuk quotes.toscrape.com"""
-    def parse(self):
-        from bs4 import BeautifulSoup
-        response = self.fetch()
-        soup = BeautifulSoup(response.text, "html.parser")
-        
-        for quote in soup.select(".quote"):
-            self.results.append({
-                "text": quote.select_one(".text").text,
-                "author": quote.select_one(".author").text
-            })
-        return len(self.results)
+    def attack(self, target):
+        target.hp -= self.atk
+        print(f"{self.nama} menyerang {target.nama}! (-{self.atk} HP)")
 
-# Kelas turunan: BooksScraper — scraper khusus untuk situs buku
-class BooksScraper(Scraper):
-    def __init__(self, url, delay=2):
-        super().__init__(url, delay)  # Panggil constructor parent
-        self.max_price = 50.0
-    
-    def parse(self):
-        from bs4 import BeautifulSoup
-        response = self.fetch()
-        soup = BeautifulSoup(response.text, "html.parser")
-        
-        for book in soup.select(".product_pod"):
-            price_text = book.select_one(".price_color").text
-            price = float(price_text.replace("£", ""))
-            
-            if price <= self.max_price:
-                self.results.append({
-                    "title": book.select_one("h3 a")["title"],
-                    "price": price
-                })
-        return len(self.results)
+    def is_alive(self):
+        return self.hp > 0
+
+# Kelas turunan: Hero mewarisi semua dari Character
+class Hero(Character):
+    """Pemain utama — punya potion penyembuh"""
+    def __init__(self, nama, hp, atk, potion=3):
+        super().__init__(nama, hp, atk)  # Panggil constructor parent
+        self.potion = potion
+
+    def heal(self):
+        if self.potion > 0:
+            self.hp += 30
+            self.potion -= 1
+            print(f"{self.nama} memakai potion! HP sekarang {self.hp}")
+        else:
+            print(f"{self.nama} kehabisan potion!")
+
+# Kelas turunan: Monster juga mewarisi dari Character
+class Monster(Character):
+    """Musuh yang dikalahkan pemain — memberi EXP"""
+    def __init__(self, nama, hp, atk, exp=10):
+        super().__init__(nama, hp, atk)
+        self.exp = exp
 ```
 
-`QuotesScraper` dan `BooksScraper` **tidak perlu menulis ulang** kode `fetch()` dan `save()` — mereka mewarisinya dari `Scraper`.
+`Hero` dan `Monster` **tidak perlu menulis ulang** kode `attack()` dan `is_alive()` — mereka mewarisinya dari `Character`. Mereka hanya menambahkan hal khusus masing-masing: `heal()` untuk Hero, dan `exp` untuk Monster.
 
 ## Polymorphism (Polimorfisme)
 
 Polymorphism berarti "banyak bentuk". Method dengan nama yang sama bisa berperilaku berbeda di kelas yang berbeda.
 
 ```python
-# Menggunakan polymorphism: semua scraper dipanggil dengan cara yang sama
-def jalankan_scraper(scraper, output_file):
-    """Fungsi ini bisa menerima QuotesScraper ATAU BooksScraper"""
-    jumlah = scraper.parse()
-    scraper.save(output_file)
-    print(f"Scraping selesai: {jumlah} item -> {output_file}")
-    return jumlah
+class Goblin(Monster):
+    """Goblin kecil tapi lincah — menyerang 2 kali cepat"""
+    def attack(self, target):
+        total = 0
+        for _ in range(2):
+            target.hp -= self.atk // 2
+            total += self.atk // 2
+        print(f"{self.nama} menyerang cepat 2x! Total {total} damage!")
+
+class Naga(Monster):
+    """Naga besar — menyembur api dengan damage ganda"""
+    def attack(self, target):
+        damage = self.atk * 2
+        target.hp -= damage
+        print(f"{self.nama} menyembur api! {damage} damage!")
+
+# Polymorphism: fungsi ini bisa menerima Goblin ATAU Naga
+def fight(enemy, hero):
+    """Fungsi ini tidak peduli jenis monster apa — cukup panggil attack()"""
+    enemy.attack(hero)
 
 # Buat objek dari kelas berbeda
-quotes = QuotesScraper("https://quotes.toscrape.com/", delay=1)
-books = BooksScraper("https://books.toscrape.com/", delay=1)
+hero = Hero("Arif", 100, 20)
+goblin = Goblin("Goblin", 40, 10)
+naga = Naga("Naga", 120, 25)
 
-# Panggil dengan interface yang sama
-jalankan_scraper(quotes, "quotes.json")
-jalankan_scraper(books, "books.json")
+# Panggil dengan interface yang sama, hasilnya berbeda
+fight(goblin, hero)   # Goblin menyerang cepat 2x! Total 10 damage!
+fight(naga, hero)     # Naga menyembur api! 50 damage!
 ```
 
-Kedua scraper punya method `parse()` dan `save()`, tapi implementasinya berbeda. Fungsi `jalankan_scraper` tidak perlu tahu detailnya — cukup panggil dengan interface yang sama.
+Kedua monster punya method `attack()`, tapi implementasinya berbeda. Fungsi `fight` tidak perlu tahu detailnya — cukup panggil `.attack()`, dan setiap monster akan berperilaku sesuai jenisnya.
 
 ## Abstraction (Abstraksi)
 
@@ -218,134 +214,172 @@ Abstraction menyembunyikan detail implementasi dan hanya menampilkan fungsionali
 ```python
 from abc import ABC, abstractmethod
 
-class APIClient(ABC):
-    """Kelas abstrak untuk API client — tidak bisa dibuat objek langsung"""
-    
+class Character(ABC):
+    """Kelas abstrak untuk karakter — tidak bisa dibuat objek langsung"""
+
+    def __init__(self, nama, hp, atk):
+        self.nama = nama
+        self.hp = hp
+        self.atk = atk
+
     @abstractmethod
-    def get_data(self, endpoint):
+    def attack(self, target):
         """Semua child class HARUS implementasi method ini"""
         pass
-    
-    @abstractmethod
-    def process(self, data):
-        pass
 
-class WeatherClient(APIClient):
-    def __init__(self, api_key):
-        self.api_key = api_key
-        self.base_url = "https://api.openweathermap.org/data/2.5"
-    
-    def get_data(self, endpoint):
-        import requests
-        url = f"{self.base_url}/{endpoint}"
-        params = {"q": "Jakarta", "appid": self.api_key, "units": "metric"}
-        return requests.get(url, params=params).json()
-    
-    def process(self, data):
-        return {
-            "kota": data["name"],
-            "suhu": data["main"]["temp"],
-            "kondisi": data["weather"][0]["description"]
-        }
+    def is_alive(self):
+        return self.hp > 0
 
-# client = APIClient()  # ERROR! Tidak bisa instansiasi kelas abstrak
-weather = WeatherClient("demo_key")
+class Hero(Character):
+    def attack(self, target):
+        target.hp -= self.atk
+        print(f"{self.nama} menebas {target.nama}!")
+
+# enemy = Character("X", 100, 10)  # ERROR! Tidak bisa instansiasi kelas abstrak
+arif = Hero("Arif", 100, 20)      # OK, Hero mengimplementasikan attack()
 ```
 
-Kelas abstrak `APIClient` memaksa semua turunannya untuk mengimplementasikan `get_data` dan `process`. Ini menjamin konsistensi.
+Kelas abstrak `Character` memaksa semua turunannya untuk mengimplementasikan `attack()`. Ini menjamin setiap karakter pasti tahu cara menyerang dengan caranya sendiri — tidak ada karakter "kosong" tanpa perilaku.
 
-## Studi Kasus: Sistem Scraper dengan OOP
+## Studi Kasus: Sistem Pertarungan dengan OOP
 
-Mari buat sistem scraper lengkap yang menggabungkan semua pilar OOP:
+Mari buat sistem pertarungan lengkap yang menggabungkan semua pilar OOP:
 
 ```python
 from abc import ABC, abstractmethod
-import requests
-from bs4 import BeautifulSoup
-import csv
-import json
-from time import sleep
-from pathlib import Path
+import random
+import time
 
 # === Kelas Abstrak ===
-class BaseScraper(ABC):
-    def __init__(self, url, delay=2):
-        self.url = url
-        self.delay = delay
-        self.headers = {"User-Agent": "PythonOOP/1.0"}
-        self.results = []
-    
-    def fetch(self):
-        sleep(self.delay)
-        response = requests.get(self.url, headers=self.headers)
-        response.raise_for_status()
-        return BeautifulSoup(response.text, "html.parser")
-    
+class Character(ABC):
+    def __init__(self, nama, hp, atk):
+        self.nama = nama
+        self.hp = hp
+        self.atk = atk
+
     @abstractmethod
-    def parse(self):
-        """Implementasi spesifik untuk tiap jenis scraper"""
+    def attack(self, target):
+        """Implementasi spesifik untuk tiap jenis karakter"""
         pass
-    
-    def save_json(self, filename):
-        Path(filename).parent.mkdir(parents=True, exist_ok=True)
-        with open(filename, "w") as f:
-            json.dump(self.results, f, indent=4, ensure_ascii=False)
-        return filename
-    
-    def save_csv(self, filename, fieldnames):
-        with open(filename, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
-            writer.writeheader()
-            writer.writerows(self.results)
-        return filename
-    
-    def report(self):
-        return {"total": len(self.results), "url": self.url}
 
-# === Kelas Turunan ===
-class QuoteScraper(BaseScraper):
-    def parse(self):
-        soup = self.fetch()
-        for q in soup.select(".quote"):
-            self.results.append({
-                "text": q.select_one(".text").text,
-                "author": q.select_one(".author").text,
-                "tags": ", ".join(t.text for t in q.select(".tag"))
-            })
+    def is_alive(self):
+        return self.hp > 0
 
-class NewsTitleScraper(BaseScraper):
-    def parse(self):
-        soup = self.fetch()
-        for link in soup.select("a[href]"):
-            text = link.text.strip()
-            href = link.get("href", "")
-            if text and len(text) > 20:  # Judul biasanya > 20 karakter
-                self.results.append({"title": text, "link": href})
+    def status(self):
+        return f"{self.nama} (HP: {self.hp})"
+
+# === Kelas Turunan: Hero ===
+class Hero(Character):
+    def __init__(self, nama, hp=100, atk=20):
+        super().__init__(nama, hp, atk)
+        self.potion = 3
+        self.exp = 0
+
+    def attack(self, target):
+        damage = self.atk + random.randint(5, 35)   # varian damage tiap serangan
+        target.hp -= damage
+        print(f"  {self.nama} menebas {target.nama}! (-{damage} HP)")
+
+    def heal(self):
+        if self.potion > 0:
+            self.hp += 30
+            self.potion -= 1
+            print(f"  {self.nama} memakai potion! HP +30 (sisa {self.potion})")
+        else:
+            print(f"  {self.nama} kehabisan potion!")
+
+    def gain_exp(self, jumlah):
+        self.exp += jumlah
+        print(f"  {self.nama} mendapat {jumlah} EXP! (Total: {self.exp})")
+
+# === Kelas Turunan: Monster dasar ===
+class Monster(Character):
+    def __init__(self, nama, hp, atk, exp):
+        super().__init__(nama, hp, atk)
+        self.exp = exp
+
+    def attack(self, target):
+        # Perilaku default — biasanya di-override oleh subclass
+        target.hp -= self.atk
+        print(f"  {self.nama} menyerang {target.nama}! (-{self.atk} HP)")
+
+# === Jenis Monster (polymorphism) ===
+class Goblin(Monster):
+    def __init__(self):
+        super().__init__("Goblin", hp=40, atk=8, exp=5)
+
+    def attack(self, target):
+        total = 0
+        for _ in range(2):
+            target.hp -= self.atk // 2
+            total += self.atk // 2
+        print(f"  {self.nama} mencakar cepat 2x! (Total -{total} HP)")
+
+class Orc(Monster):
+    def __init__(self):
+        super().__init__("Orc", hp=80, atk=15, exp=15)
+
+    def attack(self, target):
+        target.hp -= self.atk
+        print(f"  {self.nama} menghantam {target.nama}! (-{self.atk} HP)")
+
+class Naga(Monster):
+    def __init__(self):
+        super().__init__("Naga", hp=120, atk=25, exp=50)
+
+    def attack(self, target):
+        damage = self.atk * 2
+        target.hp -= damage
+        print(f"  {self.nama} menyembur api! (-{damage} HP)")
 
 # === Factory Function (pola umum di OOP) ===
-def create_scraper(tipe, url):
-    scrapers = {
-        "quote": QuoteScraper,
-        "news": NewsTitleScraper,
+def spawn_enemy(tipe):
+    jenis = {
+        "goblin": Goblin,
+        "orc": Orc,
+        "naga": Naga,
     }
-    cls = scrapers.get(tipe)
-    if cls is None:
-        raise ValueError(f"Tipe scraper '{tipe}' tidak dikenal")
-    return cls(url)
+    kelas = jenis.get(tipe)
+    if kelas is None:
+        raise ValueError(f"Tipe enemy '{tipe}' tidak dikenal")
+    return kelas()
+
+# === Mesin Pertarungan ===
+def battle(hero, enemy):
+    print(f"\n=== {hero.status()} vs {enemy.status()} ===")
+    giliran = 0
+    while hero.is_alive() and enemy.is_alive():
+        if giliran % 2 == 0:
+            hero.attack(enemy)
+        else:
+            enemy.attack(hero)
+        time.sleep(0.5)   # jeda antar-aksi biar dramatis
+        giliran += 1
+
+    if hero.is_alive():
+        print(f"=== {hero.nama} menang! ===")
+        hero.gain_exp(enemy.exp)
+        return True
+    print(f"=== {hero.nama} gugur... Game Over! ===")
+    return False
 
 # === Penggunaan ===
 if __name__ == "__main__":
-    # Cara pemakaian
-    scraper = create_scraper("quote", "https://quotes.toscrape.com/")
-    scraper.parse()
-    
-    report = scraper.report()
-    print(f"Total data: {report['total']}")
-    print(f"URL sumber: {report['url']}")
-    
-    scraper.save_csv("hasil/quotes.csv", ["text", "author", "tags"])
-    print("Data tersimpan.")
+    hero = Hero("Arif")
+
+    for stage, tipe in enumerate(["goblin", "orc", "naga"], start=1):
+        print(f"\n--- Stage {stage} ---")
+        time.sleep(0.8)   # jeda sebelum pertarungan dimulai
+        enemy = spawn_enemy(tipe)
+        menang = battle(hero, enemy)
+        if not menang:
+            break
+        hero.heal()
+
+    print(f"\nStatus akhir: {hero.status()} | EXP: {hero.exp}")
 ```
+
+Hero kini punya **varian damage** lewat `random.randint(5, 35)` — tiap serangan menghasilkan damage antara 25 sampai 60, sehingga pertarungan jadi tidak terprediksi dan peluang Hero untuk memenangkan seluruh stage sekitar 50%. Sementara itu, `time.sleep()` memberi jeda kecil antar-aksi dan antar-stage agar output terbaca seperti pertarungan sungguhan, bukan sekadar deretan teks yang muncul seketika.
 
 ## Kelebihan dan Kelemahan OOP
 
@@ -353,7 +387,7 @@ if __name__ == "__main__":
 - **Modularitas**: Kode terpecah menjadi objek independen
 - **Reusability**: Inheritance menghindari duplikasi kode
 - **Maintainability**: Perubahan di satu kelas tidak selalu memengaruhi kelas lain
-- **Real-world modeling**: Lebih natural untuk merepresentasikan entitas dunia nyata
+- **Pemodelan alami**: Lebih mudah memetakan entitas dunia nyata (karakter, musuh, item) menjadi kode
 
 ### Kelemahan
 - **Learning curve**: Konsep OOP perlu waktu untuk dipahami
@@ -363,7 +397,7 @@ if __name__ == "__main__":
 ## Kapan Menggunakan OOP?
 
 Gunakan OOP ketika:
-- Program memiliki banyak entitas berbeda dengan perilaku mirip (scraper, API client, data processor)
+- Program memiliki banyak entitas berbeda dengan perilaku mirip (karakter game, entitas aplikasi, data processor)
 - Kode akan dikembangkan dalam jangka panjang
 - Ada beberapa developer yang bekerja bersama
 - Kamu ingin membangun library atau tool yang reusable
@@ -381,12 +415,12 @@ Dalam bab ini kita telah mempelajari tiga pilar OOP:
 2. **Polymorphism** — Method dengan nama sama, perilaku berbeda
 3. **Abstraction** — Menyembunyikan detail dan hanya menampilkan interface
 
-Study kasus yang kita bangun (sistem scraper dengan OOP) adalah contoh nyata bagaimana OOP digunakan di industri — bukan hanya untuk game, tapi untuk tool produktivitas sesungguhnya.
+Studi kasus yang kita bangun (sistem pertarungan Hero vs Monster) menunjukkan bagaimana OOP bekerja di praktik. `Character` sebagai cetak biru abstrak, `Hero` dan `Monster` yang mewarisi sifat dasarnya, lalu `Goblin`, `Orc`, dan `Naga` yang masing-masing punya cara menyerang unik — semuanya bisa bertarung lewat satu interface yang sama. Pola yang persis sama dipakai di game nyata, aplikasi, maupun tool industri.
 
 ## Latihan
 
-1. Buat kelas `JsonFileStorage` dan `CsvFileStorage` yang mewarisi dari kelas abstrak `FileStorage`, masing-masing dengan method `save(data, filename)`
-2. Tambahkan kelas `WeatherScraper` yang mewarisi `BaseScraper` dan melakukan scraping data cuaca dari website/menggunakan API
-3. Buat kelas `ScraperManager` yang bisa menjalankan banyak scraper sekaligus dan menggabungkan hasilnya
-4. Terapkan error handling (try/except) di dalam method `fetch()` agar scraper tetap berjalan meski ada request yang gagal
-5. Buat sistem plugin sederhana: scraper baru bisa didaftarkan ke `ScraperManager` tanpa mengubah kode manager
+1. Buat kelas abstrak `Weapon` dengan method `pakai(target)`, lalu buat kelas turunan `Sword` (damage tinggi) dan `Bow` (damage sedang tapi bisa menyerang 2 musuh sekaligus)
+2. Tambahkan kelas monster baru, misalnya `Boss` yang mewarisi `Monster`, dengan HP besar dan serangan khusus
+3. Buat kelas `ArenaManager` yang menjalankan beberapa pertarungan beruntun dan mencatat jumlah kemenangan serta total EXP
+4. Tambahkan error handling pada method `attack()` — karakter yang HP-nya sudah 0 tidak boleh menyerang (lempar exception atau abaikan dengan pesan)
+5. Buat sistem plugin sederhana: jenis monster baru bisa didaftarkan ke `spawn_enemy`/`ArenaManager` tanpa mengubah kode fungsi manajernya

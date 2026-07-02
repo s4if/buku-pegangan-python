@@ -1,665 +1,487 @@
-# Proyek Akhir: CLI Chatbot dengan Memory
+# Proyek Akhir: Aplikasi Web Catatan dengan Flask dan SQLite
 
 ## Selamat!
 
-Kamu sudah menempuh perjalanan panjang — dari konsep dasar computational thinking, variabel dan tipe data, hingga web scraping, API, dan integrasi AI. Sekarang saatnya menggabungkan semua skill tersebut dalam satu proyek besar.
+Kamu sudah menempuh perjalanan panjang — dari berpikir komputasional, variabel, perulangan, fungsi, struktur data, file I/O, error handling, OOP, hingga basis data dan web backend. Sekarang saatnya menggabungkan semuanya dalam satu proyek nyata.
 
-Proyek akhir ini adalah **CLI Chatbot dengan Memory** — sebuah tool chat interaktif yang:
-1. Mengakses LLM lokal (llama.cpp dari Bab 19)
-2. Mendukung percakapan multi-turn dengan riwayat penuh
-3. Menyimpan dan memuat sesi chat ke file JSON
-4. Mencari keyword di riwayat percakapan
-5. Mengekspor sesi ke file teks yang mudah dibaca
+Proyek akhir ini adalah **Catatan Web** — sebuah aplikasi web untuk mencatat dan mengelola catatan pribadi. Aplikasi ini memiliki:
 
-> **Mengapa proyek ini?** Chat adalah tugas paling dasar dan paling cocok untuk LLM berukuran 2B–9B. Output konsisten, bisa didemonstrasikan langsung di kelas, dan konsep yang dipelajari langsung bisa dipakai untuk use-case nyata.
+1. **Antarmuka berbasis browser** yang bisa diakses lewat Flask (Bab 18).
+2. **Penyimpanan permanen** menggunakan SQLite (Bab 19).
+3. **Operasi CRUD lengkap** — membuat, membaca, mengubah, dan menghapus catatan.
+4. **Validasi form** dan pesan umpan balik (flash messages).
+5. **Struktur kode yang rapi** dengan kelas pembantu basis data (OOP dari Bab 16).
+
+> **Mengapa proyek ini?** Membangun aplikasi CRUD (Create-Read-Update-Delete) adalah keterampilan paling fundamental dalam pengembangan web. Hampir semua aplikasi nyata — blog, toko online, sistem inventaris, media sosial — pada dasarnya adalah aplikasi CRUD. Dengan menyelesaikan proyek ini, kamu memahami pola yang digunakan industri.
 
 ## Arsitektur Proyek
 
 ```text
-chatbot/
-├── main.py              # Entry point CLI (argparse + subcommands)
-├── ai_client.py         # Komunikasi dengan llama.cpp
-├── chat_manager.py      # Manajemen state percakapan
-├── storage.py           # Simpan/muat sesi ke JSON
-├── reporter.py          # Tampilan di terminal
-├── requirements.txt     # Daftar library
-└── sessions/            # Folder hasil simpan sesi
-    └── *.json
+catatan_web/
+├── app.py              # Aplikasi Flask + kelas Database
+├── catatan.db          # File basis data SQLite (dibuat otomatis)
+├── requirements.txt    # Daftar library
+├── static/
+│   └── style.css       # Styling halaman
+└── templates/
+    ├── base.html       # Template induk (layout)
+    ├── index.html      # Halaman daftar catatan
+    └── form.html       # Form tambah/edit catatan
 ```
 
-Kita akan membangunnya modul per modul.
+Kita akan membangunnya langkah demi langkah.
 
-## Langkah 1: `ai_client.py` — Komunikasi dengan LLM
+## Langkah 1: Persiapan Proyek
 
-Modul ini menghubungkan aplikasi ke llama.cpp server yang sudah berjalan di `localhost:8080` (lihat Bab 19 untuk setup).
+Buat folder proyek dan virtual environment:
 
-```python
-"""Modul AI client - komunikasi dengan llama.cpp server"""
-from openai import OpenAI
+```bash
+mkdir catatan_web
+cd catatan_web
 
-class ChatAI:
-    def __init__(self, base_url="http://localhost:8080/v1", temperature=0.7, max_tokens=500):
-        self.client = OpenAI(
-            base_url=base_url,
-            api_key="not-needed"
-        )
-        self.temperature = temperature
-        self.max_tokens = max_tokens
+# Buat virtual environment
+python -m venv venv
 
-    def chat(self, messages):
-        """Kirim riwayat percakapan, terima respons AI"""
-        response = self.client.chat.completions.create(
-            messages=messages,
-            temperature=self.temperature,
-            max_tokens=self.max_tokens
-        )
+# Aktifkan (Linux/macOS)
+source venv/bin/activate
+# Aktifkan (Windows)
+# venv\Scripts\activate
 
-        return {
-            "teks": response.choices[0].message.content,
-            "tokens": response.usage.total_tokens
-        }
+# Pasang Flask
+pip install flask
 ```
 
-**Penjelasan:**
-- `base_url` mengarah ke llama.cpp server lokal
-- Method `chat()` menerima list `messages` (format OpenAI) dan mengembalikan teks + statistik token
-- `temperature` dan `max_tokens` bisa dikustomisasi per instance
+Buat file `requirements.txt`:
 
-## Langkah 2: `chat_manager.py` — Manajemen Sesi Chat
+```text
+flask
+```
 
-Modul ini mengelola **state** percakapan: system prompt, riwayat pesan, dan operasi chat.
+## Langkah 2: Skema Basis Data
+
+Kita butuh satu tabel `catatan` untuk menyimpan catatan. Setiap catatan memiliki judul, isi, dan tanggal pembuatan. Kita bungkus logika basis data dalam sebuah kelas `Database` (memanfaatkan OOP dari Bab 16) agar rapi dan mudah digunakan ulang.
+
+Inilah inti dari `app.py` — bagian kelas basis data:
 
 ```python
-"""Modul chat manager - mengelola sesi percakapan"""
+import sqlite3
 from datetime import datetime
-
-class ChatSession:
-    def __init__(self, system_prompt=None, judul=None):
-        self.judul = judul or "Chat"
-        self.dibuat = datetime.now().isoformat()
-        self.riwayat = []
-
-        if system_prompt:
-            self.riwayat.append({"role": "system", "content": system_prompt})
-
-    def kirim_pesan(self, ai_client, teks_user):
-        """Kirim pesan user, dapatkan respons AI, simpan ke riwayat"""
-        self.riwayat.append({"role": "user", "content": teks_user})
-
-        hasil = ai_client.chat(self.riwayat)
-
-        self.riwayat.append({"role": "assistant", "content": hasil["teks"]})
-        return hasil
-
-    def jumlah_pesan(self):
-        """Hitung jumlah giliran percakapan (1 giliran = user + ai)"""
-        pesan_user = [m for m in self.riwayat if m["role"] == "user"]
-        return len(pesan_user)
-
-    def to_dict(self):
-        """Ekspor sesi ke dictionary (untuk disimpan ke JSON)"""
-        return {
-            "judul": self.judul,
-            "dibuat": self.dibuat,
-            "riwayat": self.riwayat
-        }
-
-    @classmethod
-    def from_dict(cls, data):
-        """Buat ulang sesi dari dictionary (dimuat dari JSON)"""
-        sesi = cls(judul=data["judul"])
-        sesi.dibuat = data.get("dibuat", "")
-        sesi.riwayat = data.get("riwayat", [])
-        return sesi
-```
-
-**Penjelasan:**
-- `riwayat` adalah list of dict dengan format `{"role": ..., "content": ...}` — format standar OpenAI
-- `kirim_pesan()` menambahkan pesan user, memanggil AI, lalu menyimpan jawaban
-- `to_dict()` / `from_dict()` digunakan untuk serialisasi ke/dari JSON
-- `@classmethod` memungkinkan kita membuat instance dari data yang dimuat
-
-## Langkah 3: `storage.py` — Persistensi Sesi
-
-Modul ini menangani penyimpanan sesi ke file JSON dan operasi pencarian.
-
-```python
-"""Modul storage - menyimpan dan memuat sesi chat"""
-import json
 from pathlib import Path
-from chat_manager import ChatSession
 
-class SessionStore:
-    def __init__(self, folder="sessions"):
-        self.folder = Path(folder)
-        self.folder.mkdir(exist_ok=True)
+class Database:
+    """Membungkus semua operasi basis data catatan."""
 
-    def _nama_file(self, judul):
-        nama_bersih = judul.lower().replace(" ", "_")
-        return f"{nama_bersih}.json"
+    def __init__(self, db_file="catatan.db"):
+        self.db_file = db_file
+        self._init_db()
 
-    def simpan(self, sesi):
-        """Simpan sesi ke file JSON"""
-        file_path = self.folder / self._nama_file(sesi.judul)
-        with open(file_path, "w") as f:
-            json.dump(sesi.to_dict(), f, indent=4, ensure_ascii=False)
-        return file_path
+    def _connect(self):
+        conn = sqlite3.connect(self.db_file)
+        conn.row_factory = sqlite3.Row  # akses baris berdasarkan nama kolom
+        return conn
 
-    def muat(self, nama_file):
-        """Muat sesi dari file JSON"""
-        file_path = self.folder / nama_file
-        if not file_path.exists():
-            raise FileNotFoundError(f"Sesi '{nama_file}' tidak ditemukan")
+    def _init_db(self):
+        """Membuat tabel jika belum ada."""
+        with self._connect() as conn:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS catatan (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    judul TEXT NOT NULL,
+                    isi TEXT NOT NULL,
+                    dibuat TEXT NOT NULL
+                )
+            """)
 
-        with open(file_path, "r") as f:
-            data = json.load(f)
+    def semua_catatan(self):
+        """Mengembalikan semua catatan, terbaru di atas."""
+        with self._connect() as conn:
+            return conn.execute(
+                "SELECT * FROM catatan ORDER BY id DESC"
+            ).fetchall()
 
-        return ChatSession.from_dict(data)
+    def satu_catatan(self, id_catatan):
+        """Mengembalikan satu catatan berdasarkan id, atau None."""
+        with self._connect() as conn:
+            return conn.execute(
+                "SELECT * FROM catatan WHERE id = ?", (id_catatan,)
+            ).fetchone()
 
-    def daftar_sesi(self):
-        """Kembalikan daftar semua file sesi yang tersimpan"""
-        return sorted(
-            [f.name for f in self.folder.glob("*.json")],
-            reverse=True
-        )
+    def tambah(self, judul, isi):
+        """Menambah catatan baru."""
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT INTO catatan (judul, isi, dibuat) VALUES (?, ?, ?)",
+                (judul, isi, datetime.now().strftime("%Y-%m-%d %H:%M"))
+            )
 
-    def cari_keyword(self, keyword):
-        """Cari keyword di seluruh sesi, kembalikan list hasil"""
-        hasil = []
-        keyword_lower = keyword.lower()
+    def ubah(self, id_catatan, judul, isi):
+        """Mengubah catatan yang sudah ada."""
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE catatan SET judul = ?, isi = ? WHERE id = ?",
+                (judul, isi, id_catatan)
+            )
 
-        for file_path in self.folder.glob("*.json"):
-            with open(file_path, "r") as f:
-                data = json.load(f)
-
-            for msg in data.get("riwayat", []):
-                if keyword_lower in msg["content"].lower():
-                    hasil.append({
-                        "sesi": file_path.name,
-                        "role": msg["role"],
-                        "cuplikan": msg["content"][:150]
-                    })
-
-        return hasil
-
-    def hapus(self, nama_file):
-        """Hapus file sesi"""
-        file_path = self.folder / nama_file
-        if file_path.exists():
-            file_path.unlink()
-            return True
-        return False
+    def hapus(self, id_catatan):
+        """Menghapus catatan berdasarkan id."""
+        with self._connect() as conn:
+            conn.execute("DELETE FROM catatan WHERE id = ?", (id_catatan,))
 ```
 
 **Penjelasan:**
-- Nama file diambil dari judul sesi (lowercase + underscore)
-- `cari_keyword()` membuka setiap file JSON dan mencari kata kunci di semua pesan
-- `ensure_ascii=False` penting untuk menyimpan teks Bahasa Indonesia dengan benar
 
-## Langkah 4: `reporter.py` — Tampilan Terminal
+- Kelas `Database` **membungkus** semua detail SQL sehingga bagian Flask nantinya cukup memanggil metode seperti `db.tambah(...)` tanpa menyentuh SQL langsung. Ini adalah penerapan prinsip **pemisahan tanggung jawab** (separation of concerns).
+- Setiap metode membuka koneksinya sendiri lewat `with self._connect()`, sehingga koneksi selalu ditutup otomatis.
+- `row_factory = sqlite3.Row` membuat hasil query bisa diakses berdasarkan nama kolom (`catatan["judul"]`), jauh lebih jelas daripada indeks angka.
+- Semua query memakai placeholder `?` — aman dari SQL injection (lihat Bab 19).
+- `_init_db` diawali dengan garis bawah — konvensi Python untuk menandai metode "internal" yang tidak dimaksudkan dipanggil dari luar kelas.
 
-Modul ini mengatur semua output ke terminal agar rapi dan informatif.
+## Langkah 3: Template Induk (Layout)
 
-```python
-"""Modul reporter - tampilan rapi di terminal"""
+Dengan **template inheritance** Jinja2, kita buat satu template induk yang berisi layout bersama (header, footer, CSS), lalu setiap halaman hanya mengisi bagian yang berbeda. Ini menghindari duplikasi HTML.
 
-class Reporter:
-    SEPARATOR = "=" * 55
+`templates/base.html`:
 
-    @staticmethod
-    def header(judul, jumlah_pesan=0):
-        print(f"\n{Reporter.SEPARATOR}")
-        print(f"  CHATBOT AI")
-        print(f"  Sesi: {judul}")
-        if jumlah_pesan > 0:
-            print(f"  Riwayat: {jumlah_pesan} giliran percakapan")
-        print(Reporter.SEPARATOR)
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block judul %}Catatan Web{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">Catatan Web</a></h1>
+    </header>
 
-    @staticmethod
-    def petunjuk():
-        print("\n  :simpan    Simpan sesi saat ini")
-        print("  :cari      Cari keyword di sesi ini")
-        print("  :ringkasan Minta AI merangkum percakapan")
-        print("  :exit      Keluar (auto-save)\n")
+    <main>
+        {% with pesan = get_flashed_messages(with_categories=true) %}
+            {% if pesan %}
+                <div class="flash-container">
+                    {% for kategori, isi in pesan %}
+                        <div class="flash flash-{{ kategori }}">{{ isi }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
 
-    @staticmethod
-    def chat_bubble(role, teks, max_width=60):
-        prefix = "[Kamu]" if role == "user" else "[AI]"
-        print(f"{prefix} {teks}\n")
+        {% block isi %}{% endblock %}
+    </main>
 
-    @staticmethod
-    def daftar_sesi(file_list):
-        if not file_list:
-            print("Belum ada sesi tersimpan.")
-            return
-
-        print(f"\n[LIST] Sesi Tersimpan ({len(file_list)}):")
-        for i, nama in enumerate(file_list, 1):
-            # Tampilkan tanpa ekstensi .json
-            judul = nama.replace(".json", "").replace("_", " ")
-            print(f"  {i}. {judul}")
-
-    @staticmethod
-    def hasil_cari(hasil_list):
-        if not hasil_list:
-            print("Tidak ditemukan.")
-            return
-
-        print(f"\n[FOUND] Ditemukan di {len(hasil_list)} tempat:")
-        for i, item in enumerate(hasil_list, 1):
-            role_icon = "[USER]" if item["role"] == "user" else "[BOT]"
-            print(f"\n  {i}. [{item['sesi']}] {role_icon} {item['role']}")
-            print(f"     \"{item['cuplikan']}...\"")
-
-    @staticmethod
-    def sukses(pesan):
-        print(f"✅ {pesan}")
-
-    @staticmethod
-    def error(pesan):
-        print(f"❌ {pesan}")
-
-    @staticmethod
-    def footer():
-        print(f"\n{Reporter.SEPARATOR}")
-        print(f"  Sampai jumpa!")
-        print(Reporter.SEPARATOR)
+    <footer>
+        <p>Dibuat dengan Flask &amp; SQLite</p>
+    </footer>
+</body>
+</html>
 ```
 
-## Langkah 5: `main.py` — Entry Point
+**Penjelasan:**
 
-Ini adalah pusat kendali aplikasi. Menggabungkan semua modul dan menyediakan CLI dengan `argparse`.
+- `{% block judul %}` dan `{% block isi %}` adalah "lubang" yang akan diisi oleh template anak.
+- `get_flashed_messages()` menampilkan pesan satu kali (flash message) — cocok untuk konfirmasi "catatan ditambahkan", dll.
+- `url_for('static', filename='style.css')` menghasilkan URL menuju berkas statis di folder `static/`.
+
+## Langkah 4: Styling Dasar
+
+`static/style.css`:
+
+```css
+* { box-sizing: border-box; }
+body {
+    font-family: sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #f5f5f5;
+    color: #222;
+}
+header h1 a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+.catatan {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+.catatan h3 { margin-top: 0; }
+.catatan .meta { color: #888; font-size: 0.85em; }
+.aksi a, .aksi button {
+    font-size: 0.85em;
+    margin-right: 8px;
+}
+form label { display: block; margin-top: 10px; font-weight: bold; }
+form input, form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+form textarea { min-height: 150px; }
+button, .btn {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+button:hover, .btn:hover { background: #1a252f; }
+.btn-danger { background: #c0392b; }
+.btn-danger:hover { background: #922b21; }
+.flash {
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+.flash-success { background: #d4edda; color: #155724; }
+.flash-error { background: #f8d7da; color: #721c24; }
+.kosong { color: #888; font-style: italic; text-align: center; padding: 30px; }
+```
+
+Kamu bebas memodifikasi CSS ini. Tujuannya hanya agar aplikasi terlihat rapi, bukan menjadi desainer web.
+
+## Langkah 5: Halaman Daftar Catatan (Read)
+
+`templates/index.html`:
+
+```html
+{% extends "base.html" %}
+
+{% block judul %}Daftar Catatan{% endblock %}
+
+{% block isi %}
+<a href="{{ url_for('form_tambah') }}" class="btn">+ Tambah Catatan</a>
+
+{% if catatan_list %}
+    {% for c in catatan_list %}
+    <div class="catatan">
+        <h3>{{ c.judul }}</h3>
+        <div class="meta">Dibuat: {{ c.dibuat }}</div>
+        <p>{{ c.isi }}</p>
+        <div class="aksi">
+            <a href="{{ url_for('form_ubah', id_catatan=c.id) }}">Ubah</a>
+            <form action="{{ url_for('hapus', id_catatan=c.id) }}" method="post"
+                  style="display:inline;"
+                  onsubmit="return confirm('Hapus catatan ini?');">
+                <button type="submit" class="btn-danger">Hapus</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="kosong">Belum ada catatan. Buat catatan pertamamu!</p>
+{% endif %}
+{% endblock %}
+```
+
+**Penjelasan:**
+
+- `{% extends "base.html" %}` — mewarisi layout dari template induk.
+- `{% for c in catatan_list %}` — mengulang setiap catatan. Variabel `catatan_list` dikirim dari Flask.
+- Tombol hapus memakai form `POST` (bukan link `GET`) — ini aturan penting: **operasi yang mengubah data selalu lewat POST**, bukan GET.
+- `onsubmit="return confirm(...)"` menampilkan dialog konfirmasi sebelum menghapus.
+
+## Langkah 6: Form Tambah dan Ubah (Create & Update)
+
+Satu template `form.html` dipakai untuk kedua operasi karena mirip:
+
+`templates/form.html`:
+
+```html
+{% extends "base.html" %}
+
+{% block judul %}{{ judul_halaman }}{% endblock %}
+
+{% block isi %}
+<h2>{{ judul_halaman }}</h2>
+
+<form method="post">
+    <label for="judul">Judul</label>
+    <input type="text" id="judul" name="judul" value="{{ catatan.judul if catatan else '' }}" required>
+
+    <label for="isi">Isi Catatan</label>
+    <textarea id="isi" name="isi" required>{{ catatan.isi if catatan else '' }}</textarea>
+
+    <div style="margin-top: 15px;">
+        <button type="submit">Simpan</button>
+        <a href="{{ url_for('index') }}" class="btn">Batal</a>
+    </div>
+</form>
+{% endblock %}
+```
+
+**Penjelasan:**
+
+- `value="{{ catatan.judul if catatan else '' }}"` — saat mengubah, form diisi dengan data catatan yang ada. Saat menambah, dikosongkan.
+- Template ini dipakai ulang untuk dua rute berbeda — contoh manfaat template inheritance.
+
+## Langkah 7: Merangkai Semua di Flask
+
+Sekarang kita tambahkan bagian Flask ke `app.py` (letakkan setelah kelas `Database`):
 
 ```python
-"""CLI Chatbot dengan Memory - Entry Point"""
-import argparse
-import sys
-from ai_client import ChatAI
-from chat_manager import ChatSession
-from storage import SessionStore
-from reporter import Reporter
+from flask import Flask, render_template, request, redirect, url_for, flash
 
-# ─── Fungsi Utama ───────────────────────────────────────────
+app = Flask(__name__)
+app.secret_key = "kunci-rahasia-untuk-flash"
+db = Database("catatan.db")
 
-def chat_interaktif(sesi, ai_client, store):
-    """Loop chat interaktif dengan perintah khusus"""
-    reporter = Reporter()
-    reporter.header(sesi.judul, sesi.jumlah_pesan())
-    reporter.petunjuk()
+@app.route("/")
+def index():
+    """Read — menampilkan semua catatan."""
+    return render_template("index.html", catatan_list=db.semua_catatan())
 
-    while True:
-        try:
-            user_input = input("[Kamu] ").strip()
-        except (EOFError, KeyboardInterrupt):
-            print()
-            break
+@app.route("/tambah", methods=["GET", "POST"])
+def form_tambah():
+    """Create — menambah catatan baru."""
+    if request.method == "POST":
+        judul = request.form.get("judul", "").strip()
+        isi = request.form.get("isi", "").strip()
 
-        if not user_input:
-            continue
+        if not judul or not isi:
+            flash("Judul dan isi tidak boleh kosong.", "error")
+            return redirect(url_for("form_tambah"))
 
-        # Perintah khusus (dimulai dengan ":")
-        if user_input.startswith(":"):
-            perintah = user_input.lower()
+        db.tambah(judul, isi)
+        flash("Catatan berhasil ditambahkan.", "success")
+        return redirect(url_for("index"))
 
-            if perintah == ":exit":
-                break
+    return render_template("form.html", judul_halaman="Tambah Catatan", catatan=None)
 
-            elif perintah == ":simpan":
-                path = store.simpan(sesi)
-                reporter.sukses(f"Sesi disimpan: {path}")
+@app.route("/ubah/<int:id_catatan>", methods=["GET", "POST"])
+def form_ubah(id_catatan):
+    """Update — mengubah catatan yang sudah ada."""
+    catatan = db.satu_catatan(id_catatan)
+    if not catatan:
+        flash("Catatan tidak ditemukan.", "error")
+        return redirect(url_for("index"))
 
-            elif perintah == ":cari":
-                keyword = input("  Kata kunci: ").strip()
-                if keyword:
-                    for msg in sesi.riwayat:
-                        if keyword.lower() in msg["content"].lower():
-                            role = "Kamu" if msg["role"] == "user" else "AI"
-                            cuplikan = msg["content"][:120]
-                            print(f"  [{role}] ...{cuplikan}...")
+    if request.method == "POST":
+        judul = request.form.get("judul", "").strip()
+        isi = request.form.get("isi", "").strip()
 
-            elif perintah == ":ringkasan":
-                sesi.riwayat.append({
-                    "role": "user",
-                    "content": "Tolong rangkum percakapan kita sejauh ini dalam 3-5 poin. Gunakan Bahasa Indonesia."
-                })
-                hasil = ai_client.chat(sesi.riwayat)
-                sesi.riwayat.append({"role": "assistant", "content": hasil["teks"]})
-                reporter.chat_bubble("assistant", hasil["teks"])
+        if not judul or not isi:
+            flash("Judul dan isi tidak boleh kosong.", "error")
+            return redirect(url_for("form_ubah", id_catatan=id_catatan))
 
-            else:
-                reporter.error(f"Perintah tidak dikenal: {user_input}")
-            continue
+        db.ubah(id_catatan, judul, isi)
+        flash("Catatan berhasil diubah.", "success")
+        return redirect(url_for("index"))
 
-        # Kirim ke AI
-        try:
-            hasil = sesi.kirim_pesan(ai_client, user_input)
-            reporter.chat_bubble("assistant", hasil["teks"])
-        except Exception as e:
-            reporter.error(f"Gagal menghubungi LLM: {e}")
-            reporter.error("Pastikan llama.cpp server berjalan di terminal lain.")
-            break
+    return render_template("form.html", judul_halaman="Ubah Catatan", catatan=catatan)
 
-    # Auto-save saat keluar
-    store.simpan(sesi)
-    reporter.sukses(f"Sesi auto-saved: {sesi.judul}")
-    reporter.footer()
-
-
-def perintah_new(args):
-    """Subcommand: new - mulai chat baru"""
-    reporter = Reporter()
-    ai = ChatAI(temperature=args.temperature, max_tokens=args.max_tokens)
-    store = SessionStore()
-
-    system_prompt = args.system or None
-    sesi = ChatSession(system_prompt=system_prompt, judul=args.judul)
-
-    reporter.sukses(f"Memulai sesi baru: '{sesi.judul}'")
-    if system_prompt:
-        print(f"  System prompt: \"{system_prompt}\"")
-
-    chat_interaktif(sesi, ai, store)
-
-
-def perintah_resume(args):
-    """Subcommand: resume - lanjutkan sesi tersimpan"""
-    reporter = Reporter()
-    ai = ChatAI()
-    store = SessionStore()
-
-    try:
-        sesi = store.muat(args.nama_file)
-        reporter.sukses(f"Melanjutkan sesi: '{sesi.judul}'")
-        chat_interaktif(sesi, ai, store)
-    except FileNotFoundError as e:
-        reporter.error(str(e))
-        reporter.error("Gunakan 'python main.py list' untuk lihat sesi yang tersedia.")
-
-
-def perintah_list(args):
-    """Subcommand: list - tampilkan daftar sesi"""
-    reporter = Reporter()
-    store = SessionStore()
-    reporter.daftar_sesi(store.daftar_sesi())
-
-
-def perintah_search(args):
-    """Subcommand: search - cari keyword di semua sesi"""
-    reporter = Reporter()
-    store = SessionStore()
-    hasil = store.cari_keyword(args.keyword)
-    reporter.hasil_cari(hasil)
-
-
-def perintah_export(args):
-    """Subcommand: export - ekspor sesi ke file teks"""
-    reporter = Reporter()
-    store = SessionStore()
-
-    try:
-        sesi = store.muat(args.nama_file)
-        nama_txt = args.nama_file.replace(".json", ".txt")
-        file_path = store.folder / nama_txt
-
-        with open(file_path, "w") as f:
-            f.write(f"Sesi: {sesi.judul}\n")
-            f.write(f"Dibuat: {sesi.dibuat}\n")
-            f.write(f"{'=' * 55}\n\n")
-            for msg in sesi.riwayat:
-                role = "[Kamu]" if msg["role"] == "user" else "[AI]"
-                if msg["role"] == "system":
-                    role = "[System]"
-                f.write(f"{role} {msg['content']}\n\n")
-
-        reporter.sukses(f"Diekspor ke: {file_path}")
-    except FileNotFoundError as e:
-        reporter.error(str(e))
-
-
-def perintah_delete(args):
-    """Subcommand: delete - hapus sesi"""
-    reporter = Reporter()
-    store = SessionStore()
-    if store.hapus(args.nama_file):
-        reporter.sukses(f"Sesi '{args.nama_file}' dihapus.")
-    else:
-        reporter.error(f"Sesi '{args.nama_file}' tidak ditemukan.")
-
-
-# ─── Argparse ──────────────────────────────────────────────
-
-def main():
-    parser = argparse.ArgumentParser(
-        description="CLI Chatbot dengan Memory",
-        epilog="Contoh: python main.py new --judul belajar_python"
-    )
-
-    subparsers = parser.add_subparsers(dest="command", help="Perintah")
-
-    # new
-    p_new = subparsers.add_parser("new", help="Mulai chat baru")
-    p_new.add_argument("--judul", default="chat", help="Judul sesi (default: chat)")
-    p_new.add_argument("--system", help="System prompt (opsional)")
-    p_new.add_argument("--temperature", type=float, default=0.7, help="Kreativitas AI (0.0-2.0)")
-    p_new.add_argument("--max-tokens", type=int, default=500, help="Batas panjang jawaban")
-
-    # resume
-    p_resume = subparsers.add_parser("resume", help="Lanjutkan sesi tersimpan")
-    p_resume.add_argument("nama_file", help="Nama file sesi (contoh: belajar_python.json)")
-
-    # list
-    subparsers.add_parser("list", help="Lihat daftar sesi")
-
-    # search
-    p_search = subparsers.add_parser("search", help="Cari keyword di semua sesi")
-    p_search.add_argument("keyword", help="Kata kunci pencarian")
-
-    # export
-    p_export = subparsers.add_parser("export", help="Ekspor sesi ke file .txt")
-    p_export.add_argument("nama_file", help="Nama file sesi (contoh: belajar_python.json)")
-
-    # delete
-    p_delete = subparsers.add_parser("delete", help="Hapus sesi")
-    p_delete.add_argument("nama_file", help="Nama file sesi yang akan dihapus")
-
-    args = parser.parse_args()
-
-    if args.command is None:
-        parser.print_help()
-        return
-
-    commands = {
-        "new": perintah_new,
-        "resume": perintah_resume,
-        "list": perintah_list,
-        "search": perintah_search,
-        "export": perintah_export,
-        "delete": perintah_delete,
-    }
-
-    commands[args.command](args)
-
+@app.route("/hapus/<int:id_catatan>", methods=["POST"])
+def hapus(id_catatan):
+    """Delete — menghapus catatan."""
+    db.hapus(id_catatan)
+    flash("Catatan dihapus.", "success")
+    return redirect(url_for("index"))
 
 if __name__ == "__main__":
-    main()
+    app.run(debug=True)
 ```
 
-**Penjelasan struktur:**
-- Setiap subcommand punya fungsi handler sendiri (`perintah_new`, `perintah_resume`, dll.)
-- `chat_interaktif()` adalah loop utama yang menangani input user, perintah `:`, dan komunikasi AI
-- Auto-save terjadi saat user keluar (`:exit`) — sesi selalu tersimpan
-- Error handling terpisah: koneksi ke LLM di-catch dengan pesan jelas
+**Penjelasan penting:**
 
-## `requirements.txt`
+### Pola POST/Redirect/GET
+
+Perhatikan bahwa setelah operasi POST (tambah/ubah/hapus), kita selalu **mengalihkan** ke halaman daftar dengan `redirect(url_for("index"))`. Ini disebut pola **POST/Redirect/GET**. Tujuannya: jika pengguna menekan tombol "Refresh" di browser, operasi tidak akan diulang (yang bisa menyebabkan catatan ganda). Jangan pernah mengembalikan halaman akhir langsung dari POST tanpa redirect.
+
+### Validasi Form
+
+Sebelum menyimpan, kita periksa apakah `judul` dan `isi` tidak kosong. Jika kosong, kita kirim pesan error lewat `flash()` dan kembalikan ke form. Validasi sisi server seperti ini wajib — jangan andalkan validasi HTML (`required`) saja, karena pengguna bisa mem-bypassnya.
+
+### `app.secret_key`
+
+Diperlukan oleh Flask agar fitur `flash()` (yang memakai session) bekerja. Di proyek nyata, simpan kunci ini di environment variable, bukan ditulis langsung di kode.
+
+### `<int:id_catatan>` di URL
+
+Penulisan `@app.route("/ubah/<int:id_catatan>")` menangkap bagian URL sebagai integer dan meneruskannya sebagai parameter fungsi. Jika nilainya bukan angka (misal `/ubah/abc`), Flask otomatis memberi respons 404.
+
+## Menjalankan Aplikasi
+
+Pastikan struktur folder sudah benar:
 
 ```text
-openai>=1.12.0
+catatan_web/
+├── app.py
+├── requirements.txt
+├── static/
+│   └── style.css
+└── templates/
+    ├── base.html
+    ├── index.html
+    └── form.html
 ```
 
-> `requests`, `beautifulsoup4`, `python-dotenv` **tidak diperlukan** — tidak ada scraping dan tidak ada API key.
-
-## Cara Menjalankan
-
-### Persiapan
-
-Pastikan llama.cpp server sudah berjalan di terminal terpisah (lihat Bab 19):
+Jalankan aplikasi:
 
 ```bash
-# Terminal 1 — jalankan LLM server (biarkan berjalan)
-cd ~/Documents/llama-cpp
-./llama-server -m model.gguf --port 8080 -ngl 0
+python app.py
 ```
 
-```bash
-# Terminal 2 — setup project
-cd chatbot
-python -m venv venv
-source venv/bin/activate      # Linux/Mac
-# venv\Scripts\activate        # Windows
+Buka browser ke `http://127.0.0.1:5000`. Kamu akan melihat halaman catatan yang kosong. Coba tambah beberapa catatan, ubah, dan hapus. File `catatan.db` akan otomatis dibuat dan bisa kamu periksa isinya dengan **DB Browser for SQLite** (Bab 19).
 
-pip install -r requirements.txt
-```
+Karena `debug=True`, setiap kali kamu mengubah kode dan menyimpannya, server Flask akan memuat ulang otomatis.
 
-### Perintah Dasar
+## Mengapa Proyek Ini Penting?
 
-```bash
-# Mulai chat baru (judul default: "chat")
-python main.py new
+Proyek ini menggabungkan hampir semua keterampilan yang telah kamu pelajari:
 
-# Mulai chat dengan judul kustom
-python main.py new --judul belajar_python
+| Keterampilan | Di mana digunakan |
+|--------------|-------------------|
+| **Fungsi** | Setiap rute adalah fungsi; metode kelas `Database` |
+| **Struktur kontrol** | Validasi `if`, perulangan `{% for %}` di template |
+| **Struktur data** | Baris hasil SQLite (list of Row) |
+| **Error handling** | Validasi form, pengecekan catatan tidak ditemukan |
+| **OOP** | Kelas `Database` yang membungkus semua SQL |
+| **File I/O & basis data** | SQLite untuk penyimpanan permanen |
+| **Web backend (Flask)** | Routing, template, form, flash message |
+| **SQL** | `SELECT`, `INSERT`, `UPDATE`, `DELETE` dengan placeholder |
+| **Template inheritance** | `base.html` diwarisi semua halaman |
+| **Keamanan dasar** | Parameterized query, POST untuk operasi mutasi |
 
-# Mulai chat dengan system prompt
-python main.py new --judul tutor --system "Kamu adalah tutor Python yang sabar. Jawab dalam Bahasa Indonesia."
+Pola yang kamu pelajari di sini — kelas pembantu basis data + rute CRUD + template — adalah pola yang dipakai hampir semua framework web, dari Flask ke Django, bahkan ke framework bahasa lain seperti Ruby on Rails atau Laravel.
 
-# Atur kreativitas dan panjang jawaban
-python main.py new --judul kreatif --temperature 1.2 --max-tokens 300
+## Fitur Tambahan untuk Dilatih
 
-# Lanjutkan sesi yang sudah disimpan
-python main.py resume belajar_python.json
+Setelah aplikasi dasar berjalan, cobalah kembangkan dengan fitur berikut. Tiap fitur melatih keterampilan berbeda:
 
-# Lihat semua sesi tersimpan
-python main.py list
+1. **Pencarian** — tambahkan form pencarian di halaman utama yang memfilter catatan berdasarkan kata kunci (`SELECT ... WHERE judul LIKE ?`). Ini melatih klausa `WHERE` dari Bab 19.
+2. **Kategori atau tag** — tambahkan kolom `kategori` ke tabel, dan tampilkan catatan dikelompokkan per kategori. Ini melatih `GROUP BY`.
+3. **Pagination** — tampilkan hanya 5 catatan per halaman dengan parameter `?halaman=2`. Ini melatih klausa `LIMIT` dan `OFFSET`.
+4. **Halaman detail** — buat rute `/catatan/<id>` yang menampilkan satu catatan penuh, dan jadikan judul di halaman utama sebagai tautan ke sana.
+5. **API JSON** — tambahkan rute `/api/catatan` yang mengembalikan semua catatan dalam format JSON (gabungkan dengan pengetahuan REST API dari Bab 18). Lalu buat program Python lain yang memakai `requests` untuk membaca API tersebut.
+6. **Ekspor** — tambahkan tombol untuk mengunduh semua catatan sebagai file teks atau CSV (lihat Bab 11).
 
-# Cari keyword di semua sesi
-python main.py search "list comprehension"
+## Menggabungkan dengan AI (Bab 21)
 
-# Ekspor sesi ke file teks
-python main.py export belajar_python.json
+Sebagai tantangan lanjutan setelah membaca Bab 21, kamu bisa menambahkan fitur cerdas ke aplikasi ini, misalnya:
 
-# Hapus sesi
-python main.py delete belajar_python.json
-```
+- Tombol **"Ringkas dengan AI"** pada setiap catatan, yang mengirim isi catatan ke LLM lokal dan menampilkan ringkasannya.
+- Tombol **"Perbaiki ejaan"** yang meminta AI mengoreksi tulisanmu.
 
-### Dalam Chat Interaktif
-
-Setelah masuk mode chat, kamu bisa mengetik perintah khusus:
-
-```
-:simpan     Simpan sesi secara manual
-:cari       Cari keyword di percakapan saat ini
-:ringkasan  Minta AI merangkum percakapan sejauh ini
-:exit       Keluar (sesi otomatis tersimpan)
-```
-
-**Contoh sesi:**
-
-```text
-$ python main.py new --judul belajar_python --system "Kamu adalah tutor Python. Jawab singkat dalam Bahasa Indonesia."
-
-✅ Memulai sesi baru: 'belajar_python'
-  System prompt: "Kamu adalah tutor Python. Jawab singkat dalam Bahasa Indonesia."
-
-=======================================================
-  CHATBOT AI
-  Sesi: belajar_python
-=======================================================
-
-  :simpan    Simpan sesi saat ini
-  :cari      Cari keyword di sesi ini
-  :ringkasan Minta AI merangkum percakapan
-  :exit      Keluar (auto-save)
-
-[Kamu] Apa itu decorator di Python?
-[AI] Decorator adalah fungsi yang membungkus fungsi lain untuk menambah
-perilaku tanpa mengubah kode aslinya. Ditulis dengan @ di atas fungsi.
-
-[Kamu] :ringkasan
-[AI] Ringkasan percakapan:
-  1. Kamu bertanya tentang decorator di Python
-  2. Saya menjelaskan bahwa decorator adalah fungsi pembungkus
-
-[Kamu] :simpan
-✅ Sesi disimpan: sessions/belajar_python.json
-
-[Kamu] :exit
-✅ Sesi auto-saved: belajar_python
-=======================================================
-  Sampai jumpa!
-=======================================================
-```
-
-```bash
-$ python main.py list
-
-[LIST] Sesi Tersimpan (2):
-  1. belajar_python
-  2. tutor
-```
-
-```bash
-$ python main.py search "decorator"
-
-[FOUND] Ditemukan di 2 tempat:
-
-  1. [belajar_python.json] [USER] user
-     "Apa itu decorator di Python?..."
-
-  2. [belajar_python.json] [BOT] assistant
-     "Decorator adalah fungsi yang membungkus fungsi lain..."
-```
-
-## Ide Pengembangan Lanjutan
-
-1. **Multiple personas** — Simpan beberapa system prompt sebagai "persona" (tutor, reviewer kode, penerjemah) dan pilih saat `new`
-2. **Export ke format lain** — Markdown, HTML, atau PDF (`reportlab`)
-3. **Statistik sesi** — Hitung rata-rata token, durasi chat, kata per respons
-4. **Scrollback** — Navigasi riwayat chat dengan arrow key (library `readline`)
-5. **Database** — Ganti JSON dengan SQLite untuk performa lebih baik dengan ribuan sesi
-6. **AI Code Reviewer** — Mode khusus yang membaca file `.py` dan mengirimnya ke AI untuk review (lihat latihan Bab 19)
-7. **Web UI** — Gunakan Flask (Bab 18) untuk membuat antarmuka chat berbasis web
-8. **Streaming response** — Tambahkan opsi `--stream` untuk menampilkan respons kata per kata
-
-## Pelajaran dari Proyek Akhir Ini
-
-Proyek ini menggabungkan hampir semua skill yang telah kamu pelajari:
-
-| Skill | Di mana digunakan |
-|-------|-------------------|
-| **Struktur kontrol & fungsi** | `main.py`, loop chat, semua handler |
-| **Struktur data** | List/dict untuk riwayat chat, hasil pencarian |
-| **File I/O** | Menyimpan/memuat JSON, ekspor TXT |
-| **Modul & import** | Arsitektur 5 modul terpisah |
-| **Error handling** | Try/except di koneksi LLM dan file I/O |
-| **CLI (argparse)** | 6 subcommands: `new`, `resume`, `list`, `search`, `export`, `delete` |
-| **OOP** | Class `ChatAI`, `ChatSession`, `SessionStore` |
-| **Class method** | `ChatSession.from_dict()` |
-| **AI integration** | OpenAI-compatible API ke llama.cpp server |
-| **Serialisasi** | `json.dump` / `json.load` dengan struktur nested |
-| **Virtual environment** | `venv` dan `requirements.txt` |
+Ini menunjukkan bagaimana basis data, web, dan AI bisa bekerja bersama dalam satu aplikasi.
 
 ## Penutup
 
-Kamu telah menyelesaikan perjalanan belajar Python dari nol hingga membangun aplikasi AI yang berfungsi nyata. Ini bukan akhir — ini adalah awal dari eksplorasimu di dunia pemrograman.
+Kamu telah menyelesaikan perjalanan belajar Python dari nol hingga membangun aplikasi web yang berfungsi nyata. Aplikasi Catatan Web ini bukan sekadar latihan — ia adalah cetak biru (blueprint) untuk hampir semua aplikasi berbasis data yang akan kamu bangun selanjutnya.
 
-Beberapa langkah selanjutnya yang bisa kamu ambil:
-- **Kontribusi open source** — Cari proyek Python di GitHub yang menarik
-- **Bangun portofolio** — Kembangkan proyek-proyek pribadi dan upload ke GitHub
-- **Pelajari testing** — `pytest` untuk menulis automated test
-- **Pelajari database** — SQLite, PostgreSQL
-- **Pelajari deployment** — Docker, cloud (AWS/GCP/Railway)
-- **Pelajari framework** — Django, FastAPI, Streamlit
+Langkah-langkah selanjutnya yang bisa kamu ambil:
 
-Ingat: **programming adalah skill yang diasah dengan praktik, bukan hanya teori**. Teruslah coding, teruslah belajar, dan yang terpenting — teruslah membangun sesuatu.
+- **Bangun portofolio** — kembangkan proyek-proyek pribadi dan unggah ke GitHub.
+- **Pelajari otentikasi** — sistem login pengguna (library `flask-login` atau `werkzeug` untuk hashing password, lihat Bab 17).
+- **Pelajari pengujian** — `pytest` untuk menulis tes otomatis.
+- **Pelajari deployment** — unggah aplikasi ke internet (Render, PythonAnywhere, Railway).
+- **Pelajari framework yang lebih besar** — Django (sudah menyertakan ORM, admin, dan otentikasi) atau FastAPI untuk API modern.
 
-Selamat berkarya!
+Ingat: **pemrograman adalah keterampilan yang diasah dengan praktik, bukan hanya teori**. Teruslah membuat sesuatu, pecahkan masalah nyata, dan jangan takut salah. Selamat berkarya!

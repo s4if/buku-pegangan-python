@@ -435,6 +435,8 @@ Dalam bab ini, kita telah mempelajari tiga kemampuan penting:
 
 Kemampuan ini adalah fondasi untuk automation, scripting, scraping, dan hampir semua aplikasi Python di dunia nyata.
 
+> **Loncat ke depan:** File JSON dan CSV cocok untuk data kecil. Ketika data bertambah banyak, saling berhubungan, atau perlu dicari dengan cepat, kita akan beralih ke **basis data relasional** — lihat **Bab 19** tentang SQLite dan SQL.
+
 ## Latihan
 
 1. Buat program yang membaca file teks dan menghitung jumlah kata, jumlah baris, dan jumlah karakter di dalamnya

@@ -50,6 +50,90 @@ Buka browser di `http://127.0.0.1:5000` — kamu akan melihat halaman web yang k
 - Fungsi yang terdaftar mengembalikan HTML string yang akan ditampilkan di browser
 - `debug=True` mengaktifkan mode debug: auto-reload saat kode berubah dan error page yang informatif
 
+## Sekilas HTML dan CSS
+
+Sebelum membuat halaman web yang serius, kita perlu sedikit mengenal **HTML** dan **CSS** — dua bahasa yang menjadi tulang punggung setiap halaman web. Kamu tidak perlu menjadi ahli desain web; pemahaman dasar sudah cukup untuk membangun aplikasi dengan Flask.
+
+### HTML — Struktur Halaman
+
+**HTML** (_Hypertext Markup Language_) mendeskripsikan **struktur** sebuah halaman dengan menggunakan **tag**. Tag ditulis diapit tanda kurung siku, misalnya `<h1>` untuk judul, `<p>` untuk paragraf, dan `<a>` untuk tautan.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Judul Tab Browser</title>
+</head>
+<body>
+    <h1>Judul Utama</h1>
+    <p>Ini sebuah paragraf.</p>
+    <a href="https://python.org">Tautan ke Python</a>
+</body>
+</html>
+```
+
+Beberapa tag yang sering dipakai:
+
+| Tag | Kegunaan |
+|-----|----------|
+| `<h1>` ... `<h6>` | Judul (heading) bertingkat |
+| `<p>` | Paragraf teks |
+| `<a href="...">` | Tautan (hyperlink) |
+| `<ul>`, `<ol>`, `<li>` | Daftar tak berurut / berurut / item daftar |
+| `<div>` | Wadah (container) generik untuk mengelompokkan elemen |
+| `<span>` | Wadah sebaris (inline) |
+| `<img src="...">` | Gambar |
+| `<form>`, `<input>`, `<button>` | Formulir input pengguna |
+| `<table>`, `<tr>`, `<td>` | Tabel |
+
+Sebagian besar tag berpasangan: tag pembuka `<p>` dan tag penutup `</p>`. Beberapa tag "menutup diri" seperti `<img src="...">`.
+
+### CSS — Tampilan dan Gaya
+
+**CSS** (_Cascading Style Sheets_) mengatur **tampilan** — warna, ukuran, tata letak, dan sebagainya. CSS bekerja dengan memilih elemen lewat **selector**, lalu menerapkan gaya.
+
+Cara termudah memakai CSS adalah menuliskannya di dalam tag `<style>` pada bagian `<head>`:
+
+```html
+<head>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f0f0f0;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .kotak {
+            border: 1px solid #ccc;
+            padding: 10px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Halo</h1>
+    <div class="kotak">Saya di dalam kotak.</div>
+</body>
+</html>
+```
+
+Penjelasan selector:
+
+- `body`, `h1` — memilih elemen berdasarkan **nama tag**.
+- `.kotak` — memilih elemen berdasarkan **class** (atribut `class="kotak"`). Diawali titik.
+- `#nama` — memilih berdasarkan **id** (atribut `id="nama"`). Diawali pagar.
+
+Di proyek nyata, CSS biasanya disimpan di file terpisah (misal `style.css`) agar rapi. Di Flask, file seperti ini disimpan di folder `static/` (akan dibahas kemudian).
+
+> **Tips cepat tampil rapi:** Library **Bootstrap** ([getbootstrap.com](https://getbootstrap.com)) menyediakan kelas-kelas CSS siap pakai. Cukup sertakan satu baris `<link>` di `<head>`, lalu pakai kelas seperti `btn`, `container`, atau `table` tanpa menulis CSS sendiri. Sangat membantu untuk proyek pemula.
+
+### Inspeksi Halaman dengan Browser
+
+Saat membangun web, alat paling berguna adalah **DevTools** bawaan browser (biasanya dengan menekan `F12` atau klik kanan → "Inspect"). Kamu bisa melihat struktur HTML, mengubah CSS sementara, dan men-debug langsung di browser.
+
+Dengan dasar HTML dan CSS ini, kita siap membuat halaman web yang lebih terstruktur. Karena menulis HTML langsung di dalam string Python tidak praktis, Flask menyediakan **template engine**.
+
 ## HTML Templates
 
 Menulis HTML langsung dalam string tidak praktis untuk halaman yang kompleks. Flask menggunakan **Jinja2** template engine yang memisahkan HTML dari kode Python.
@@ -116,6 +200,74 @@ if __name__ == "__main__":
 | `{% if ... %}` | Percabangan (conditional) |
 | `{% block %}` | Template inheritance |
 
+### Template Inheritance (Pewarisan Template)
+
+Saat sebuah web punya banyak halaman, menulis `<html>`, `<head>`, `<header>`, dan `<footer>` yang sama di setiap file sangat membosankan dan rawan tidak konsisten. Jinja2 mengatasinya dengan **template inheritance**: kita buat satu template **induk** (layout) berisi bagian bersama, lalu setiap halaman anak hanya mengisi bagian yang berbeda.
+
+Template induk `templates/base.html`:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block judul %}Aplikasi{% endblock %}</title>
+</head>
+<body>
+    <header><h1>Aplikasi Saya</h1></header>
+    <main>
+        {% block isi %}{% endblock %}
+    </main>
+    <footer><p>&copy; 2025</p></footer>
+</body>
+</html>
+```
+
+Template anak `templates/beranda.html`:
+
+```html
+{% extends "base.html" %}
+
+{% block judul %}Beranda{% endblock %}
+
+{% block isi %}
+    <p>Selamat datang di beranda!</p>
+{% endblock %}
+```
+
+`{% extends "base.html" %}` menyatakan bahwa file ini mewarisi layout induk. Block `judul` dan `isi` kemudian diisi ulang. Header dan footer otomatis ikut, tanpa ditulis ulang. Inilah penerapan prinsip DRY (_Don't Repeat Yourself_) di tingkat template.
+
+### Menyajikan File Statis (Static Files)
+
+CSS, JavaScript, dan gambar disimpan di folder `static/` dan disajikan otomatis oleh Flask. Gunakan fungsi `url_for('static', filename='...')` agar URL selalu benar:
+
+Struktur folder:
+
+```text
+proyek/
+├── app.py
+├── static/
+│   └── style.css
+└── templates/
+    └── base.html
+```
+
+`static/style.css`:
+
+```css
+body { font-family: sans-serif; max-width: 800px; margin: 0 auto; }
+h1 { color: #2c3e50; }
+```
+
+Di dalam `base.html`, sertakan CSS-nya:
+
+```html
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+```
+
+Memisahkan CSS ke file sendiri membuatnya mudah dipelihara dan bisa dipakai ulang di semua halaman.
+
 ## Menerima Input dari Pengguna
 
 Flask menyediakan objek `request` untuk membaca data yang dikirim pengguna.
@@ -165,6 +317,59 @@ def submit():
     return f"<h1>Terima kasih, {nama}!</h1><p>Pesan kamu: {pesan}</p>"
 ```
 
+### Pola POST/Redirect/GET dan Flash Messages
+
+Contoh di atas mengembalikan HTML langsung dari rute POST. Ini sebenarnya bukan praktik yang baik: jika pengguna menekan tombol **Refresh** (F5), browser akan mengirim ulang data form — yang bisa menyebabkan data ganda (misalnya, pesan terkirim dua kali).
+
+Praktik yang benar adalah pola **POST/Redirect/GET**: setelah memproses POST, kita **mengalihkan** ke halaman lain lewat `redirect()`. Untuk memberi tahu pengguna bahwa operasi berhasil, kita pakai **flash message** — pesan sekali pakai yang disimpan di session.
+
+```python
+from flask import Flask, render_template, request, redirect, url_for, flash
+
+app = Flask(__name__)
+app.secret_key = "kunci-rahasia"  # wajib agar flash() bekerja
+
+@app.route("/form")
+def form():
+    return render_template("form.html")
+
+@app.route("/submit", methods=["POST"])
+def submit():
+    nama = request.form.get("nama", "").strip()
+    pesan = request.form.get("pesan", "").strip()
+
+    # Validasi sisi server
+    if not nama or not pesan:
+        flash("Nama dan pesan tidak boleh kosong.", "error")
+        return redirect(url_for("form"))
+
+    # (di sini biasanya data disimpan — misal ke file atau database)
+    flash(f"Terima kasih, {nama}! Pesan kamu tersimpan.", "success")
+    return redirect(url_for("hasil"))
+
+@app.route("/hasil")
+def hasil():
+    return render_template("hasil.html")
+```
+
+Untuk menampilkan flash message, tambahkan di template (biasanya di `base.html` agar tampil di semua halaman):
+
+```html
+{% with pesan = get_flashed_messages(with_categories=true) %}
+    {% if pesan %}
+        {% for kategori, isi in pesan %}
+            <div class="flash flash-{{ kategori }}">{{ isi }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+```
+
+**Poin penting:**
+
+- **Validasi sisi server wajib** — jangan andalkan atribut HTML `required` saja, karena bisa dilewati. Selalu periksa data di Python sebelum memprosesnya.
+- `app.secret_key` diperlukan karena flash message memakai session yang harus dienkripsi. Di proyek nyata, simpan kunci ini di environment variable, bukan ditulis langsung di kode.
+- Pola POST/Redirect/GET ini akan kita pakai penuh di proyek akhir (Bab 20).
+
 ## Membuat REST API
 
 REST API mengembalikan data dalam format JSON (bukan HTML) sehingga bisa digunakan oleh aplikasi lain, termasuk program Python kita sendiri.
@@ -174,7 +379,7 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-# Database sederhana (dalam memori)
+# Database sederhana (dalam memori) -- Bab 19 & 20 akan mengganti ini dengan SQLite
 todos = [
     {"id": 1, "task": "Belajar Flask", "done": False},
     {"id": 2, "task": "Mengerjakan PR", "done": True},
@@ -390,11 +595,14 @@ Atau deploy gratis ke:
 
 Dalam bab ini kita telah mempelajari:
 
-1. **Flask dasar** — Routing, request handling, dan HTML response
-2. **Template (Jinja2)** — Memisahkan HTML dari kode Python
-3. **Form dan user input** — GET query string dan POST form data
-4. **REST API** — Mengembalikan JSON, metode HTTP (GET/POST/DELETE)
-5. **Integrasi** — Menggabungkan Flask dengan scraper dan threading
+1. **HTML & CSS dasar** — Struktur halaman web dengan tag dan styling
+2. **Flask dasar** — Routing, request handling, dan HTML response
+3. **Template (Jinja2)** — Memisahkan HTML dari kode Python, termasuk template inheritance dan file statis
+4. **Form dan user input** — GET query string, POST form data, validasi sisi server, pola POST/Redirect/GET, dan flash messages
+5. **REST API** — Mengembalikan JSON, metode HTTP (GET/POST/DELETE)
+6. **Integrasi** — Menggabungkan Flask dengan scraper dan threading
+
+Data REST API di atas masih disimpan di memori (hilang saat server dimatikan). Di **Bab 19** kita akan belajar menyimpan data secara permanen dengan SQLite, dan di **Bab 20** kita akan menggabungkan Flask + SQLite menjadi aplikasi web lengkap.
 
 Kemampuan membuat web backend membuka pintu ke pengembangan aplikasi web, mobile backend, dan service API yang digunakan oleh jutaan pengguna.
 
@@ -403,5 +611,5 @@ Kemampuan membuat web backend membuka pintu ke pengembangan aplikasi web, mobile
 1. Buat halaman web yang menampilkan data dari file JSON hasil scraping yang sudah ada
 2. Tambahkan endpoint API baru: `PUT /api/todos/<id>` untuk meng-update status todo
 3. Buat form upload file di Flask dan simpan file yang di-upload ke folder `uploads/`
-4. Buat API sederhana yang menerima teks, mengirimkannya ke OpenAI API (bab selanjutnya), dan mengembalikan hasilnya
+4. Buat API sederhana yang menerima teks, mengirimkannya ke LLM lokal (lihat Bab 21), dan mengembalikan hasilnya
 5. Deploy aplikasi Flask kamu ke Render.com atau PythonAnywhere
