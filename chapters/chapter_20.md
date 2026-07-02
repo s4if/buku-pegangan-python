@@ -233,7 +233,7 @@ class Reporter:
             print("Belum ada sesi tersimpan.")
             return
 
-        print(f"\n📋 Sesi Tersimpan ({len(file_list)}):")
+        print(f"\n[LIST] Sesi Tersimpan ({len(file_list)}):")
         for i, nama in enumerate(file_list, 1):
             # Tampilkan tanpa ekstensi .json
             judul = nama.replace(".json", "").replace("_", " ")
@@ -245,9 +245,9 @@ class Reporter:
             print("Tidak ditemukan.")
             return
 
-        print(f"\n🔍 Ditemukan di {len(hasil_list)} tempat:")
+        print(f"\n[FOUND] Ditemukan di {len(hasil_list)} tempat:")
         for i, item in enumerate(hasil_list, 1):
-            role_icon = "👤" if item["role"] == "user" else "🤖"
+            role_icon = "[USER]" if item["role"] == "user" else "[BOT]"
             print(f"\n  {i}. [{item['sesi']}] {role_icon} {item['role']}")
             print(f"     \"{item['cuplikan']}...\"")
 
@@ -602,7 +602,7 @@ perilaku tanpa mengubah kode aslinya. Ditulis dengan @ di atas fungsi.
 ```bash
 $ python main.py list
 
-📋 Sesi Tersimpan (2):
+[LIST] Sesi Tersimpan (2):
   1. belajar_python
   2. tutor
 ```
@@ -610,12 +610,12 @@ $ python main.py list
 ```bash
 $ python main.py search "decorator"
 
-🔍 Ditemukan di 2 tempat:
+[FOUND] Ditemukan di 2 tempat:
 
-  1. [belajar_python.json] 👤 user
+  1. [belajar_python.json] [USER] user
      "Apa itu decorator di Python?..."
 
-  2. [belajar_python.json] 🤖 assistant
+  2. [belajar_python.json] [BOT] assistant
      "Decorator adalah fungsi yang membungkus fungsi lain..."
 ```
 

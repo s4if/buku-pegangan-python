@@ -1,0 +1,19 @@
+% unicode_fallback.tex
+% Fallback fonts for Unicode characters not in Ubuntu Nerd Fonts
+
+\usepackage{newunicodechar}
+
+% Fallback font family for symbols and arrows
+\newfontfamily{\dejavufont}{DejaVu Sans}
+
+% Symbols and arrows
+\newunicodechar{✓}{{\dejavufont ✓}}
+\newunicodechar{→}{{\dejavufont →}}
+\newunicodechar{←}{{\dejavufont ←}}
+\newunicodechar{↳}{{\dejavufont ↳}}
+\newunicodechar{▶}{{\dejavufont ▶}}
+\newunicodechar{◀}{{\dejavufont ◀}}
+
+% Success / fail markers
+\newunicodechar{✅}{{\dejavufont ✓}}
+\newunicodechar{❌}{{\dejavufont ✗}}

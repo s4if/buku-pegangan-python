@@ -217,7 +217,7 @@ def preview_organisasi(folder_path):
     
     print("\\n=== RENCANA ORGANISASI ===")
     for kategori in sorted(rencana.keys()):
-        print(f"\\n📁 {kategori}/")
+        print(f"\\n[DIR] {kategori}/")
         for nama in rencana[kategori]:
             print(f"   ↳ {nama}")
     
@@ -284,17 +284,17 @@ python organizer.py downloads
 ```text
 === RENCANA ORGANISASI ===
 
-📁 coding/
+[DIR] coding/
    ↳ main.py
    ↳ config.json
    ↳ README.md
 
-📁 dokumen/
+[DIR] dokumen/
    ↳ laporan.docx
    ↳ presentasi.pptx
    ↳ catatan.txt
 
-📁 gambar/
+[DIR] gambar/
    ↳ foto_profil.jpg
    ↳ logo.png
 
