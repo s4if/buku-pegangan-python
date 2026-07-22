@@ -1,303 +1,442 @@
-# Pemanfaatan Fungsi, Struktur Kontrol, dan Struktur Data pada Python
+# File, Path, dan Command-Line Dasar
 
-## **Pendahuluan**
+## Pendahuluan
 
-Selamat datang di bab ini. Pada bagian ini, kita akan mempelajari bagaimana sebuah kode dapat berkembang layaknya tanaman—berawal dari sesuatu yang sederhana, kemudian bertumbuh menjadi lebih kompleks dan terstruktur. Dalam dunia pemrograman, proses ini dikenal dengan istilah **refactoring** (menyusun ulang kode untuk memperbaiki strukturnya tanpa mengubah fungsi) serta **evolusi kode**.
+Sejauh ini, semua program yang kita buat hanya berinteraksi dengan pengguna melalui `input()` dan `print()`. Data yang dimasukkan hilang begitu program selesai dijalankan. Di dunia nyata, program perlu menyimpan data secara permanen ke **file**, membaca data dari file yang sudah ada, dan berinteraksi dengan sistem operasi (seperti mengecek folder, membuat direktori, atau menjalankan perintah sistem).
 
-Kita akan memulai dengan sebuah permainan sederhana, lalu secara bertahap menyempurnakannya dengan menambahkan fungsi, struktur kontrol (seperti percabangan `if-else` dan perulangan `while`), serta struktur data (seperti `dictionary` dan `list`). Dengan demikian, Anda dapat mengikuti secara langsung bagaimana sebuah program berkembang dari bentuk awal yang sederhana menuju versi yang lebih teratur dan lebih kuat.
+Bab ini akan membahas tiga kemampuan dasar yang menjadi fondasi untuk scripting, scraping, dan automation:
 
-Mari kita mulai pembahasan ini.
+1. **File I/O** — membaca dan menulis file teks
+2. **Path handling** — bekerja dengan path file dan folder
+3. **CLI arguments** — menerima argumen dari command line
 
-## Langkah 1: Game Dasar Pemain vs Monster
+## Membaca dan Menulis File Teks
 
-**Tujuan:**
+Python menyediakan fungsi `open()` untuk membuka file. Fungsi ini mengembalikan sebuah **file object** yang bisa digunakan untuk membaca atau menulis.
 
-Pada versi pertama, tujuan kita sederhana: membuat game turn-based (bergiliran) untuk satu pemain yang melawan sebuah monster. Pemain bisa melakukan serangan dasar atau menggunakan skill khusus.
-
-**Kode:**
-
-```python
-from time import sleep
-player = {
-    'name':'fikri', 'cls':'warrior', 'hp':150,'mp': 100, 'dmg': 15,
-    'skills' : {
-        'q':{'name':'tebasan kilat', 'dmg':50, 'manacost': 40},
-        'w':{'name':'tebasan api', 'dmg':70, 'manacost': 60},
-        },
-    }
-monster = dict(name='goblin', hp=200, dmg=20)
-
-while player['hp'] > 0 and monster['hp'] > 0:
-    skills = player['skills']
-    
-    print('Masukkan Aksi: ') # input aksi
-    for key in skills.keys():
-        print(' |> {} -> {}'.format(key, skills[key]['name']))
-    aksi = input(' |> a -> attack : ')
-
-    if aksi == 'a': # aksi dari player
-        print('{} menyerang {} memberikan dmg sebesar {}'.format(
-            player['name'], monster['name'], player['dmg']))
-        monster['hp'] = monster['hp'] - player['dmg']
-        
-    else :
-        if aksi not in skills.keys():
-            print('aksi tidak dikenal!')
-            
-        elif player['mp'] >= skills[aksi]['manacost']:
-            print('{} melakukan jurus {}, dmg: {}'.format(
-                player['name'], skills[aksi]['name'], skills[aksi]['dmg']))
-            player['mp'] = player['mp'] - skills[aksi]['manacost']
-            monster['hp'] = monster['hp'] - skills[aksi]['dmg']
-            # akhir edit
-        else:
-            print('mana tidak cukup!')
-        
-    sleep(1) 
-    print('monster menyerang player dengan dmg: {}'.format(monster['dmg']))
-    player['hp'] = player['hp'] - monster['dmg']
-    sleep(1) 
-    player['mp'] += 20
-    print('\nPlayer HP:{}, Player MP:{}\nMonster HP:{}\n'.format(
-        player['hp'], player['mp'], monster['hp']
-        ))
-
-if player['hp'] > monster['hp']: print('Player Menang')
-else : print('Monster Menang!')
-```
-
-**Penjelasan Keadaan Saat Ini:**
-Kode di atas adalah game sederhana dimana pemain (player) bertarung melawan monster. Pemain memiliki Health Point (HP), Mana Point (MP), damage dasar (dmg), dan dua skill khusus. Monster juga memiliki HP dan damage. Game berjalan dalam loop selama HP pemain dan monster di atas 0. Di setiap giliran, pemain memilih aksi: menyerang (a) atau menggunakan skill (q/w).
-
-**Penjelasan 'Bagaimana' dan 'Mengapa':**
-
-- Kita menggunakan **dictionary** untuk menyimpan data player dan monster karena strukturnya fleksibel dan bisa menampung berbagai jenis data (string, integer, bahkan dictionary lain untuk skills).
-- **Struktur kontrol `while`** digunakan untuk membuat loop permainan selama kedua karakter masih hidup.
-- **Struktur kontrol `if-else`** yang bersarang (nested) digunakan untuk menangani logika pemilihan aksi pemain: apakah itu serangan biasa, skill, atau aksi tidak valid.
-- Kita juga menggunakan `sleep(1)` untuk memberi jeda antar aksi sehingga permainan terasa lebih natural.
-
-**Mempersiapkan Langkah Selanjutnya:**
-Kode ini sudah berfungsi dengan baik, tetapi ada beberapa masalah:
-
-1. **Kode campur aduk:** Semua logika ada dalam satu loop besar. Ini seperti menaruh semua barang di satu kamar—berantakan dan susah dicari.
-2. **Sulit dikembangkan:** Bayangkan jika kita ingin menambah monster lain atau fitur baru. Kita harus mengotak-atik loop utama yang sudah rumit, yang berisiko menimbulkan bug.
-3. **Tidak modular:** Jika kita ingin menggunakan logika serangan yang sama untuk monster, kita harus menyalin-tempel kode, yang tidak efisien.
-
-Oleh karena itu, kita perlu **merapikan kode** dengan memecahnya menjadi bagian-bagian kecil yang disebut **fungsi**. Ini akan memudahkan kita untuk membaca, memahami, dan mengembangkan game ini lebih lanjut.
-
-## Langkah 2: Refactoring dengan Fungsi
-
-**Tujuan:** Sekarang, kita akan memecah kode yang berantakan tadi menjadi beberapa fungsi. Tujuannya adalah meningkatkan **keterbacaan** (readability) dan **kemampuan pemeliharaan** (maintainability) kode.
-
-**Kode:**
+### Membaca Seluruh Isi File
 
 ```python
-from time import sleep
-
-# data player/monster
-player = {
-    'name':'fikri', 'cls':'warrior', 'hp':150,'mp': 100, 'dmg': 15,
-    'skills' : {
-        'q':{'name':'tebasan kilat', 'dmg':50, 'manacost': 40},
-        'w':{'name':'tebasan api', 'dmg':70, 'manacost': 60},
-        },
-    }
-monster = dict(name='goblin', hp=200, dmg=20)
-
-def input_aksi(player):
-    skills = player['skills']
-    print('Masukkan Aksi: ') 
-    for key in skills.keys():
-        print(' |> {} -> {}'.format(key, skills[key]['name']))
-    aksi = input(' |> a -> attack : ')
-    return aksi
-
-def basic_attack(player, musuh):
-    print('{} menyerang {} memberikan dmg sebesar {}'.format(
-            player['name'], musuh['name'], player['dmg']))
-    musuh['hp'] = musuh['hp'] - player['dmg']
-    return musuh
-
-def aksi_dijalankan(aksi, player, musuh):
-    skills = player['skills']
-    if aksi == 'a': 
-        musuh = basic_attack(player,musuh)
-        
-    else :
-        if aksi not in skills.keys():
-            print('aksi tidak dikenal!')
-            
-        elif player['mp'] >= skills[aksi]['manacost']:
-            print('{} melakukan jurus {}, dmg: {}'.format(
-                player['name'], skills[aksi]['name'], skills[aksi]['dmg']))
-            player['mp'] = player['mp'] - skills[aksi]['manacost']
-            musuh['hp'] = musuh['hp'] - skills[aksi]['dmg']
-        else:
-            print('mana tidak cukup!')
-
-    player['mp'] += 20 # sejajar dengan if aksi == 'a'
-    return player, musuh
-    
-
-# main loop
-while player['hp'] > 0 and monster['hp'] > 0:
-
-    # input aksi player
-    aksi = input_aksi(player)
-    # aksi dari player dijalankan
-    player, monster = aksi_dijalankan(aksi, player, monster)
-        
-    # aksi dari monster
-    sleep(1) 
-    player = basic_attack(monster, player)
-
-    # tampilan hp/mp dari player
-    sleep(1) 
-    print('\nPlayer HP:{}, Player MP:{}\nMonster HP:{}\n'.format(
-        player['hp'], player['mp'], monster['hp']
-        ))
-
-if player['hp'] > monster['hp']: print('Player Menang')
-else : print('Monster Menang!')
+file = open("data.txt", "r")  # "r" = mode read (baca)
+isi = file.read()
+file.close()
+print(isi)
 ```
 
-**Penjelasan Keadaan Saat Ini:**
-Kode ini memiliki fungsionalitas yang sama persis dengan Langkah 1. Namun, kodenya jauh lebih terstruktur. Logika yang sebelumnya berantakan di dalam loop sekarang telah dipisah menjadi fungsi-fungsi: `input_aksi`, `basic_attack`, dan `aksi_dijalankan`.
+**Penjelasan:**
 
-**Penjelasan 'Bagaimana' dan 'Mengapa':**
+- `open("data.txt", "r")` membuka file `data.txt` dalam mode baca (`r` = read)
+- `.read()` membaca seluruh isi file menjadi satu string
+- `.close()` menutup file — **penting** agar resource sistem dibebaskan
+- Jika file tidak ditemukan, Python akan menampilkan `FileNotFoundError`
 
-- **Fungsi `input_aksi`:** Bertugas hanya untuk menampilkan pilihan aksi dan menerima input dari user. Ini memisahkan logika input dari logika permainan.
-- **Fungsi `basic_attack`:** Menangani serangan dasar. Dengan membuatnya sebagai fungsi, kita bisa memanggilnya baik untuk player maupun monster (seperti yang terlihat pada `basic_attack(monster, player)`), tanpa perlu menulis kode yang sama dua kali. Ini prinsip **DRY (Don't Repeat Yourself)**.
-- **Fungsi `aksi_dijalankan`:** Menangani semua logika kompleks terkait pemilihan aksi. Fungsi ini menerima input `aksi`, `player`, dan `musuh`, lalu memutuskan apa yang harus dilakukan berdasarkan aksi tersebut.
-- **Loop utama** sekarang menjadi sangat bersih dan mudah dibaca. Alur program terlihat jelas: minta input, jalankan aksi, monster menyerang, tampilkan status.
-  
-**Mempersiapkan Langkah Selanjutnya**
-Dengan struktur yang sudah berfungsi, kode kini lebih siap untuk dikembangkan. Sebagai contoh, bayangkan jika permainan yang semula berbentuk *Player vs Monster* (PvE) diubah menjadi *Player vs Player* (PvP). Pertanyaan yang muncul adalah: langkah apa saja yang perlu dilakukan untuk mewujudkan perubahan tersebut?
-
-1. Kita perlu **dua set data player**, bukan satu player dan satu monster.
-2. Loop utama perlu diubah agar kedua player bergantian memilih aksi.
-3. Fungsi `basic_attack` dan `aksi_dijalankan` sudah bisa digunakan untuk player mana pun karena menerima parameter. Ini keuntungan besar dari refactoring!
-
-Keterbatasan kode saat ini adalah data monster (`monster = dict(...)`) dan logika di loop utama yang masih khusus untuk PvE (misalnya, monster selalu menyerang dengan `basic_attack`). Mari kita evolusi lagi!
-
-## Langkah 3: Evolusi Menuju Game Multiplayer (PvP)
-
-**Tujuan:** Mengembangkan game PvE kita menjadi game Player vs Player (PvP), di mana dua pemain saling bertarung.
-
-**Kode:**
+### Membaca File Baris per Baris
 
 ```python
-from time import sleep
-
-# data player
-player1 = {
-    'name':'fikri', 'cls':'warrior', 'hp':150,'mp': 100, 'dmg': 15,
-    'skills' : {
-        'q':{'name':'tebasan kilat', 'dmg':50, 'manacost': 40},
-        'w':{'name':'tebasan api', 'dmg':70, 'manacost': 60},
-        },
-    }
-
-player2 = {
-    'name':'ihsan', 'cls':'spearman', 'hp':120,'mp': 120, 'dmg': 17,
-    'skills' : {
-        'q':{'name':'tusukan maut', 'dmg':50, 'manacost': 40},
-        'w':{'name':'lemparan tombak nagabumi', 'dmg':70, 'manacost': 60},
-        },
-    }
-
-def input_aksi(player):
-    skills = player['skills']
-    print('Masukkan Aksi: ') 
-    for key in skills.keys():
-        print(' |> {} -> {}'.format(key, skills[key]['name']))
-    aksi = input(' |> a -> attack : ')
-    return aksi
-
-def basic_attack(player, musuh):
-    print('{} menyerang {} memberikan dmg sebesar {}'.format(
-            player['name'], musuh['name'], player['dmg']))
-    musuh['hp'] = musuh['hp'] - player['dmg']
-    return musuh
-
-def aksi_dijalankan(aksi, player, musuh):
-    skills = player['skills']
-    if aksi == 'a': 
-        musuh = basic_attack(player,musuh)
-        
-    else :
-        if aksi not in skills.keys():
-            print('aksi tidak dikenal!')
-            
-        elif player['mp'] >= skills[aksi]['manacost']:
-            print('{} melakukan jurus {}, dmg: {}'.format(
-                player['name'], skills[aksi]['name'], skills[aksi]['dmg']))
-            player['mp'] = player['mp'] - skills[aksi]['manacost']
-            musuh['hp'] = musuh['hp'] - skills[aksi]['dmg']
-        else:
-            print('mana tidak cukup!')
-
-    player['mp'] += 20 # sejajar dengan if aksi == 'a'
-    return player, musuh
-    
-
-# main loop
-while player1['hp'] > 0 and player2['hp'] > 0:
-
-    # input aksi player1
-    print("Giliran Player 1!")
-    aksi = input_aksi(player1)
-    # aksi dari player1 dijalankan
-    player1, player2 = aksi_dijalankan(aksi, player1, player2)
-        
-    sleep(1) 
-    # input aksi player2
-    print("Giliran Player 2!")
-    aksi = input_aksi(player2)
-    # aksi dari player2 dijalankan
-    player2, player1 = aksi_dijalankan(aksi, player2, player1)
-
-    # tampilan hp/mp dari player dan monster
-    sleep(1) 
-    print('\nPlayer1 HP:{}, Player1 MP:{}\n=======\nPlayer2 HP:{}, Player1 MP:{}\n'.format(
-        player1['hp'], player1['mp'], player2['hp'], player2['mp']
-        ))
-
-if player1['hp'] > player2['hp']: print('Player1 Menang')
-elif player1['hp'] < player2['hp']: print('Player2 Menang')
-else : print('Imbang')
+file = open("data.txt", "r")
+for baris in file:
+    print(baris.strip())  # .strip() menghapus newline di akhir
+file.close()
 ```
 
-**Penjelasan Keadaan Saat Ini**
-Permainan kini telah berkembang menjadi mode *Player vs Player* (PvP). Dua pemain, yaitu `player1` dan `player2`, saling berhadapan dengan data karakter yang setara dalam kompleksitas, mencakup nama, HP, MP, *damage*, serta keterampilan (*skill*). Kedua pemain tersebut bergantian menjalankan aksi dalam permainan.
+Membaca baris per baris lebih hemat memori untuk file berukuran besar karena tidak memuat seluruh file sekaligus.
 
-**Penjelasan 'Bagaimana' dan 'Mengapa':**
+### Menulis ke File
 
-- **Perubahan Data:** Kita mengganti dictionary `monster` dengan dictionary `player2`. Struktur datanya sama dengan `player1`, yang membuktikan bahwa fungsi `basic_attack` dan `aksi_dijalankan` kita memang bersifat umum (bisa untuk player atau monster).
-- **Perubahan Loop Utama:** Loop `while` sekarang memeriksa HP kedua player. Di dalam loop, giliran setiap player ditandai dengan pesan `print("Giliran Player X!")`.
-- **Fungsi Tetap Sama:** Kita tidak perlu mengubah *isi* dari fungsi `input_aksi`, `basic_attack`, atau `aksi_dijalankan` sama sekali. Kita hanya perlu memanggilnya dengan parameter yang berbeda (`player1` dan `player2` bergantian sebagai `player` dan `musuh`). Ini menghemat banyak waktu dan tenaga!
-- **Kondisi Akhir:** Kita menambahkan kondisi `elif` untuk menangani kemungkinan hasil imbang.
+```python
+file = open("output.txt", "w")  # "w" = mode write (tulis)
+file.write("Baris pertama\\n")
+file.write("Baris kedua\\n")
+file.close()
+```
 
-## Keterbatasan untuk Pengembangan Lebih Lanjut
+**Penjelasan:**
 
-Meskipun permainan PvP yang telah dibuat sudah berfungsi dengan baik, selalu terdapat ruang untuk pengembangan lebih lanjut. Beberapa kemungkinan perbaikan yang dapat dipertimbangkan antara lain:
+- Mode `"w"` akan **menimpa** file jika sudah ada, atau membuat file baru jika belum ada
+- `.write()` menulis string ke file (tidak otomatis menambah newline)
+- Mode lain: `"a"` (append — menambah di akhir tanpa menimpa)
 
-1. **Pilihan Kelas Pemain:** Pada versi sebelumnya, pemain hanya dapat menggunakan kelas yang telah ditentukan. Sebagai pengembangan, permainan dapat dibuat agar setiap pemain dapat memilih kelas tertentu, misalnya *Swordsman*, *Spearman*, *Mage*, atau *Paladin*.
+### Menggunakan `with` (Context Manager)
 
-2. **AI untuk Monster:** Jika ingin menambahkan kembali mode PvE, monster dapat diberikan kemampuan untuk menggunakan keterampilan layaknya pemain. Untuk itu, diperlukan fungsi AI yang dapat menentukan aksi yang dilakukan oleh monster.
+Cara yang lebih aman dan direkomendasikan untuk bekerja dengan file adalah menggunakan statement `with`. Dengan `with`, file otomatis ditutup bahkan jika terjadi error:
 
-3. **Manajemen Kode yang Lebih Baik:** Seiring bertambahnya jumlah keterampilan atau properti pemain, struktur data dalam bentuk *dictionary* akan menjadi semakin panjang dan sulit dikelola. Dalam hal ini, penggunaan **kelas (Class)** dengan pendekatan Pemrograman Berorientasi Objek (OOP) dapat menjadi solusi yang lebih rapi dan terstruktur.
+```python
+with open("data.txt", "r") as file:
+    isi = file.read()
+    print(isi)
+# File otomatis tertutup di sini — tidak perlu .close()
+```
 
-Poin-poin di atas merupakan tantangan yang dapat dicoba secara mandiri untuk melanjutkan pengembangan permainan.
+```python
+# Membaca baris per baris dengan with
+with open("data.txt", "r") as file:
+    for nomor, baris in enumerate(file, start=1):
+        print(f"Baris {nomor}: {baris.strip()}")
+```
 
-## Ringkasan Pelajaran
+**Output (contoh jika file berisi 3 baris):**
 
-Perjalanan evolusi kode dalam bab ini dapat dirangkum sebagai berikut:
+```text
+Baris 1: Halo dunia
+Baris 2: Belajar Python
+Baris 3: Sangat menyenangkan
+```
 
-1. **Langkah 1 (Dasar):** Kita memulai dengan kode yang masih sederhana dan belum terstruktur dengan baik, namun sudah berfungsi. Pada tahap ini, kita belajar menggunakan **dictionary** untuk menyimpan data yang lebih kompleks, serta **struktur kontrol** (`while`, `if-elif-else`) untuk mengatur alur permainan. Keterbatasannya adalah kode tidak modular dan sulit dikembangkan lebih lanjut.
+## Bekerja dengan JSON
 
-2. **Langkah 2 (Refactoring):** Kita kemudian memperkenalkan **fungsi** untuk memecah kode menjadi bagian-bagian yang lebih spesifik. Hal ini meningkatkan keterbacaan sekaligus memudahkan pemeliharaan. Prinsip **DRY (Don't Repeat Yourself)** diterapkan, misalnya dengan membuat fungsi `basic_attack` yang dapat digunakan oleh berbagai karakter.
+**JSON** (_JavaScript Object Notation_) adalah format pertukaran data yang sangat populer. JSON sangat mirip dengan dictionary di Python, sehingga mudah digunakan.
 
-3. **Langkah 3 (Evolusi PvP):** Dengan fondasi fungsi yang sudah terbangun, kita dapat mengubah permainan dari PvE menjadi PvP hanya dengan menyesuaikan **data** (dari monster menjadi player2) dan **logika utama** (urutan pemanggilan fungsi). Perubahan ini tidak memerlukan penyesuaian pada isi fungsi-fungsi yang telah dibuat.
+### Menyimpan Data ke JSON
 
-Inti dari pembelajaran ini adalah pentingnya merencanakan struktur kode dengan baik. Mulailah dari bentuk sederhana, lalu lakukan refactoring ke dalam fungsi-fungsi yang jelas agar kode dapat berkembang dengan lebih mudah di masa depan.
+```python
+import json
+
+data = {
+    "nama": "Budi",
+    "usia": 17,
+    "hobi": ["membaca", "coding", "sepak bola"]
+}
+
+with open("data.json", "w") as file:
+    json.dump(data, file, indent=4)
+
+print("Data berhasil disimpan ke data.json")
+```
+
+**Output (isi file `data.json`):**
+
+```json
+{
+  "nama": "Budi",
+  "usia": 17,
+  "hobi": ["membaca", "coding", "sepak bola"]
+}
+```
+
+Parameter `indent=4` membuat file JSON rapi dan mudah dibaca manusia.
+
+### Membaca Data dari JSON
+
+```python
+import json
+
+with open("data.json", "r") as file:
+    data = json.load(file)
+
+print(f"Nama: {data['nama']}")
+print(f"Usia: {data['usia']}")
+print(f"Hobi: {', '.join(data['hobi'])}")
+```
+
+**Output:**
+
+```text
+Nama: Budi
+Usia: 17
+Hobi: membaca, coding, sepak bola
+```
+
+`json.load()` mengubah string JSON menjadi dictionary Python, siap untuk diproses.
+
+## Bekerja dengan CSV
+
+**CSV** (_Comma-Separated Values_) adalah format tabular sederhana yang sering digunakan untuk spreadsheet dan data export. Python memiliki modul `csv` bawaan.
+
+### Menulis CSV
+
+```python
+import csv
+
+data = [
+    ["Nama", "Kelas", "Nilai"],
+    ["Budi", "10 TKJ", 85],
+    ["Siti", "10 MM", 92],
+    ["Andi", "10 RPL", 78],
+]
+
+with open("siswa.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    for baris in data:
+        writer.writerow(baris)
+
+print("Data berhasil ditulis ke siswa.csv")
+```
+
+### Membaca CSV
+
+```python
+import csv
+
+with open("siswa.csv", "r") as file:
+    reader = csv.reader(file)
+    for baris in reader:
+        print(f"{baris[0]:10} | {baris[1]:10} | {baris[2]:5}")
+```
+
+**Output:**
+
+```text
+Nama       | Kelas      | Nilai
+Budi       | 10 TKJ     | 85
+Siti       | 10 MM      | 92
+Andi       | 10 RPL     | 78
+```
+
+### Membaca CSV sebagai Dictionary
+
+Cara ini lebih mudah dibaca karena tiap kolom diakses berdasarkan nama header:
+
+```python
+import csv
+
+with open("siswa.csv", "r") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        print(f"{row['Nama']} dari kelas {row['Kelas']} mendapat nilai {row['Nilai']}")
+```
+
+## Bekerja dengan Path dan Folder
+
+Modul `pathlib` (tersedia sejak Python 3.4) adalah cara modern untuk menangani path file dan folder.
+
+### Cek Keberadaan File atau Folder
+
+```python
+from pathlib import Path
+
+# Cek apakah file ada
+if Path("data.txt").exists():
+    print("File data.txt ditemukan!")
+else:
+    print("File data.txt tidak ditemukan.")
+
+# Cek apakah folder ada
+if Path("hasil").exists():
+    print("Folder 'hasil' sudah ada.")
+else:
+    print("Folder 'hasil' belum ada.")
+```
+
+### Membuat Folder
+
+```python
+from pathlib import Path
+
+Path("hasil_scraping").mkdir(exist_ok=True)
+print("Folder hasil_scraping siap digunakan.")
+```
+
+Parameter `exist_ok=True` mencegah error jika folder sudah ada.
+
+### Menelusuri Isi Folder
+
+```python
+from pathlib import Path
+
+folder = Path(".")
+print("Isi folder saat ini:")
+for item in folder.iterdir():
+    tipe = "Folder" if item.is_dir() else "File"
+    print(f"  [{tipe}] {item.name}")
+```
+
+### Menggabungkan Path
+
+```python
+from pathlib import Path
+
+folder = Path("hasil_scraping")
+file = folder / "data.json"  # Path digabung otomatis
+
+print(file)  # Output: hasil_scraping/data.json
+
+# Menulis ke path hasil gabungan
+import json
+data = {"status": "sukses"}
+with open(file, "w") as f:
+    json.dump(data, f, indent=4)
+```
+
+## Menerima Argumen dari Command Line
+
+Program Python bisa menerima argumen langsung dari command line melalui `sys.argv`. Ini sangat berguna untuk membuat tool yang fleksibel tanpa harus menggunakan `input()`.
+
+### sys.argv Dasar
+
+Buat file `tool.py`:
+
+```python
+import sys
+
+print(f"Jumlah argumen: {len(sys.argv)}")
+print(f"Argumen: {sys.argv}")
+
+if len(sys.argv) >= 2:
+    print(f"Nama file: {sys.argv[0]}")
+    for i, arg in enumerate(sys.argv[1:], start=1):
+        print(f"  Argumen ke-{i}: {arg}")
+```
+
+Jalankan dari terminal:
+
+```bash
+python tool.py halo dunia 123
+```
+
+**Output:**
+
+```text
+Jumlah argumen: 4
+Argumen: ['tool.py', 'halo', 'dunia', '123']
+Nama file: tool.py
+  Argumen ke-1: halo
+  Argumen ke-2: dunia
+  Argumen ke-3: 123
+```
+
+### Studi Kasus: File Reader Sederhana
+
+Mari gabungkan semua yang sudah dipelajari untuk membuat program yang membaca dan menampilkan file dari command line:
+
+```python
+import sys
+from pathlib import Path
+
+def baca_file(nama_file):
+    path = Path(nama_file)
+
+    if not path.exists():
+        print(f"Error: File '{nama_file}' tidak ditemukan.")
+        return
+
+    if not path.is_file():
+        print(f"Error: '{nama_file}' bukan sebuah file.")
+        return
+
+    print(f"=== Isi file: {nama_file} ===")
+    with open(path, "r") as f:
+        for nomor, baris in enumerate(f, start=1):
+            print(f"{nomor:4} | {baris.rstrip()}")
+
+# Main
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Cara pakai: python baca_file.py <nama_file>")
+        print("Contoh  : python baca_file.py data.txt")
+    else:
+        baca_file(sys.argv[1])
+```
+
+**Cara pakai di terminal:**
+
+```bash
+python baca_file.py data.txt
+```
+
+## Studi Kasus: Manajer Tugas Sederhana
+
+Mari kita buat program manajer tugas yang menyimpan data ke file JSON, menggabungkan konsep file I/O, JSON, dan menu CLI yang sudah dipelajari:
+
+```python
+import json
+from pathlib import Path
+
+FILE_TUGAS = "tugas.json"
+
+def muat_tugas():
+    """Membaca daftar tugas dari file JSON"""
+    if Path(FILE_TUGAS).exists():
+        with open(FILE_TUGAS, "r") as f:
+            return json.load(f)
+    return []
+
+def simpan_tugas(tugas_list):
+    """Menyimpan daftar tugas ke file JSON"""
+    with open(FILE_TUGAS, "w") as f:
+        json.dump(tugas_list, f, indent=4)
+
+def main():
+    tugas_list = muat_tugas()
+
+    while True:
+        print("\\n=== MANAJER TUGAS ===")
+        print("1. Lihat semua tugas")
+        print("2. Tambah tugas baru")
+        print("3. Tandai tugas selesai")
+        print("4. Hapus tugas")
+        print("5. Keluar")
+
+        pilihan = input("Pilih menu (1-5): ")
+
+        if pilihan == "1":
+            if not tugas_list:
+                print(">> Belum ada tugas.")
+            else:
+                for i, t in enumerate(tugas_list, start=1):
+                    status = "[✓]" if t.get("selesai") else "[ ]"
+                    print(f"  {i}. {status} {t['nama']}")
+
+        elif pilihan == "2":
+            nama = input(">> Nama tugas: ")
+            tugas_list.append({"nama": nama, "selesai": False})
+            simpan_tugas(tugas_list)
+            print(f">> Tugas '{nama}' ditambahkan!")
+
+        elif pilihan == "3":
+            if not tugas_list:
+                print(">> Belum ada tugas.")
+                continue
+            for i, t in enumerate(tugas_list, start=1):
+                status = "[✓]" if t.get("selesai") else "[ ]"
+                print(f"  {i}. {status} {t['nama']}")
+            no = int(input(">> Nomor tugas yang selesai: "))
+            if 1 <= no <= len(tugas_list):
+                tugas_list[no-1]["selesai"] = True
+                simpan_tugas(tugas_list)
+                print(">> Tugas ditandai selesai!")
+
+        elif pilihan == "4":
+            if not tugas_list:
+                print(">> Belum ada tugas.")
+                continue
+            for i, t in enumerate(tugas_list, start=1):
+                print(f"  {i}. {t['nama']}")
+            no = int(input(">> Nomor tugas yang dihapus: "))
+            if 1 <= no <= len(tugas_list):
+                dihapus = tugas_list.pop(no-1)
+                simpan_tugas(tugas_list)
+                print(f">> Tugas '{dihapus['nama']}' dihapus!")
+
+        elif pilihan == "5":
+            print(">> Sampai jumpa!")
+            break
+
+        else:
+            print(">> Pilihan tidak valid!")
+
+if __name__ == "__main__":
+    main()
+```
+
+Program ini menyimpan data tugas ke `tugas.json` sehingga data tetap ada meskipun program sudah ditutup.
+
+## Kesimpulan
+
+Dalam bab ini, kita telah mempelajari tiga kemampuan penting:
+
+1. **File I/O** — Membaca dan menulis file teks menggunakan `open()`, `with`, dan berbagai mode (`r`, `w`, `a`)
+2. **Format data** — Bekerja dengan JSON (`json.dump`/`json.load`) dan CSV (`csv.writer`/`csv.reader`) untuk menyimpan dan membaca data terstruktur
+3. **Path & folder** — Menggunakan `pathlib` untuk mengecek, membuat, dan menelusuri file dan folder
+4. **CLI arguments** — Menerima argumen dari command line dengan `sys.argv` untuk membuat tool yang fleksibel
+
+Kemampuan ini adalah fondasi untuk automation, scripting, scraping, dan hampir semua aplikasi Python di dunia nyata.
+
+> **Loncat ke depan:** File JSON dan CSV cocok untuk data kecil. Ketika data bertambah banyak, saling berhubungan, atau perlu dicari dengan cepat, kita akan beralih ke **basis data relasional** — lihat **Bab 19** tentang SQLite dan SQL.
+
+## Latihan
+
+1. Buat program yang membaca file teks dan menghitung jumlah kata, jumlah baris, dan jumlah karakter di dalamnya
+2. Buat program yang meminta data siswa (nama, kelas, nilai) dan menyimpannya ke file CSV, lalu bisa dibaca kembali
+3. Buat program CLI yang menerima nama folder sebagai argumen dan menampilkan daftar semua file di dalam folder tersebut beserta ukurannya
+4. Modifikasi program Manajer Tugas di atas agar bisa menyimpan tanggal deadline untuk setiap tugas
+5. Buat program "catatan harian" sederhana yang menyimpan catatan per tanggal dalam format JSON

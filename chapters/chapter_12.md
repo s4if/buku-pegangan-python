@@ -8,8 +8,8 @@ Python sangat terkenal karena ekosistem modulnya yang besar dan beragam. Hampir 
 
 ## Apa itu Modul dan Library?
 
-* **Modul** adalah file Python (berekstensi `.py`) yang berisi kumpulan fungsi, variabel, atau kelas yang bisa digunakan kembali. Modul membantu kita mengorganisir kode agar lebih rapi.
-* **Library** adalah kumpulan dari banyak modul yang dikemas bersama untuk tujuan tertentu. Misalnya library `NumPy` berisi banyak modul untuk perhitungan numerik.
+- **Modul** adalah file Python (berekstensi `.py`) yang berisi kumpulan fungsi, variabel, atau kelas yang bisa digunakan kembali. Modul membantu kita mengorganisir kode agar lebih rapi.
+- **Library** adalah kumpulan dari banyak modul yang dikemas bersama untuk tujuan tertentu. Misalnya library `NumPy` berisi banyak modul untuk perhitungan numerik.
 
 > **Analogi sederhana:** Modul seperti sebuah alat tunggal (misalnya obeng), sedangkan library seperti kotak peralatan yang berisi banyak alat (obeng, palu, kunci inggris, dll).
 
@@ -131,8 +131,8 @@ Kekurangan: bisa membuat kode sulit dibaca jika terlalu banyak dipendekkan.
 
 Selain modul tunggal (file `.py`), Python juga mendukung **paket** (package).
 
-* **Paket** adalah folder yang berisi banyak modul, sehingga memudahkan pengorganisasian kode dalam skala besar.
-* Agar sebuah folder dikenali sebagai paket Python, di dalamnya biasanya terdapat file khusus bernama `__init__.py`.
+- **Paket** adalah folder yang berisi banyak modul, sehingga memudahkan pengorganisasian kode dalam skala besar.
+- Agar sebuah folder dikenali sebagai paket Python, di dalamnya biasanya terdapat file khusus bernama `__init__.py`.
 
 **Peran `__init__.py`:**
 
@@ -186,43 +186,202 @@ print(utils.pangkat(2, 5))                   # Output: 32
 
 ## Kapan Menggunakan Teknik Import Tertentu?
 
-* **`import modul`**
+- **`import modul`**
 
-  * Kelebihan: jelas asal fungsi.
-  * Kekurangan: penulisan lebih panjang.
-  * Waktu Tepat: saat ingin menjaga kejelasan kode.
+  - Kelebihan: jelas asal fungsi.
+  - Kekurangan: penulisan lebih panjang.
+  - Waktu Tepat: saat ingin menjaga kejelasan kode.
 
-* **`from modul import ...`**
+- **`from modul import ...`**
 
-  * Kelebihan: lebih singkat.
-  * Kekurangan: berisiko terjadi konflik nama variabel/fungsi.
-  * Waktu Tepat: jika hanya butuh beberapa fungsi dari modul.
+  - Kelebihan: lebih singkat.
+  - Kekurangan: berisiko terjadi konflik nama variabel/fungsi.
+  - Waktu Tepat: jika hanya butuh beberapa fungsi dari modul.
 
-* **`import modul as alias`**
+- **`import modul as alias`**
 
-  * Kelebihan: penulisan ringkas, umum dipakai.
-  * Kekurangan: bisa membingungkan jika alias tidak jelas.
-  * Waktu Tepat: untuk library populer dengan alias umum (misalnya `numpy as np`, `pandas as pd`).
+  - Kelebihan: penulisan ringkas, umum dipakai.
+  - Kekurangan: bisa membingungkan jika alias tidak jelas.
+  - Waktu Tepat: untuk library populer dengan alias umum (misalnya `numpy as np`, `pandas as pd`).
 
-* **`from modul import ... as ...`**
+- **`from modul import ... as ...`**
 
-  * Kelebihan: sangat ringkas.
-  * Kekurangan: bisa menurunkan keterbacaan jika terlalu sering dipakai.
-  * Waktu Tepat: jika hanya satu-dua fungsi dipakai terus-menerus.
+  - Kelebihan: sangat ringkas.
+  - Kekurangan: bisa menurunkan keterbacaan jika terlalu sering dipakai.
+  - Waktu Tepat: jika hanya satu-dua fungsi dipakai terus-menerus.
 
-* **Paket dengan `__init__.py`**
+- **Paket dengan `__init__.py`**
 
-  * Kelebihan: rapi, mudah diatur dalam folder.
-  * Kekurangan: perlu manajemen struktur folder yang lebih disiplin.
-  * Waktu Tepat: saat mengerjakan proyek besar dengan banyak modul.
+  - Kelebihan: rapi, mudah diatur dalam folder.
+  - Kekurangan: perlu manajemen struktur folder yang lebih disiplin.
+  - Waktu Tepat: saat mengerjakan proyek besar dengan banyak modul.
 
 ## Kesimpulan
 
-* **Modul** adalah file Python yang berisi fungsi/kelas/variabel, sedangkan **library** adalah kumpulan modul.
-* Ada tiga jenis modul: **built-in**, **user-defined**, dan **third-party library**.
-* Untuk menggunakan modul, kita harus melakukan **import**.
-* Python menyediakan beberapa cara import: `import modul`, `from modul import ...`, `import modul as ...`, dan `from modul import ... as ...`.
-* **Paket (package)** memungkinkan pengorganisasian modul dalam folder dengan bantuan file `__init__.py`.
-* Pemilihan teknik import bergantung pada kebutuhan: ringkas, jelas, atau fleksibel.
+- **Modul** adalah file Python yang berisi fungsi/kelas/variabel, sedangkan **library** adalah kumpulan modul.
+- Ada tiga jenis modul: **built-in**, **user-defined**, dan **third-party library**.
+- Untuk menggunakan modul, kita harus melakukan **import**.
+- Python menyediakan beberapa cara import: `import modul`, `from modul import ...`, `import modul as ...`, dan `from modul import ... as ...`.
+- **Paket (package)** memungkinkan pengorganisasian modul dalam folder dengan bantuan file `__init__.py`.
+- Pemilihan teknik import bergantung pada kebutuhan: ringkas, jelas, atau fleksibel.
 
 Dengan memahami modul, library, mekanisme import, serta paket dengan `__init__.py`, kita bisa menulis program Python yang lebih rapi, terstruktur, dan siap digunakan dalam skala kecil maupun besar.
+
+## Modul Bawaan yang Penting Dikuasai
+
+Python menyediakan puluhan modul bawaan yang sangat berguna. Berikut adalah modul-modul yang paling sering digunakan dalam scripting, automation, dan pengembangan aplikasi.
+
+### Modul `os` — Berinteraksi dengan Sistem Operasi
+
+Modul `os` memungkinkan kita berinteraksi dengan sistem operasi: mengakses folder, environment variable, dan menjalankan perintah sistem.
+
+```python
+import os
+
+# Mendapatkan folder kerja saat ini
+print("Folder saat ini:", os.getcwd())
+
+# Melihat isi folder
+print("\\nIsi folder:")
+for item in os.listdir("."):
+    print(f"  - {item}")
+
+# Membuat folder baru
+os.makedirs("data/hasil", exist_ok=True)
+
+# Membaca environment variable
+home = os.environ.get("HOME")  # Linux/macOS
+print(f"\\nHome directory: {home}")
+
+# Menggabungkan path (cross-platform)
+path = os.path.join("data", "hasil", "output.json")
+print(f"Path: {path}")
+```
+
+### Modul `shutil` — Operasi File Tingkat Tinggi
+
+`shutil` menyediakan fungsi untuk menyalin, memindahkan, dan menghapus file beserta folder.
+
+```python
+import shutil
+
+# Menyalin file
+shutil.copy("data.txt", "backup/data.txt")
+
+# Menyalin seluruh folder beserta isinya
+shutil.copytree("data", "data_backup")
+
+# Memindahkan file
+shutil.move("lama.txt", "baru.txt")
+
+# Menghapus folder beserta isinya (hati-hati!)
+# shutil.rmtree("folder_lama")
+```
+
+### Modul `subprocess` — Menjalankan Program Eksternal
+
+Modul `subprocess` memungkinkan kita menjalankan program atau perintah sistem dari dalam Python.
+
+```python
+import subprocess
+
+# Menjalankan perintah sederhana
+hasil = subprocess.run(["echo", "Halo dari subprocess!"], capture_output=True, text=True)
+print(hasil.stdout)
+
+# Mengecek versi Python dari command line
+hasil = subprocess.run(["python", "--version"], capture_output=True, text=True)
+print("Versi Python:", hasil.stdout.strip())
+
+# Menjalankan perintah dengan error handling
+try:
+    subprocess.run(["ping", "-c", "3", "google.com"], check=True)
+    print("Ping berhasil!")
+except subprocess.CalledProcessError:
+    print("Ping gagal!")
+```
+
+**Catatan keamanan:** Hati-hati menggunakan `subprocess` dengan input dari pengguna — selalu validasi input untuk mencegah command injection.
+
+### Modul `argparse` — Menerima Argumen CLI yang Profesional
+
+Di bab sebelumnya kita menggunakan `sys.argv` untuk menerima argumen CLI. Modul `argparse` menyediakan cara yang lebih powerful dan user-friendly:
+
+```python
+import argparse
+
+parser = argparse.ArgumentParser(description="Tool untuk memproses file teks")
+
+parser.add_argument("file", help="Nama file yang akan diproses")
+parser.add_argument("-o", "--output", help="Nama file output", default="hasil.txt")
+parser.add_argument("-v", "--verbose", action="store_true", help="Tampilkan log detail")
+
+args = parser.parse_args()
+
+if args.verbose:
+    print(f"[INFO] Memproses file: {args.file}")
+    print(f"[INFO] Output akan disimpan ke: {args.output}")
+
+# ... logika pemrosesan file ...
+print(f"Memproses {args.file} -> {args.output}")
+```
+
+Cara menjalankan:
+
+```bash
+python tool.py data.txt -o hasil.json -v
+python tool.py --help  # Menampilkan bantuan otomatis
+```
+
+## Ekosistem Library Pihak Ketiga
+
+Salah satu kekuatan terbesar Python adalah ekosistem library pihak ketiga yang sangat kaya. Berikut adalah library populer berdasarkan domain yang akan kita pelajari:
+
+| Domain              | Library          | Kegunaan                                    |
+| ------------------- | ---------------- | ------------------------------------------- |
+| **Web Scraping**    | `requests`       | Mengambil data dari website (HTTP client)   |
+|                     | `beautifulsoup4` | Memparsing dan mengekstrak data HTML        |
+| **Web Development** | `flask`          | Framework web ringan untuk API dan aplikasi |
+|                     | `fastapi`        | Framework web modern untuk API              |
+| **Data & AI**       | `openai`         | Client resmi untuk OpenAI API (ChatGPT)     |
+|                     | `python-dotenv`  | Membaca konfigurasi dari file `.env`        |
+| **Security**        | `python-nmap`    | Wrapper untuk tool nmap                     |
+|                     | `scapy`          | Manipulasi dan analisis paket jaringan      |
+
+Semua library di atas diinstal menggunakan pip:
+
+```bash
+pip install requests beautifulsoup4 flask python-dotenv
+```
+
+## Mengelola Proyek dengan Virtual Environment
+
+Saat mengerjakan proyek nyata, setiap proyek sebaiknya memiliki lingkungan Python-nya sendiri. Ini mencegah konflik versi library antar proyek.
+
+### Membuat dan Mengaktifkan venv
+
+```bash
+# Membuat virtual environment
+python -m venv proyekku
+
+# Mengaktifkan (Linux/macOS)
+source proyekku/bin/activate
+
+# Mengaktifkan (Windows)
+proyekku\\Scripts\\activate
+
+# Menonaktifkan
+deactivate
+```
+
+### Menyimpan Daftar Library (requirements.txt)
+
+Setelah menginstal library yang dibutuhkan, simpan daftarnya agar orang lain bisa mereplikasi lingkungan yang sama:
+
+```bash
+# Menyimpan daftar library
+pip freeze > requirements.txt
+
+# Di komputer lain, instal ulang semua library
+pip install -r requirements.txt
+```

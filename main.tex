@@ -19,11 +19,15 @@
 \input{chapter_breaks.tex}
 \input{blockquote.tex}
 \input{table_styling.tex}
+\input{toc_styling.tex}
 
 % Font settings using fontspec
 \usepackage{fontspec}
 \setmainfont{Ubuntu Nerd Font} % Set your main font
 \setmonofont{UbuntuMono Nerd Font} % Set your monospace (code) font
+
+% Unicode character fallbacks
+\input{unicode_fallback.tex}
 
 % Load hyperref LAST to prevent command conflicts
 \input{hyperref_setup.tex}

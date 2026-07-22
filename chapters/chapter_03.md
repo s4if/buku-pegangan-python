@@ -35,10 +35,10 @@ Contohnya, dalam Python kita menuliskan:
 print("Halo Dunia")
 ```
 
-* **Alphabet**: huruf `p`, `r`, `i`, `n`, `t`, tanda kurung, dan tanda kutip.
-* **Lexis**: kata `print` adalah keyword bawaan Python.
-* **Syntax**: penulisan fungsi harus menggunakan tanda kurung.
-* **Semantics**: instruksi ini bermakna “tampilkan teks Halo Dunia ke layar”.
+- **Alphabet**: huruf `p`, `r`, `i`, `n`, `t`, tanda kurung, dan tanda kutip.
+- **Lexis**: kata `print` adalah keyword bawaan Python.
+- **Syntax**: penulisan fungsi harus menggunakan tanda kurung.
+- **Semantics**: instruksi ini bermakna “tampilkan teks Halo Dunia ke layar”.
 
 ## Evolusi Bahasa Pemrograman
 
@@ -60,39 +60,39 @@ Agar source code dapat dieksekusi oleh komputer, ia harus diterjemahkan ke bahas
 2. **Interpretasi (Interpretation)**
    Source code dibaca dan dijalankan baris demi baris setiap kali program dijalankan.
 
-Ada pula pendekatan **Hybrid** yang menggabungkan keduanya, seperti Java dan C#. Dalam bahasa ini, source code dikompilasi terlebih dahulu menjadi *bytecode*, lalu dijalankan oleh mesin virtual (misalnya Java Virtual Machine). Hal ini memungkinkan portabilitas yang lebih tinggi.
+Ada pula pendekatan **Hybrid** yang menggabungkan keduanya, seperti Java dan C#. Dalam bahasa ini, source code dikompilasi terlebih dahulu menjadi _bytecode_, lalu dijalankan oleh mesin virtual (misalnya Java Virtual Machine). Hal ini memungkinkan portabilitas yang lebih tinggi.
 
 ### Compilation
 
 Dalam metode kompilasi:
 
-* Source code diterjemahkan sekali, menghasilkan file **executable** (misalnya `program.exe` di Windows atau `program` di Linux).
-* File executable ini dapat dijalankan berkali-kali tanpa perlu menerjemahkan ulang.
-* Jika source code diubah, maka harus dikompilasi ulang.
-* Program penerjemah yang digunakan disebut **compiler**.
+- Source code diterjemahkan sekali, menghasilkan file **executable** (misalnya `program.exe` di Windows atau `program` di Linux).
+- File executable ini dapat dijalankan berkali-kali tanpa perlu menerjemahkan ulang.
+- Jika source code diubah, maka harus dikompilasi ulang.
+- Program penerjemah yang digunakan disebut **compiler**.
 
 **Contoh bahasa yang menggunakan kompilasi:**
 
-* C
-* C++
-* Rust
-* Go
-* Pascal
+- C
+- C++
+- Rust
+- Go
+- Pascal
 
 ### Interpretation
 
 Dalam metode interpretasi:
 
-* Kode program tidak diterjemahkan sekaligus, melainkan baris demi baris saat dijalankan.
-* Proses ini dilakukan oleh **interpreter**.
-* Program yang menggunakan interpretasi biasanya harus didistribusikan bersama interpreter.
+- Kode program tidak diterjemahkan sekaligus, melainkan baris demi baris saat dijalankan.
+- Proses ini dilakukan oleh **interpreter**.
+- Program yang menggunakan interpretasi biasanya harus didistribusikan bersama interpreter.
 
 **Contoh bahasa berbasis interpretasi:**
 
-* Python
-* JavaScript
-* PHP
-* Ruby
+- Python
+- JavaScript
+- PHP
+- Ruby
 
 ### Perbandingan Compilation dan Interpretation
 
@@ -109,21 +109,21 @@ Bahasa pemrograman dapat diklasifikasikan menjadi tiga tingkatan:
 
 1. **Bahasa Tingkat Rendah (Low-Level Language)**
 
-   * Sangat dekat dengan mesin.
-   * Biasanya berupa bahasa rakitan (assembly).
-   * Contoh instruksi: `MOV`, `SUB`, `JMP`.
-   * Digunakan untuk pemrograman sistem, driver perangkat keras, atau optimasi performa.
+   - Sangat dekat dengan mesin.
+   - Biasanya berupa bahasa rakitan (assembly).
+   - Contoh instruksi: `MOV`, `SUB`, `JMP`.
+   - Digunakan untuk pemrograman sistem, driver perangkat keras, atau optimasi performa.
 
 2. **Bahasa Tingkat Menengah (Middle-Level Language)**
 
-   * Menggabungkan konsep bahasa rendah dan tinggi.
-   * C adalah contoh klasik, karena dapat digunakan untuk mengakses hardware sekaligus menulis program aplikasi.
+   - Menggabungkan konsep bahasa rendah dan tinggi.
+   - C adalah contoh klasik, karena dapat digunakan untuk mengakses hardware sekaligus menulis program aplikasi.
 
 3. **Bahasa Tingkat Tinggi (High-Level Language)**
 
-   * Mendekati bahasa manusia dan lebih mudah dipahami.
-   * Banyak menyediakan abstraksi sehingga programmer tidak perlu memikirkan detail mesin.
-   * Contoh: Python, Java, C++, PHP, Kotlin, JavaScript.
+   - Mendekati bahasa manusia dan lebih mudah dipahami.
+   - Banyak menyediakan abstraksi sehingga programmer tidak perlu memikirkan detail mesin.
+   - Contoh: Python, Java, C++, PHP, Kotlin, JavaScript.
 
 ## Penutup
 

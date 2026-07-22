@@ -1,4 +1,6 @@
 % chapter_breaks.tex
-% Chapter breaks setup
-\usepackage{sectsty}
-\sectionfont{\clearpage}
+% Start each numbered section on a new page.
+% Avoids sectsty (which warns about \underbar/\underline being
+% redefined by unicode-math in pandoc's default XeLaTeX template).
+\let\origsection\section
+\renewcommand{\section}{\clearpage\origsection}

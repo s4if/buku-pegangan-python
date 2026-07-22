@@ -467,11 +467,11 @@ for i in range(5):
 **Output yang diharapkan:**
 
 ```text
-1 2 3 4 5 
-1 2 3 4 5 
-1 2 3 4 5 
-1 2 3 4 5 
-1 2 3 4 5 
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
 ```
 
 ### Membuat Pola dengan Nested Loop
@@ -490,11 +490,11 @@ for i in range(1, tinggi + 1):
 **Output:**
 
 ```text
-* 
-* * 
-* * * 
-* * * * 
-* * * * * 
+*
+* *
+* * *
+* * * *
+* * * * *
 ```
 
 ```python
@@ -508,11 +508,11 @@ for i in range(1, 6):
 **Output:**
 
 ```text
-1 
-1 2 
-1 2 3 
-1 2 3 4 
-1 2 3 4 5 
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
 ```
 
 ### Kombinasi Percabangan dan Perulangan
@@ -558,7 +558,7 @@ for num in range(1, 21):
 
 ```text
 Bilangan prima antara 1-20:
-2 3 5 7 11 13 17 19 
+2 3 5 7 11 13 17 19
 ```
 
 ### Penggunaan `break` dan `continue`
@@ -604,7 +604,7 @@ for i in range(5):
 **Output:**
 
 ```text
-0 1 2 4 
+0 1 2 4
 ```
 
 Contoh praktis:
@@ -622,7 +622,7 @@ for num in range(1, 11):
 
 ```text
 Bilangan ganjil antara 1-10:
-1 3 5 7 9 
+1 3 5 7 9
 ```
 
 ## Kesimpulan
@@ -637,6 +637,58 @@ Struktur kontrol adalah tulang punggung pemrograman yang memungkinkan kita membu
 6. **Penggunaan break dan continue** untuk mengontrol alur perulangan
 
 Pemahaman yang solid tentang konsep-konsep ini akan menjadi fondasi yang kuat untuk mempelajari topik pemrograman Python yang lebih advanced di bab-bab berikutnya.
+
+## Studi Kasus: Membuat Menu CLI Interaktif
+
+Dalam kehidupan nyata, banyak program Python yang berjalan di terminal dan menampilkan menu pilihan kepada pengguna. Pola ini sangat umum untuk tools CLI (Command Line Interface) seperti scraper, automation script, atau admin tools. Mari kita buat contoh sederhana:
+
+```python
+# Menu CLI interaktif
+while True:
+    print("\\n=== MENU UTAMA ===")
+    print("1. Lihat daftar tugas")
+    print("2. Tambah tugas baru")
+    print("3. Hapus tugas")
+    print("4. Keluar")
+
+    pilihan = input("Pilih menu (1-4): ")
+
+    if pilihan == "1":
+        print(">> Menampilkan daftar tugas...")
+    elif pilihan == "2":
+        tugas = input(">> Masukkan tugas baru: ")
+        print(f">> Tugas '{tugas}' berhasil ditambahkan!")
+    elif pilihan == "3":
+        print(">> Menghapus tugas...")
+    elif pilihan == "4":
+        print(">> Program selesai. Sampai jumpa!")
+        break
+    else:
+        print(">> Pilihan tidak valid, coba lagi.")
+```
+
+**Output yang diharapkan:**
+
+```text
+=== MENU UTAMA ===
+1. Lihat daftar tugas
+2. Tambah tugas baru
+3. Hapus tugas
+4. Keluar
+Pilih menu (1-4): 2
+>> Masukkan tugas baru: Belajar Python
+>> Tugas 'Belajar Python' berhasil ditambahkan!
+
+=== MENU UTAMA ===
+1. Lihat daftar tugas
+2. Tambah tugas baru
+3. Hapus tugas
+4. Keluar
+Pilih menu (1-4): 4
+>> Program selesai. Sampai jumpa!
+```
+
+Pola menu CLI seperti ini akan sering kita gunakan di bab-bab selanjutnya saat membangun tools yang lebih kompleks.
 
 ## Latihan
 

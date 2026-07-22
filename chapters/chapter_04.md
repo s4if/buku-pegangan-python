@@ -8,7 +8,7 @@ Python memiliki filosofi utama: **fokus pada kejelasan kode**. Bahasa ini diranc
 
 Python pertama kali diciptakan oleh **Guido van Rossum** pada akhir tahun 1980-an di Centrum Wiskunde & Informatica (CWI), Belanda. Nama "Python" bukan berasal dari ular, melainkan terinspirasi dari acara komedi Inggris **“Monty Python's Flying Circus”**.
 
-Rilis resmi pertama Python terjadi pada tahun **1991**. Sejak itu Python terus berkembang dengan komunitas yang sangat aktif. Saat ini, versi terbaru Python yang stabil adalah **Python 3.x** (per Agustus 2025, versi stabil terbaru adalah **Python 3.13**). Versi Python 2 sudah **tidak lagi didukung (end of life)** sejak Januari 2020.
+Rilis resmi pertama Python terjadi pada tahun **1991**. Sejak itu Python terus berkembang dengan komunitas yang sangat aktif. Saat ini, versi terbaru Python yang stabil adalah **Python 3.x** (selalu gunakan versi terbaru yang tersedia di [python.org](https://www.python.org/downloads/)). Versi Python 2 sudah **tidak lagi didukung (end of life)** sejak Januari 2020.
 
 ## Tujuan dan Filosofi Python
 
@@ -29,40 +29,40 @@ import this
 
 Python digunakan secara luas di berbagai bidang, antara lain:
 
-* **Aplikasi Desktop (GUI):**
+- **Aplikasi Desktop (GUI):**
   Menggunakan pustaka seperti Tkinter, PyQt, atau Kivy.
 
-* **Pengembangan Web:**
+- **Pengembangan Web:**
   Framework populer seperti **Flask** dan **Django** memungkinkan pembuatan aplikasi web modern dengan cepat.
 
-* **Pengolahan Data & Analisis Ilmiah:**
+- **Pengolahan Data & Analisis Ilmiah:**
   Pustaka seperti **NumPy**, **Pandas**, dan **Matplotlib** menjadikan Python bahasa utama dalam data science.
 
-* **Kecerdasan Buatan (Artificial Intelligence) & Machine Learning:**
+- **Kecerdasan Buatan (Artificial Intelligence) & Machine Learning:**
   Dengan pustaka seperti **TensorFlow**, **PyTorch**, dan **scikit-learn**, Python mendominasi bidang AI.
 
-* **Internet of Things (IoT):**
+- **Internet of Things (IoT):**
   Python dapat dijalankan pada perangkat kecil seperti **Raspberry Pi** atau **MicroPython** pada mikrokontroler.
 
-* **Automasi & Scripting:**
+- **Automasi & Scripting:**
   Python banyak digunakan untuk menulis skrip otomatisasi di sistem operasi, server, maupun jaringan.
 
 ## Kelebihan dan Kekurangan Python
 
 **Kelebihan Python:**
 
-* **Mudah dipelajari:** Sintaks Python sederhana dan mirip bahasa manusia.
-* **Mudah diajarkan:** Sangat cocok sebagai bahasa pertama untuk pemula.
-* **Mudah digunakan:** Banyak pustaka bawaan dan eksternal yang siap pakai.
-* **Mudah dipahami:** Kode lebih ringkas, lebih sedikit tanda baca dibanding C/C++ atau Java.
-* **Mudah didapatkan & diinstal:** Python gratis, tersedia di berbagai platform (Windows, macOS, Linux).
-* **Komunitas besar:** Dukungan dokumentasi dan forum sangat banyak.
+- **Mudah dipelajari:** Sintaks Python sederhana dan mirip bahasa manusia.
+- **Mudah diajarkan:** Sangat cocok sebagai bahasa pertama untuk pemula.
+- **Mudah digunakan:** Banyak pustaka bawaan dan eksternal yang siap pakai.
+- **Mudah dipahami:** Kode lebih ringkas, lebih sedikit tanda baca dibanding C/C++ atau Java.
+- **Mudah didapatkan & diinstal:** Python gratis, tersedia di berbagai platform (Windows, macOS, Linux).
+- **Komunitas besar:** Dukungan dokumentasi dan forum sangat banyak.
 
 **Kekurangan Python:**
 
-* **Lebih lambat dibanding bahasa kompilasi** (misalnya C atau Rust), karena merupakan bahasa interpretatif.
-* **Kurang cocok untuk aplikasi yang membutuhkan performa sangat tinggi** (misalnya game engine atau sistem real-time kritis).
-* **Manajemen memori otomatis (garbage collection)** kadang membuat performa tidak stabil untuk tugas tertentu.
+- **Lebih lambat dibanding bahasa kompilasi** (misalnya C atau Rust), karena merupakan bahasa interpretatif.
+- **Kurang cocok untuk aplikasi yang membutuhkan performa sangat tinggi** (misalnya game engine atau sistem real-time kritis).
+- **Manajemen memori otomatis (garbage collection)** kadang membuat performa tidak stabil untuk tugas tertentu.
 
 ## Python 2 vs Python 3
 
@@ -72,24 +72,24 @@ Sejak **Januari 2020**, Python 2 **tidak lagi didukung**. Semua pengembangan Pyt
 
 Dalam pembelajaran dan praktikum pemrograman dasar, **Python 3** selalu digunakan karena:
 
-* Mendapatkan dukungan penuh.
-* Lebih aman.
-* Lebih banyak pustaka modern yang kompatibel.
+- Mendapatkan dukungan penuh.
+- Lebih aman.
+- Lebih banyak pustaka modern yang kompatibel.
 
 ## Persiapan Menggunakan Python
 
 Untuk menggunakan Python, kita perlu menginstal **Python Runtime**.
 
-* **Windows:**
-  Python dapat diunduh dari [python.org](https://www.python.org/downloads/) dan dipasang langsung.
+- **Windows:**
+  Python dapat diunduh dari [python.org](https://www.python.org/downloads/) dan dipasang langsung. **Centang opsi "Add Python to PATH"** saat instalasi agar Python bisa dijalankan dari Command Prompt.
 
-* **Linux & macOS:**
+- **Linux & macOS:**
   Umumnya Python sudah tersedia bawaan, namun bisa diperbarui melalui package manager.
 
 Setelah instalasi, Python dapat dijalankan melalui:
 
-* **IDLE (Integrated Development and Learning Environment)** bawaan Python.
-* **Terminal/Command Prompt** dengan mengetik:
+- **IDLE (Integrated Development and Learning Environment)** bawaan Python.
+- **Terminal/Command Prompt** dengan mengetik:
 
 ```bash
 python
@@ -100,6 +100,45 @@ atau
 ```bash
 python3
 ```
+
+### pip: Pengelola Paket Python
+
+Python memiliki alat bawaan bernama **pip** (_Package Installer for Python_) yang digunakan untuk menginstal library atau modul tambahan dari internet. pip biasanya sudah terpasang otomatis saat instalasi Python.
+
+Untuk mengecek apakah pip tersedia, jalankan:
+
+```bash
+pip --version
+```
+
+Contoh menginstal library dengan pip:
+
+```bash
+pip install requests
+```
+
+### Virtual Environment (venv)
+
+Saat mengerjakan banyak proyek Python, tiap proyek bisa jadi membutuhkan library dengan versi berbeda. **Virtual environment** adalah lingkungan Python terisolasi yang mencegah konflik antar proyek.
+
+Membuat virtual environment:
+
+```bash
+python -m venv nama_proyek
+```
+
+Mengaktifkannya:
+
+- **Windows:**
+  ```bash
+  nama_proyek\Scripts\activate
+  ```
+- **Linux/macOS:**
+  ```bash
+  source nama_proyek/bin/activate
+  ```
+
+Setelah aktif, semua library yang diinstal dengan pip hanya berlaku di lingkungan tersebut.
 
 ## Contoh Program Sederhana
 
@@ -112,8 +151,8 @@ print("Halo", nama)
 
 **Penjelasan kode:**
 
-* `input()` digunakan untuk membaca input dari pengguna.
-* `print()` digunakan untuk menampilkan output ke layar.
+- `input()` digunakan untuk membaca input dari pengguna.
+- `print()` digunakan untuk menampilkan output ke layar.
 
 Jika pengguna mengetik **Budi**, maka hasilnya:
 

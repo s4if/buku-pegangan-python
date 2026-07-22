@@ -1,0 +1,13 @@
+% toc_styling.tex
+% Table of Contents (Daftar Isi) styling setup
+
+\usepackage{tocloft}
+
+% \cftsetindents{<level>}{<indent>}{<numwidth>}
+%   <indent>   = left margin of the entry   (the "margin")
+%   <numwidth> = box width for the section number; the title text
+%                begins after it  (the "tab position")
+% Values below are the plain article-class defaults, so the look is
+% unchanged. Tweak these two numbers per level to adjust margin/tab.
+\cftsetindents{section}{1.5em}{2.3em}    % (default: 1.5em / 2.3em)
+\cftsetindents{subsection}{3.8em}{3.2em} % (default: 3.8em / 3.2em)

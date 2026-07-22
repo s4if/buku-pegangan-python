@@ -223,7 +223,7 @@ def pesanan(**items):
     for key in items.keys():
         print('{} : {}'.format(key, items[key]))
         total += items[key]
-        
+
     print('Total: {}\n'.format(total))
 
 pesanan(es_teh=3000, bakso=10000, krupuk=1000)
@@ -384,11 +384,11 @@ Gunakan docstring untuk menjelaskan tujuan, parameter, dan nilai kembali fungsi.
 def hitung_pangkat(angka, pangkat=2):
     """
     Menghitung pangkat dari sebuah angka.
-    
+
     Parameters:
     angka (float/int): Angka yang akan dipangkatkan
     pangkat (float/int): Nilai pangkat (default 2)
-    
+
     Returns:
     float/int: Hasil perpangkatan
     """
@@ -453,6 +453,129 @@ print("10 % 5 =", kalkulator('%', 10, 5))  # Operasi tidak valid
 10 / 0 = Error: Pembagian dengan nol
 10 % 5 = Error: Operasi tidak valid
 ```
+
+## Studi Kasus: Memproses Data dari Sumber Eksternal
+
+Di dunia nyata, fungsi sering digunakan untuk memproses data yang berasal dari luar program — seperti file, API, atau database. Mari kita lihat contoh fungsi yang memproses daftar data (simulasi data yang nantinya bisa berasal dari file JSON atau CSV):
+
+```python
+# Data pengguna (simulasi data yang dibaca dari file/API)
+data_pengguna = [
+    {"nama": "Budi", "usia": 17, "kota": "Jakarta"},
+    {"nama": "Siti", "usia": 16, "kota": "Bandung"},
+    {"nama": "Andi", "usia": 18, "kota": "Surabaya"},
+    {"nama": "Dewi", "usia": 15, "kota": "Jakarta"},
+    {"nama": "Eko", "usia": 17, "kota": "Bandung"},
+]
+
+def filter_berdasarkan_kota(data, kota_target):
+    """Menyaring data pengguna berdasarkan kota"""
+    hasil = []
+    for item in data:
+        if item["kota"] == kota_target:
+            hasil.append(item)
+    return hasil
+
+def hitung_rata_rata_usia(data):
+    """Menghitung rata-rata usia dari data yang diberikan"""
+    if len(data) == 0:
+        return 0
+    total = 0
+    for item in data:
+        total += item["usia"]
+    return total / len(data)
+
+def ringkasan(data, nama_dataset):
+    """Menampilkan ringkasan data"""
+    print(f"\\n=== Ringkasan {nama_dataset} ===")
+    print(f"Jumlah data: {len(data)}")
+    print(f"Rata-rata usia: {hitung_rata_rata_usia(data):.1f} tahun")
+
+# Menggunakan fungsi-fungsi di atas
+ringkasan(data_pengguna, "Semua Pengguna")
+
+warga_jakarta = filter_berdasarkan_kota(data_pengguna, "Jakarta")
+ringkasan(warga_jakarta, "Warga Jakarta")
+
+warga_bandung = filter_berdasarkan_kota(data_pengguna, "Bandung")
+ringkasan(warga_bandung, "Warga Bandung")
+```
+
+**Output:**
+
+```text
+=== Ringkasan Semua Pengguna ===
+Jumlah data: 5
+Rata-rata usia: 16.6 tahun
+
+=== Ringkasan Warga Jakarta ===
+Jumlah data: 2
+Rata-rata usia: 16.0 tahun
+
+=== Ringkasan Warga Bandung ===
+Jumlah data: 2
+Rata-rata usia: 16.5 tahun
+```
+
+Pola pemrosesan data seperti ini sangat umum — Anda membaca data mentah, menyaring, menghitung, dan menampilkan ringkasan. Di bab-bab selanjutnya, kita akan mengganti data simulasi ini dengan data asli dari file, API, atau hasil scraping web.
+
+## Sekilas tentang Decorator
+
+Di Python, **fungsi adalah objek biasa** — sama seperti string atau angka. Artinya kita bisa memperlakukan fungsi seperti data: menyimpannya dalam variabel, meneruskannya sebagai argumen ke fungsi lain, atau mengembalikannya dari sebuah fungsi. Satu konsekuensi praktis dari sifat ini adalah **decorator**.
+
+**Decorator** adalah fungsi yang menerima fungsi lain lalu mengembalikan versi "yang diperluas" — biasanya dengan menambahkan perilaku sebelum atau sesudah fungsi asli berjalan, **tanpa mengubah kode fungsi aslinya**. Decorator ditulis dengan tanda `@` di atas definisi fungsi.
+
+Contoh sederhana — decorator yang mencatat kapan sebuah fungsi dipanggil:
+
+```python
+def log(fungsi_asli):
+    def pembungkus():
+        print(f"--> Memanggil {fungsi_asli.__name__}")
+        fungsi_asli()
+        print(f"<-- Selesai {fungsi_asli.__name__}")
+    return pembungkus
+
+@log
+def sapa():
+    print("Halo!")
+
+sapa()
+```
+
+**Output:**
+
+```text
+--> Memanggil sapa
+Halo!
+<-- Selesai sapa
+```
+
+**Apa yang sebenarnya terjadi?** Baris `@log` di atas `sapa` hanyalah singkatan dari ini:
+
+```python
+def sapa():
+    print("Halo!")
+
+sapa = log(sapa)   # sekarang 'sapa' menunjuk ke 'pembungkus'
+```
+
+Jadi `@log` **mengganti** nama `sapa` agar menunjuk ke fungsi `pembungkus` yang dibuat oleh `log`. Ketika kita memanggil `sapa()`, yang dieksekusi adalah `pembungkus()` — ia mencetak pesan, lalu memanggil fungsi asli di tengahnya.
+
+> **Catatan:** Contoh di atas hanya berlaku untuk fungsi tanpa argumen. Agar decorator bekerja pada fungsi dengan parameter apa pun, `pembungkus` perlu menerima `*args, **kwargs` dan meneruskannya ke `fungsi_asli(*args, **kwargs)`. Detail ini bisa kamu dalami nanti; untuk sekarang, pahami idenya saja.
+
+### Mengapa ini penting untuk diketahui sekarang?
+
+Kamu belum perlu menulis decorator sendiri di tahap ini. Tetapi penting untuk mengenalnya karena banyak **library Python memakai decorator untuk mendaftarkan kode kamu**. Contoh yang akan kamu temui di **Bab 18 (Flask)**:
+
+```python
+@app.route("/")
+def halaman_utama():
+    return "<h1>Halo Dunia!</h1>"
+```
+
+Baris `@app.route("/")` itu **bukan** sintaks khusus milik Flask — ia decorator biasa persis seperti `@log` di atas. Tugasnya memberi tahu Flask: _"daftarkan fungsi `halaman_utama` untuk menangani permintaan ke URL `/`"_. Di balik layar, Flask menyimpan pasangan URL ↔ fungsi dalam sebuah tabel. Tanpa decorator, kita harus mendaftarkan setiap rute secara terpisah dan manual — decorator membuatnya rapi dan berdekatan dengan fungsinya.
+
+Intinya: **`@sesuatu` di atas sebuah fungsi berarti "ubah atau daftarkan fungsi ini"**. Tidak ada sihir — hanya fungsi yang membungkus (atau mencatat) fungsi lain.
 
 ## Kesimpulan
 

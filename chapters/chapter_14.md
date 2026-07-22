@@ -137,7 +137,7 @@ def cetak_pembagian(a, b):
         print("Error : a dan b harus numerik")
     except Exception:
         print("Error tidak diketahui")
-    
+
 # menjalankan fungsi untuk SKENARIO 1-3
 cetak_pembagian(100, 2)
 cetak_pembagian(100, 0)
@@ -230,7 +230,7 @@ def cetak_pembagian(a, b):
     except Exception as ex:
         print("Error tidak diketahui")
         print(ex.args[0])
-    
+
 # menjalankan fungsi untuk SKENARIO 1-3
 cetak_pembagian(100, 2)
 print()
