@@ -27,7 +27,7 @@ Agar algoritma bisa digunakan secara efektif, menurut **Donald E.Knuth** ia haru
 
 Algoritma pemrograman dapat dituliskan dengan tiga macam notasi yaitu *Kalimat Terstruktur*, *Pseudo Code* dan *Flowchart*
 
-Berikut elaborasi untuk poin tentang *Kalimat Terstruktur* dalam algoritma pemrograman:
+Berikut penjelasan lebih lanjut untuk poin tentang *Kalimat Terstruktur* dalam algoritma pemrograman:
 
 ### **Kalimat Terstruktur**
 
@@ -71,7 +71,7 @@ Seperti yang terlihat, setiap kalimat terstruktur diterjemahkan menjadi instruks
 
 Jadi, *kalimat terstruktur* adalah titik awal yang baik dalam merancang algoritma karena menawarkan fleksibilitas dan kemudahan pemahaman, tetapi harus diperhalus lebih lanjut agar bisa diimplementasikan dalam kode program.
 
-Berikut elaborasi mengenai *Pseudo Code* dan penjelasan lebih dalam tentang penerapannya dalam pemrograman:
+Berikut penjelasan lebih lanjut mengenai *Pseudo Code* dan penjelasan lebih dalam tentang penerapannya dalam pemrograman:
 
 ### **Pseudo Code**
 

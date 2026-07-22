@@ -40,7 +40,7 @@ Dengan memahami dan menerapkan computational thinking, seseorang tidak hanya men
 
 ## **Komponen _Computational Thinking_**
 
-Berpikir komputasional _(Computational Thingking)_ terdiri dari empat komponen utama yang membantu kita dalam memecahkan masalah secara lebih terstruktur dan efisien. Keempat komponen ini adalah _dekomposisi_, _pengenalan pola_ (_pattern recognition_), _abstraksi_, dan _algoritma_. Dengan memahami dan menerapkan keempat komponen ini, kita dapat menguraikan masalah yang kompleks menjadi lebih sederhana, mengenali pola atau kesamaan dari masalah sebelumnya, menyaring informasi yang tidak penting, serta merancang langkah-langkah logis untuk mencapai solusi. Mari kita bahas lebih dalam tentang masing-masing komponen ini dan bagaimana mereka bekerja bersama untuk menyelesaikan berbagai masalah.
+Berpikir komputasional _(Computational Thinking)_ terdiri dari empat komponen utama yang membantu kita dalam memecahkan masalah secara lebih terstruktur dan efisien. Keempat komponen ini adalah _dekomposisi_, _pengenalan pola_ (_pattern recognition_), _abstraksi_, dan _algoritma_. Dengan memahami dan menerapkan keempat komponen ini, kita dapat menguraikan masalah yang kompleks menjadi lebih sederhana, mengenali pola atau kesamaan dari masalah sebelumnya, menyaring informasi yang tidak penting, serta merancang langkah-langkah logis untuk mencapai solusi. Mari kita bahas lebih dalam tentang masing-masing komponen ini dan bagaimana mereka bekerja bersama untuk menyelesaikan berbagai masalah.
 
 ### **Decomposition (Dekomposisi)**
 
