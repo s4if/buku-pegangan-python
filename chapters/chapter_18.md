@@ -46,10 +46,10 @@ Buka browser di `http://127.0.0.1:5000` — kamu akan melihat halaman web yang k
 
 **Penjelasan:**
 
-- `Flask(__name__)` membuat instance aplikasi Flask
-- `@app.route("/")` adalah **decorator** — mendaftarkan URL path dan fungsi yang menanganinya
-- Fungsi yang terdaftar mengembalikan HTML string yang akan ditampilkan di browser
-- `debug=True` mengaktifkan mode debug: auto-reload saat kode berubah dan error page yang informatif
+- `app = Flask(__name__)` membuat instance aplikasi Flask. `__name__` adalah nama modul/file saat ini — Flask memakainya untuk **mengetahui lokasi proyek**, sehingga ia tahu di mana mencari folder `templates/` dan `static/` (kita pakai sebentar lagi). Inilah mengapa letak folder penting: jika salah tempat, Flask tidak akan menemukannya.
+- `@app.route("/")` adalah **decorator** (lihat Bab 9). Flask memakainya untuk **mendaftarkan rute**: tiap kali decorator ini dipanggil, Flask mencatat pasangan *"URL ini → fungsi Python ini"* ke dalam tabel internal. Saat browser meminta `/`, Flask mencari di tabel itu dan menjalankan fungsi yang sesuai. Tanpa decorator, kita harus mendaftarkan tiap rute secara manual — decorator membuatnya rapi dan berdekatan dengan kodenya.
+- Fungsi yang terdaftar mengembalikan string (biasanya HTML) yang dikirim ke browser sebagai respons.
+- `debug=True` mengaktifkan mode debug: auto-reload saat kode berubah dan halaman error yang informatif. **Gunakan hanya saat development** — di mode ini halaman error bisa menampilkan kode sumber dan variabel, yang berbahaya bila bocor ke pengguna nyata (lihat bagian Deployment).
 
 ## Sekilas HTML dan CSS
 
@@ -422,6 +422,18 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
+**Variabel di URL:** Perhatikan rute `@app.route("/api/todos/<int:todo_id>")`. Bagian `<int:todo_id>` adalah **variabel URL**: Flask menangkap segmen URL di posisi itu dan meneruskannya sebagai argumen `todo_id` ke fungsi. `int` adalah **converter** yang mengubah nilai menjadi integer. Beberapa converter yang tersedia:
+
+| Converter  | Tipe                | Contoh URL            |
+| ---------- | ------------------- | --------------------- |
+| `string`   | teks (bawaan)       | `/<nama>`             |
+| `int`      | bilangan bulat      | `/<int:id>`           |
+| `float`    | bilangan desimal    | `/<float:harga>`      |
+| `path`     | teks boleh ada `/`  | `/<path:subfolder>`   |
+| `uuid`     | UUID string         | `/<uuid:uid>`         |
+
+Jika nilainya tidak cocok dengan converter (misal `/api/todos/abc` pada rute `int`), Flask otomatis mengembalikan **404 Not Found**. Kita akan memakai pola yang sama di Bab 20 untuk URL seperti `/ubah/5` dan `/hapus/5`.
+
 **Mengakses API:**
 
 ```bash
@@ -512,6 +524,8 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
+> **Catatan tentang thread:** Scraping memerlukan permintaan jaringan yang bisa lambat. Jika `run_scraper()` dipanggil langsung di dalam rute, pengguna harus menunggu hingga selesai sebelum mendapat respons. Karena itu kita menjalankannya dengan `threading.Thread` agar scraping berjalan **di latar belakang** sementara rute langsung membalas "scraping dimulai". Konkurensi (thread/proses) adalah topik lanjutan — di sini kita hanya memakai satu pola sederhana. Untuk aplikasi production yang serius, pertimbangkan _task queue_ seperti Celery.
+
 `templates/dashboard.html`:
 
 ```html
@@ -578,6 +592,53 @@ if __name__ == "__main__":
 </html>
 ```
 
+## Penanganan Error di Flask
+
+Aplikasi nyata tidak selalu berjalan mulus: jaringan bisa gagal, file bisa hilang, atau pengguna membuka URL yang tidak ada. Seperti yang kita pelajari di **Bab 14**, error harus ditangani dengan anggun — bukan dibiarkan meledak. Flask menyediakan dua cara penting.
+
+### Membungkus Operasi yang Rawan Gagal
+
+Permintaan `requests.get()` di scraper di atas bisa gagal (server mati, tidak ada internet). Mari bungkus bagian scraping dengan `try/except`:
+
+```python
+def run_scraper():
+    scraping_status["running"] = True
+    scraping_status["results"] = []
+    try:
+        response = requests.get("https://quotes.toscrape.com/", timeout=10)
+        response.raise_for_status()  # anggap error bila status 4xx/5xx
+        soup = BeautifulSoup(response.text, "html.parser")
+        for quote in soup.select(".quote"):
+            scraping_status["results"].append({
+                "text": quote.select_one(".text").text,
+                "author": quote.select_one(".author").text,
+            })
+        scraping_status["last_update"] = "Berhasil"
+    except requests.RequestException as e:
+        scraping_status["last_update"] = f"Gagal: {e}"
+    finally:
+        scraping_status["running"] = False
+```
+
+Sekarang jika scraping gagal, `last_update` diisi pesan error — bukan membuat aplikasi crash. `timeout=10` dan `raise_for_status()` adalah praktik baik yang sudah dibahas di Bab 15.
+
+### Error Handler Kustom
+
+Saat `debug=False` (mode production), Flask menampilkan halaman error generik yang dingin. Saat `debug=True`, sebaliknya ia menampilkan halaman debug yang **menampilkan kode sumber dan nilai variabel** — sangat berguna saat development, tetapi **berbahaya bila bocor ke pengguna nyata**. Kita bisa mengganti keduanya dengan `@app.errorhandler`:
+
+```python
+@app.errorhandler(404)
+def tidak_ditemukan(e):
+    return "<h1>404</h1><p>Halaman tidak ditemukan.</p>", 404
+
+@app.errorhandler(500)
+def server_error(e):
+    # Di sini biasanya kita mencatat error ke log (lihat Bab 14)
+    return "<h1>500</h1><p>Maaf, ada masalah di server kami.</p>", 500
+```
+
+Setiap kali error 404 atau 500 terjadi, Flask memanggil fungsi di atas alih-alih menampilkan halaman bawaan. (Ganti string HTML dengan `render_template("error.html", ...)` bila ingin halaman error yang lebih cantik.) **Intinya:** di production, matikan `debug=True` dan sediakan error handler agar pengguna melihat pesan yang ramah, bukan traceback yang membingungkan.
+
 ## Flask vs FastAPI
 
 | Flask                                | FastAPI                           |
@@ -585,7 +646,7 @@ if __name__ == "__main__":
 | Lebih simpel, lebih banyak tutorial  | Lebih modern, lebih cepat         |
 | Cocok untuk belajar dan proyek kecil | Cocok untuk API production        |
 | Tidak ada validasi otomatis          | Validasi otomatis dengan Pydantic |
-| Template engine (Jinja2)             | Tidak punya template engine       |
+| Template engine Jinja2 bawaan       | Template opsional (Jinja2Templates) |
 
 Untuk belajar web backend, **mulai dari Flask**. FastAPI adalah langkah selanjutnya jika kamu serius mengembangkan API.
 

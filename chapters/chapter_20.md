@@ -363,10 +363,11 @@ block isi %}
 Sekarang kita tambahkan bagian Flask ke `app.py` (letakkan setelah kelas `Database`):
 
 ```python
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash
 
 app = Flask(__name__)
-app.secret_key = "kunci-rahasia-untuk-flash"
+app.secret_key = os.environ.get("SECRET_KEY", "kunci-dev-saat-belajar")  # lihat Bab 17
 db = Database("catatan.db")
 
 @app.route("/")
@@ -436,7 +437,7 @@ Sebelum menyimpan, kita periksa apakah `judul` dan `isi` tidak kosong. Jika koso
 
 ### `app.secret_key`
 
-Diperlukan oleh Flask agar fitur `flash()` (yang memakai session) bekerja. Di proyek nyata, simpan kunci ini di environment variable, bukan ditulis langsung di kode.
+Diperlukan oleh Flask agar fitur `flash()` (yang memakai session) bekerja. Kode di atas membaca kunci dari **environment variable** `SECRET_KEY` (lihat Bab 17 tentang menyimpan konfigurasi dengan aman), dan baru jatuh ke nilai default `"kunci-dev-saat-belajar"` jika variabel itu belum diatur — berguna saat belajar. Di proyek nyata, **jangan** hardcode kunci di dalam kode: setel `SECRET_KEY` di lingkungan deployment dengan nilai acak yang panjang.
 
 ### `<int:id_catatan>` di URL
 

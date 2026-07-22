@@ -519,6 +519,64 @@ Rata-rata usia: 16.5 tahun
 
 Pola pemrosesan data seperti ini sangat umum — Anda membaca data mentah, menyaring, menghitung, dan menampilkan ringkasan. Di bab-bab selanjutnya, kita akan mengganti data simulasi ini dengan data asli dari file, API, atau hasil scraping web.
 
+## Sekilas tentang Decorator
+
+Di Python, **fungsi adalah objek biasa** — sama seperti string atau angka. Artinya kita bisa memperlakukan fungsi seperti data: menyimpannya dalam variabel, meneruskannya sebagai argumen ke fungsi lain, atau mengembalikannya dari sebuah fungsi. Satu konsekuensi praktis dari sifat ini adalah **decorator**.
+
+**Decorator** adalah fungsi yang menerima fungsi lain lalu mengembalikan versi "yang diperluas" — biasanya dengan menambahkan perilaku sebelum atau sesudah fungsi asli berjalan, **tanpa mengubah kode fungsi aslinya**. Decorator ditulis dengan tanda `@` di atas definisi fungsi.
+
+Contoh sederhana — decorator yang mencatat kapan sebuah fungsi dipanggil:
+
+```python
+def log(fungsi_asli):
+    def pembungkus():
+        print(f"--> Memanggil {fungsi_asli.__name__}")
+        fungsi_asli()
+        print(f"<-- Selesai {fungsi_asli.__name__}")
+    return pembungkus
+
+@log
+def sapa():
+    print("Halo!")
+
+sapa()
+```
+
+**Output:**
+
+```text
+--> Memanggil sapa
+Halo!
+<-- Selesai sapa
+```
+
+**Apa yang sebenarnya terjadi?** Baris `@log` di atas `sapa` hanyalah singkatan dari ini:
+
+```python
+def sapa():
+    print("Halo!")
+
+sapa = log(sapa)   # sekarang 'sapa' menunjuk ke 'pembungkus'
+```
+
+Jadi `@log` **mengganti** nama `sapa` agar menunjuk ke fungsi `pembungkus` yang dibuat oleh `log`. Ketika kita memanggil `sapa()`, yang dieksekusi adalah `pembungkus()` — ia mencetak pesan, lalu memanggil fungsi asli di tengahnya.
+
+> **Catatan:** Contoh di atas hanya berlaku untuk fungsi tanpa argumen. Agar decorator bekerja pada fungsi dengan parameter apa pun, `pembungkus` perlu menerima `*args, **kwargs` dan meneruskannya ke `fungsi_asli(*args, **kwargs)`. Detail ini bisa kamu dalami nanti; untuk sekarang, pahami idenya saja.
+
+### Mengapa ini penting untuk diketahui sekarang?
+
+Kamu belum perlu menulis decorator sendiri di tahap ini. Tetapi penting untuk mengenalnya karena banyak **library Python memakai decorator untuk mendaftarkan kode kamu**. Contoh yang akan kamu temui di **Bab 18 (Flask)**:
+
+```python
+@app.route("/")
+def halaman_utama():
+    return "<h1>Halo Dunia!</h1>"
+```
+
+Baris `@app.route("/")` itu **bukan** sintaks khusus milik Flask — ia decorator biasa persis seperti `@log` di atas. Tugasnya memberi tahu Flask: _"daftarkan fungsi `halaman_utama` untuk menangani permintaan ke URL `/`"_. Di balik layar, Flask menyimpan pasangan URL ↔ fungsi dalam sebuah tabel. Tanpa decorator, kita harus mendaftarkan setiap rute secara terpisah dan manual — decorator membuatnya rapi dan berdekatan dengan fungsinya.
+
+Intinya: **`@sesuatu` di atas sebuah fungsi berarti "ubah atau daftarkan fungsi ini"**. Tidak ada sihir — hanya fungsi yang membungkus (atau mencatat) fungsi lain.
+
 ## Kesimpulan
 
 Fungsi adalah blok bangunan fundamental dalam pemrograman Python yang memungkinkan:
