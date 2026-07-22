@@ -13,7 +13,7 @@ Solusi yang digunakan industri adalah **basis data (database)**, khususnya **bas
 
 ## Mengapa SQLite?
 
-Ada banyak sistem manajemen basis data (DBMS): MySQL, PostgreSQL, Microsoft SQL Server, Oracle, dan lainnya. Sebagian besar bersifat **client-server** — kita harus menginstal dan menjalankan sebuah *server* database, lalu program kita berbicara dengan server itu melalui jaringan. Konfigurasinya cukup rumit, terutama untuk pemula dan untuk lab dengan sistem operasi campuran (Windows, Linux, macOS).
+Ada banyak sistem manajemen basis data (DBMS): MySQL, PostgreSQL, Microsoft SQL Server, Oracle, dan lainnya. Sebagian besar bersifat **client-server** — kita harus menginstal dan menjalankan sebuah _server_ database, lalu program kita berbicara dengan server itu melalui jaringan. Konfigurasinya cukup rumit, terutama untuk pemula dan untuk lab dengan sistem operasi campuran (Windows, Linux, macOS).
 
 **SQLite** berbeda. Ia bersifat **serverless** (tanpa server) dan **self-contained** (berdiri sendiri). Seluruh basis data disimpan dalam **satu file** biasa di disk. Tidak ada server yang harus dijalankan, tidak ada konfigurasi jaringan, tidak perlu login. Karena itulah SQLite dipakai di hampir semua perangkat modern — browser, aplikasi mobile, sistem operasi — dan sangat cocok untuk belajar.
 
@@ -42,11 +42,11 @@ Saat file `.db` sedang dibuka oleh program Python yang sedang berjalan, tutup du
 
 Basis data relasional menyimpan data dalam **tabel**, mirip seperti spreadsheet. Contoh tabel `siswa`:
 
-| id | nama | kelas | jurusan |
-|----|-------|-------|---------|
-| 1 | Budi | 10 TKJ | TKJ |
-| 2 | Siti | 10 RPL | RPL |
-| 3 | Andi | 10 TKJ | TKJ |
+| id  | nama | kelas  | jurusan |
+| --- | ---- | ------ | ------- |
+| 1   | Budi | 10 TKJ | TKJ     |
+| 2   | Siti | 10 RPL | RPL     |
+| 3   | Andi | 10 TKJ | TKJ     |
 
 - **Tabel** (table) — satu "lembar", misalnya `siswa`.
 - **Kolom** (column / field) — satu kategori data, misalnya `nama`, `kelas`.
@@ -246,15 +246,15 @@ SELECT * FROM siswa ORDER BY id ASC LIMIT 3;
 
 Operator yang umum dipakai dalam `WHERE`:
 
-| Operator | Arti | Contoh |
-|----------|------|--------|
-| `=` | Sama dengan | `WHERE jurusan = 'RPL'` |
-| `<>` atau `!=` | Tidak sama dengan | `WHERE kelas <> '10 TKJ'` |
-| `>`, `<`, `>=`, `<=` | Perbandingan | `WHERE id > 2` |
-| `AND` | Dan (kedua syarat) | `WHERE jurusan='RPL' AND kelas='10 RPL'` |
-| `OR` | Atau | `WHERE jurusan='RPL' OR jurusan='TKJ'` |
-| `IN` | Anggota daftar | `WHERE jurusan IN ('RPL','TKJ')` |
-| `LIKE` | Cari pola teks | `WHERE nama LIKE 'A%'` (nama diawali 'A') |
+| Operator             | Arti               | Contoh                                    |
+| -------------------- | ------------------ | ----------------------------------------- |
+| `=`                  | Sama dengan        | `WHERE jurusan = 'RPL'`                   |
+| `<>` atau `!=`       | Tidak sama dengan  | `WHERE kelas <> '10 TKJ'`                 |
+| `>`, `<`, `>=`, `<=` | Perbandingan       | `WHERE id > 2`                            |
+| `AND`                | Dan (kedua syarat) | `WHERE jurusan='RPL' AND kelas='10 RPL'`  |
+| `OR`                 | Atau               | `WHERE jurusan='RPL' OR jurusan='TKJ'`    |
+| `IN`                 | Anggota daftar     | `WHERE jurusan IN ('RPL','TKJ')`          |
+| `LIKE`               | Cari pola teks     | `WHERE nama LIKE 'A%'` (nama diawali 'A') |
 
 ### 3. Update — UPDATE (Mengubah Data)
 
@@ -370,11 +370,11 @@ Bayangkan melakukan hal yang sama dengan file JSON — kita harus menulis loop b
 
 SQL punya fungsi bawaan untuk merangkum data:
 
-| Fungsi | Arti |
-|--------|------|
-| `COUNT(*)` | Menghitung jumlah baris |
-| `SUM(kolom)` | Menjumlahkan nilai |
-| `AVG(kolom)` | Rata-rata |
+| Fungsi                      | Arti                      |
+| --------------------------- | ------------------------- |
+| `COUNT(*)`                  | Menghitung jumlah baris   |
+| `SUM(kolom)`                | Menjumlahkan nilai        |
+| `AVG(kolom)`                | Rata-rata                 |
 | `MIN(kolom)` / `MAX(kolom)` | Nilai terkecil / terbesar |
 
 Contoh — jumlah siswa per jurusan:

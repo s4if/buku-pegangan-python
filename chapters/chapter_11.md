@@ -107,13 +107,9 @@ print("Data berhasil disimpan ke data.json")
 
 ```json
 {
-    "nama": "Budi",
-    "usia": 17,
-    "hobi": [
-        "membaca",
-        "coding",
-        "sepak bola"
-    ]
+  "nama": "Budi",
+  "usia": 17,
+  "hobi": ["membaca", "coding", "sepak bola"]
 }
 ```
 
@@ -308,15 +304,15 @@ from pathlib import Path
 
 def baca_file(nama_file):
     path = Path(nama_file)
-    
+
     if not path.exists():
         print(f"Error: File '{nama_file}' tidak ditemukan.")
         return
-    
+
     if not path.is_file():
         print(f"Error: '{nama_file}' bukan sebuah file.")
         return
-    
+
     print(f"=== Isi file: {nama_file} ===")
     with open(path, "r") as f:
         for nomor, baris in enumerate(f, start=1):
@@ -361,7 +357,7 @@ def simpan_tugas(tugas_list):
 
 def main():
     tugas_list = muat_tugas()
-    
+
     while True:
         print("\\n=== MANAJER TUGAS ===")
         print("1. Lihat semua tugas")
@@ -369,9 +365,9 @@ def main():
         print("3. Tandai tugas selesai")
         print("4. Hapus tugas")
         print("5. Keluar")
-        
+
         pilihan = input("Pilih menu (1-5): ")
-        
+
         if pilihan == "1":
             if not tugas_list:
                 print(">> Belum ada tugas.")
@@ -379,13 +375,13 @@ def main():
                 for i, t in enumerate(tugas_list, start=1):
                     status = "[✓]" if t.get("selesai") else "[ ]"
                     print(f"  {i}. {status} {t['nama']}")
-        
+
         elif pilihan == "2":
             nama = input(">> Nama tugas: ")
             tugas_list.append({"nama": nama, "selesai": False})
             simpan_tugas(tugas_list)
             print(f">> Tugas '{nama}' ditambahkan!")
-        
+
         elif pilihan == "3":
             if not tugas_list:
                 print(">> Belum ada tugas.")
@@ -398,7 +394,7 @@ def main():
                 tugas_list[no-1]["selesai"] = True
                 simpan_tugas(tugas_list)
                 print(">> Tugas ditandai selesai!")
-        
+
         elif pilihan == "4":
             if not tugas_list:
                 print(">> Belum ada tugas.")
@@ -410,11 +406,11 @@ def main():
                 dihapus = tugas_list.pop(no-1)
                 simpan_tugas(tugas_list)
                 print(f">> Tugas '{dihapus['nama']}' dihapus!")
-        
+
         elif pilihan == "5":
             print(">> Sampai jumpa!")
             break
-        
+
         else:
             print(">> Pilihan tidak valid!")
 

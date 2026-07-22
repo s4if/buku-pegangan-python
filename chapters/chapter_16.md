@@ -5,8 +5,9 @@
 Dalam bab-bab sebelumnya, kita telah menulis program dengan pendekatan **prosedural/fungsional** — program dibangun dari fungsi-fungsi yang mengolah data. Pendekatan ini bekerja baik untuk program kecil, tetapi saat program semakin besar dan kompleks, kita membutuhkan cara yang lebih terstruktur untuk mengorganisir kode.
 
 **Object-Oriented Programming (OOP)** memandang program sebagai kumpulan **objek** yang saling berinteraksi. Setiap objek:
-- Memiliki **data** (disebut *attribute* atau *property*)
-- Memiliki **perilaku** (disebut *method*)
+
+- Memiliki **data** (disebut _attribute_ atau _property_)
+- Memiliki **perilaku** (disebut _method_)
 
 Pendekatan ini lebih alami karena merepresentasikan cara kita memandang dunia — segala sesuatu adalah objek dengan sifat dan kemampuan tertentu. Bayangkan sebuah game: hero punya HP dan ATK, monster bisa menyerang, dan weapon bisa dipakai. Semua itu adalah objek yang berinteraksi satu sama lain.
 
@@ -104,8 +105,9 @@ print(hero2.greet())  # Halo, aku Nadia dengan HP 80 dan ATK 25
 **Attribute** adalah data yang dimiliki sebuah objek — nilainya bisa dibaca dan diubah. **Method** adalah fungsi yang melekat pada objek — perilaku atau aksi yang bisa dilakukan objek tersebut.
 
 Cara mudah membedakannya:
-- **Attribute** menjawab pertanyaan *"objek ini tahu apa?"* → `nama`, `hp`, `atk`, `damage`
-- **Method** menjawab pertanyaan *"objek ini bisa apa?"* → `attack()`, `heal()`, `upgrade()`
+
+- **Attribute** menjawab pertanyaan _"objek ini tahu apa?"_ → `nama`, `hp`, `atk`, `damage`
+- **Method** menjawab pertanyaan _"objek ini bisa apa?"_ → `attack()`, `heal()`, `upgrade()`
 
 Perhatikan juga cara aksesnya: attribute ditulis **tanpa kurung** (`sword.damage`), sedangkan method **dengan kurung** (`sword.upgrade()`) karena ia adalah pemanggilan fungsi.
 
@@ -384,12 +386,14 @@ Hero kini punya **varian damage** lewat `random.randint(5, 35)` — tiap seranga
 ## Kelebihan dan Kelemahan OOP
 
 ### Kelebihan
+
 - **Modularitas**: Kode terpecah menjadi objek independen
 - **Reusability**: Inheritance menghindari duplikasi kode
 - **Maintainability**: Perubahan di satu kelas tidak selalu memengaruhi kelas lain
 - **Pemodelan alami**: Lebih mudah memetakan entitas dunia nyata (karakter, musuh, item) menjadi kode
 
 ### Kelemahan
+
 - **Learning curve**: Konsep OOP perlu waktu untuk dipahami
 - **Overhead**: Untuk program sangat sederhana, OOP bisa berlebihan
 - **Kompleksitas desain**: Perlu merancang hierarki kelas dengan baik
@@ -397,12 +401,14 @@ Hero kini punya **varian damage** lewat `random.randint(5, 35)` — tiap seranga
 ## Kapan Menggunakan OOP?
 
 Gunakan OOP ketika:
+
 - Program memiliki banyak entitas berbeda dengan perilaku mirip (karakter game, entitas aplikasi, data processor)
 - Kode akan dikembangkan dalam jangka panjang
 - Ada beberapa developer yang bekerja bersama
 - Kamu ingin membangun library atau tool yang reusable
 
 Tetap gunakan pendekatan fungsional ketika:
+
 - Program sederhana (kurang dari 200 baris)
 - Hanya ada satu alur logika
 - Membuat skrip sekali pakai

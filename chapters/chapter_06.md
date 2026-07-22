@@ -74,7 +74,7 @@ Python juga menyediakan operator aritmatika khusus:
 
 - **Pembagian Bulat (//)**: Juga disebut floor division, operator ini membagi dua bilangan dan membulatkan hasilnya ke bilangan bulat terdekat yang lebih kecil. Contoh: `5 // 2` menghasilkan `2` (bukan 2.5)
 - **Modulus (%)**: Menghasilkan sisa dari pembagian dua bilangan. Operator ini sangat berguna untuk menentukan apakah sebuah bilangan genap atau ganjil, atau untuk operasi siklus. Contoh: `5 % 2` menghasilkan `1`
-- **Pemangkatan (**)**: Memangkatkan bilangan pertama dengan bilangan kedua. Contoh: `2 ** 3` menghasilkan `8` (2 pangkat 3)
+- **Pemangkatan (\*\*)**: Memangkatkan bilangan pertama dengan bilangan kedua. Contoh: `2 ** 3` menghasilkan `8` (2 pangkat 3)
 
 Penting untuk memahami tipe data hasil dari setiap operasi. Operasi pembagian biasa (/) selalu menghasilkan nilai float, bahkan jika hasilnya adalah bilangan bulat. Sementara operasi pembagian bulat (//) akan menghasilkan integer jika kedua operand adalah integer, tetapi bisa menghasilkan float jika salah satu operand adalah float.
 
@@ -151,29 +151,29 @@ False
 Operator logika memungkinkan kita menggabungkan beberapa kondisi menjadi satu ekspresi yang lebih kompleks. Terdapat tiga operator logika utama dalam Python:
 
 - **AND**: Operator ini menghasilkan True hanya jika kedua operand bernilai True. Jika salah satu atau kedua operand False, hasilnya akan False. Bayangkan seperti syarat yang sangat ketat dimana semua kondisi harus terpenuhi.
-  
-  | A | B | A AND B |
-  |---|---|---------|
-  | True | True | True |
-  | True | False | False |
-  | False | True | False |
-  | False | False | False |
+
+  | A     | B     | A AND B |
+  | ----- | ----- | ------- |
+  | True  | True  | True    |
+  | True  | False | False   |
+  | False | True  | False   |
+  | False | False | False   |
 
 - **OR**: Operator ini menghasilkan True jika setidaknya satu operand bernilai True. Hasilnya hanya False jika kedua operand False. Bayangkan seperti syarat yang longgar dimana hanya perlu satu kondisi yang terpenuhi.
-  
-  | A | B | A OR B |
-  |---|---|--------|
-  | True | True | True |
-  | True | False | True |
-  | False | True | True |
-  | False | False | False |
+
+  | A     | B     | A OR B |
+  | ----- | ----- | ------ |
+  | True  | True  | True   |
+  | True  | False | True   |
+  | False | True  | True   |
+  | False | False | False  |
 
 - **NOT**: Operator ini membalik nilai boolean dari operandnya. Jika operand True, hasilnya False, dan sebaliknya. Operator ini hanya bekerja pada satu operand (unary operator).
-  
-  | A | NOT A |
-  |---|-------|
-  | True | False |
-  | False | True |
+
+  | A     | NOT A |
+  | ----- | ----- |
+  | True  | False |
+  | False | True  |
 
 Operator logika sering digunakan dalam struktur percabangan untuk membuat kondisi yang kompleks. Misalnya: `if age >= 18 and has_id:` akan menghasilkan True hanya jika kedua kondisi terpenuhi (usia minimal 18 tahun DAN memiliki kartu identitas).
 
@@ -211,7 +211,7 @@ Berikut adalah berbagai operator gabungan dalam Python:
 - **/= (Penugasan Pembagian)**: Membagi variabel dengan nilai dan menugaskan hasilnya kembali. Contoh: `a /= 4` setara dengan `a = a / 4`
 - **//= (Penugasan Pembagian Bulat)**: Membagi bulat variabel dengan nilai dan menugaskan hasilnya kembali. Contoh: `a //= 2` setara dengan `a = a // 2`
 - **%= (Penugasan Modulus)**: Melakukan operasi modulus pada variabel dan menugaskan hasilnya kembali. Contoh: `a %= 3` setara dengan `a = a % 3`
-- ****= (Penugasan Pemangkatan)**: Memangkatkan variabel dengan nilai dan menugaskan hasilnya kembali. Contoh: `a **= 2` setara dengan `a = a ** 2`
+- **\*\*= (Penugasan Pemangkatan)**: Memangkatkan variabel dengan nilai dan menugaskan hasilnya kembali. Contoh: `a **= 2` setara dengan `a = a ** 2`
 
 Operator gabungan tidak hanya membuat kode lebih ringkas, tetapi juga dapat meningkatkan performa dalam beberapa kasus, karena variabel hanya diakses sekali saja.
 

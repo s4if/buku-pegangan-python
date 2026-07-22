@@ -108,9 +108,9 @@ Output:
 
 ### Ubah ke huruf besar / kecil
 
-* `upper()` -> jadi huruf besar semua
-* `lower()` -> jadi huruf kecil semua
-* `title()` -> huruf pertama tiap kata besar
+- `upper()` -> jadi huruf besar semua
+- `lower()` -> jadi huruf kecil semua
+- `title()` -> huruf pertama tiap kata besar
 
 ```python
 teks = "belajar python"
@@ -129,9 +129,9 @@ Belajar Python
 
 ### Menghapus spasi di awal/akhir
 
-* `strip()` -> hapus spasi di kiri dan kanan
-* `lstrip()` -> hapus spasi kiri
-* `rstrip()` -> hapus spasi kanan
+- `strip()` -> hapus spasi di kiri dan kanan
+- `lstrip()` -> hapus spasi kiri
+- `rstrip()` -> hapus spasi kanan
 
 ```python
 teks = "   Halo Dunia   "
@@ -205,10 +205,10 @@ Saya suka Python
 
 ### Mengecek isi string
 
-* `startswith()` -> cek apakah string diawali teks tertentu
-* `endswith()` -> cek apakah string diakhiri teks tertentu
-* `isdigit()` -> cek apakah isinya angka
-* `isalpha()` -> cek apakah isinya huruf
+- `startswith()` -> cek apakah string diawali teks tertentu
+- `endswith()` -> cek apakah string diakhiri teks tertentu
+- `isdigit()` -> cek apakah isinya angka
+- `isalpha()` -> cek apakah isinya huruf
 
 ```python
 teks = "12345"
@@ -297,13 +297,13 @@ Kadang kita perlu menampilkan karakter khusus dalam string, seperti tanda kutip,
 
 ### Macam-macam Escape Character
 
-| Escape | Fungsi                        |
-|--------|-------------------------------|
-| `\'`   | Menampilkan tanda `'`         |
-| `\"`   | Menampilkan tanda `"`         |
-| `\n`   | Baris baru                    |
-| `\t`   | Tab                           |
-| `\\`   | Garis miring terbalik (`\`)   |
+| Escape | Fungsi                      |
+| ------ | --------------------------- |
+| `\'`   | Menampilkan tanda `'`       |
+| `\"`   | Menampilkan tanda `"`       |
+| `\n`   | Baris baru                  |
+| `\t`   | Tab                         |
+| `\\`   | Garis miring terbalik (`\`) |
 
 ### Contoh Penggunaan
 

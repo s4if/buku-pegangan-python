@@ -4,7 +4,7 @@
 
 ### **Sejarah Algoritma**
 
-Istilah "algoritma" berasal dari nama seorang ilmuwan Persia bernama Abu Ja’far Mohammed Ibn Musa al-Khowarizmi, yang hidup pada abad ke-9. Ia menulis sebuah buku berjudul *al-Mukhtasar fi Hisab al-Jabr wal-Muqabala*, yang dalam bahasa Inggris dikenal sebagai *The Compendious Book on Calculation by Completion and Balancing*. Karya ini mengandung dasar-dasar ilmu aljabar dan dianggap sebagai salah satu buku matematika paling berpengaruh di dunia. Dari namanya, muncullah kata "algoritma" yang kini digunakan dalam dunia teknologi untuk menggambarkan urutan langkah yang logis untuk menyelesaikan masalah. [^n4]
+Istilah "algoritma" berasal dari nama seorang ilmuwan Persia bernama Abu Ja’far Mohammed Ibn Musa al-Khowarizmi, yang hidup pada abad ke-9. Ia menulis sebuah buku berjudul _al-Mukhtasar fi Hisab al-Jabr wal-Muqabala_, yang dalam bahasa Inggris dikenal sebagai _The Compendious Book on Calculation by Completion and Balancing_. Karya ini mengandung dasar-dasar ilmu aljabar dan dianggap sebagai salah satu buku matematika paling berpengaruh di dunia. Dari namanya, muncullah kata "algoritma" yang kini digunakan dalam dunia teknologi untuk menggambarkan urutan langkah yang logis untuk menyelesaikan masalah. [^n4]
 
 ### **Definisi Algoritma**
 
@@ -18,20 +18,20 @@ Dalam konteks pemrograman, algoritma lebih spesifik sebagai urutan langkah yang 
 
 Agar algoritma bisa digunakan secara efektif, menurut **Donald E.Knuth** ia harus memenuhi beberapa kriteria penting yaitu:
 
-- **Terdefinisi dengan baik *(Definiteness)***: Setiap langkah dalam algoritma harus jelas dan tidak ambigu, sehingga siapa pun yang membaca algoritma tersebut akan memahami apa yang harus dilakukan.
-- **Terbatas *(Finiteness)***: Algoritma harus berakhir setelah sejumlah langkah tertentu. Algoritma yang tidak memiliki titik akhir akan terus berjalan tanpa pernah menyelesaikan masalah.
+- **Terdefinisi dengan baik _(Definiteness)_**: Setiap langkah dalam algoritma harus jelas dan tidak ambigu, sehingga siapa pun yang membaca algoritma tersebut akan memahami apa yang harus dilakukan.
+- **Terbatas _(Finiteness)_**: Algoritma harus berakhir setelah sejumlah langkah tertentu. Algoritma yang tidak memiliki titik akhir akan terus berjalan tanpa pernah menyelesaikan masalah.
 - **Efisien**: Algoritma harus disusun sedemikian rupa agar dapat menyelesaikan masalah dalam waktu dan sumber daya yang efisien.
 - **Input dan Output**: Algoritma harus menerima input (data awal) dan menghasilkan output (hasil dari langkah-langkah pemrosesan).
 
 ## **Penulisan Algoritma Pemrograman**
 
-Algoritma pemrograman dapat dituliskan dengan tiga macam notasi yaitu *Kalimat Terstruktur*, *Pseudo Code* dan *Flowchart*
+Algoritma pemrograman dapat dituliskan dengan tiga macam notasi yaitu _Kalimat Terstruktur_, _Pseudo Code_ dan _Flowchart_
 
-Berikut penjelasan lebih lanjut untuk poin tentang *Kalimat Terstruktur* dalam algoritma pemrograman:
+Berikut penjelasan lebih lanjut untuk poin tentang _Kalimat Terstruktur_ dalam algoritma pemrograman:
 
 ### **Kalimat Terstruktur**
 
-*Kalimat terstruktur* adalah cara sederhana untuk mendeskripsikan langkah-langkah sebuah algoritma dengan menggunakan bahasa yang mudah dipahami. Notasi ini menggunakan kalimat biasa yang diatur secara jelas dan berurutan. Tidak ada aturan baku yang harus diikuti, tetapi penting untuk menyusun setiap langkah dengan rapi dan logis agar mudah dimengerti. Kalimat terstruktur sering digunakan ketika algoritma masih dalam tahap awal perancangan atau ketika kita mencoba untuk menjelaskan cara kerja algoritma kepada seseorang yang tidak terlalu familiar dengan pemrograman.
+_Kalimat terstruktur_ adalah cara sederhana untuk mendeskripsikan langkah-langkah sebuah algoritma dengan menggunakan bahasa yang mudah dipahami. Notasi ini menggunakan kalimat biasa yang diatur secara jelas dan berurutan. Tidak ada aturan baku yang harus diikuti, tetapi penting untuk menyusun setiap langkah dengan rapi dan logis agar mudah dimengerti. Kalimat terstruktur sering digunakan ketika algoritma masih dalam tahap awal perancangan atau ketika kita mencoba untuk menjelaskan cara kerja algoritma kepada seseorang yang tidak terlalu familiar dengan pemrograman.
 
 **Kelebihan:**
 
@@ -41,7 +41,7 @@ Berikut penjelasan lebih lanjut untuk poin tentang *Kalimat Terstruktur* dalam a
 **Kekurangan:**
 
 - **Tidak standar**: Karena tidak ada aturan khusus, setiap orang mungkin akan menulisnya dengan cara yang berbeda, sehingga bisa sulit untuk diubah menjadi kode pemrograman.
-- **Sulit dikonversi menjadi kode**: Notasi ini lebih mudah dipahami manusia, namun terkadang sulit diterjemahkan langsung menjadi kode program karena tidak mengikuti format tertentu seperti *pseudo code* atau *flowchart*.
+- **Sulit dikonversi menjadi kode**: Notasi ini lebih mudah dipahami manusia, namun terkadang sulit diterjemahkan langsung menjadi kode program karena tidak mengikuti format tertentu seperti _pseudo code_ atau _flowchart_.
 
 **Contoh Penggunaan:**
 Misalnya, jika kita ingin membuat algoritma sederhana untuk menambahkan dua angka, kita bisa menuliskannya dengan kalimat terstruktur sebagai berikut:
@@ -57,7 +57,7 @@ Algoritma penjumlahan
 Pada contoh ini, setiap langkah diuraikan secara jelas dan berurutan, sehingga pembaca dapat mengikuti prosesnya dengan mudah. Misalnya, pada langkah pertama dan kedua, kita meminta pengguna memasukkan dua angka. Kemudian, kita menjumlahkan kedua angka tersebut dan menyimpan hasilnya. Langkah terakhir adalah menampilkan hasil penjumlahan.
 
 **Aplikasi dalam Pemrograman:**
-Walaupun *kalimat terstruktur* cocok digunakan untuk algoritma sederhana, jika kita ingin mengubah algoritma ini menjadi kode program, mungkin akan sedikit sulit karena kalimat-kalimat tersebut harus diterjemahkan terlebih dahulu ke dalam sintaksis bahasa pemrograman. Misalnya, dalam Python, algoritma penjumlahan tersebut dapat diimplementasikan seperti berikut:
+Walaupun _kalimat terstruktur_ cocok digunakan untuk algoritma sederhana, jika kita ingin mengubah algoritma ini menjadi kode program, mungkin akan sedikit sulit karena kalimat-kalimat tersebut harus diterjemahkan terlebih dahulu ke dalam sintaksis bahasa pemrograman. Misalnya, dalam Python, algoritma penjumlahan tersebut dapat diimplementasikan seperti berikut:
 
 ```python
 # Algoritma penjumlahan dalam Python
@@ -69,16 +69,16 @@ print("Hasil penjumlahan:", hasil)
 
 Seperti yang terlihat, setiap kalimat terstruktur diterjemahkan menjadi instruksi yang bisa dijalankan oleh komputer. Meskipun kalimat terstruktur sangat membantu dalam tahap awal perancangan algoritma, untuk menjalankan algoritma tersebut dalam komputer, kita tetap perlu mengubahnya menjadi kode yang sesuai dengan aturan bahasa pemrograman yang digunakan.
 
-Jadi, *kalimat terstruktur* adalah titik awal yang baik dalam merancang algoritma karena menawarkan fleksibilitas dan kemudahan pemahaman, tetapi harus diperhalus lebih lanjut agar bisa diimplementasikan dalam kode program.
+Jadi, _kalimat terstruktur_ adalah titik awal yang baik dalam merancang algoritma karena menawarkan fleksibilitas dan kemudahan pemahaman, tetapi harus diperhalus lebih lanjut agar bisa diimplementasikan dalam kode program.
 
-Berikut penjelasan lebih lanjut mengenai *Pseudo Code* dan penjelasan lebih dalam tentang penerapannya dalam pemrograman:
+Berikut penjelasan lebih lanjut mengenai _Pseudo Code_ dan penjelasan lebih dalam tentang penerapannya dalam pemrograman:
 
 ### **Pseudo Code**
 
 **Definisi:**
-*Pseudo Code* adalah cara penulisan algoritma yang menyerupai bahasa pemrograman, namun tidak mengikuti aturan ketat dari bahasa pemrograman apapun. Dengan menulis algoritma dalam bentuk *pseudo code*, kita dapat menjembatani antara rancangan logika algoritma dan penerjemahan algoritma tersebut ke dalam kode program yang sesungguhnya. Tujuan utama dari *pseudo code* adalah untuk memudahkan proses konversi dari langkah-langkah logis menjadi sintaks pemrograman.
+_Pseudo Code_ adalah cara penulisan algoritma yang menyerupai bahasa pemrograman, namun tidak mengikuti aturan ketat dari bahasa pemrograman apapun. Dengan menulis algoritma dalam bentuk _pseudo code_, kita dapat menjembatani antara rancangan logika algoritma dan penerjemahan algoritma tersebut ke dalam kode program yang sesungguhnya. Tujuan utama dari _pseudo code_ adalah untuk memudahkan proses konversi dari langkah-langkah logis menjadi sintaks pemrograman.
 
-*Pseudo code* banyak menggunakan elemen-elemen umum dalam pemrograman seperti perintah *if-else*, *while*, *for*, dan lain-lain, yang biasanya diambil dari berbagai bahasa pemrograman. Meskipun tidak dapat dijalankan oleh komputer, *pseudo code* menawarkan kejelasan dan struktur yang mendekati bahasa pemrograman sehingga programmer lebih mudah memahami dan menerjemahkannya ke dalam kode sebenarnya.
+_Pseudo code_ banyak menggunakan elemen-elemen umum dalam pemrograman seperti perintah _if-else_, _while_, _for_, dan lain-lain, yang biasanya diambil dari berbagai bahasa pemrograman. Meskipun tidak dapat dijalankan oleh komputer, _pseudo code_ menawarkan kejelasan dan struktur yang mendekati bahasa pemrograman sehingga programmer lebih mudah memahami dan menerjemahkannya ke dalam kode sebenarnya.
 
 **Ciri-Ciri:**
 
@@ -94,17 +94,17 @@ Berikut penjelasan lebih lanjut mengenai *Pseudo Code* dan penjelasan lebih dala
 
 **Kelebihan Pseudo Code:**
 
-- **Lebih dekat dengan bahasa pemrograman**: *Pseudo code* lebih mudah dikonversi ke dalam kode program yang sebenarnya karena bentuknya sudah menyerupai sintaks pemrograman.
-- **Fleksibilitas**: Walaupun menyerupai bahasa pemrograman, *pseudo code* tetap lebih bebas dalam struktur dan tidak terikat aturan ketat, sehingga bisa ditulis dengan berbagai gaya tanpa harus memperhatikan kesalahan sintaksis.
-- **Lebih mudah untuk dipahami oleh programmer**: Karena menggunakan istilah yang dekat dengan bahasa pemrograman, *pseudo code* sangat membantu programmer untuk membayangkan bagaimana algoritma akan diimplementasikan dalam kode.
+- **Lebih dekat dengan bahasa pemrograman**: _Pseudo code_ lebih mudah dikonversi ke dalam kode program yang sebenarnya karena bentuknya sudah menyerupai sintaks pemrograman.
+- **Fleksibilitas**: Walaupun menyerupai bahasa pemrograman, _pseudo code_ tetap lebih bebas dalam struktur dan tidak terikat aturan ketat, sehingga bisa ditulis dengan berbagai gaya tanpa harus memperhatikan kesalahan sintaksis.
+- **Lebih mudah untuk dipahami oleh programmer**: Karena menggunakan istilah yang dekat dengan bahasa pemrograman, _pseudo code_ sangat membantu programmer untuk membayangkan bagaimana algoritma akan diimplementasikan dalam kode.
 
 **Kekurangan Pseudo Code:**
 
-- **Tidak bisa dieksekusi langsung**: Meskipun mendekati bahasa pemrograman, *pseudo code* tidak bisa dijalankan oleh komputer dan harus dikonversi terlebih dahulu ke dalam bahasa pemrograman yang sebenarnya.
-- **Variabilitas penulisan**: Berbeda dengan bahasa pemrograman yang memiliki aturan sintaks baku, *pseudo code* bisa ditulis dengan gaya yang berbeda oleh setiap orang, sehingga kadang bisa membingungkan jika standar penulisan tidak konsisten.
+- **Tidak bisa dieksekusi langsung**: Meskipun mendekati bahasa pemrograman, _pseudo code_ tidak bisa dijalankan oleh komputer dan harus dikonversi terlebih dahulu ke dalam bahasa pemrograman yang sebenarnya.
+- **Variabilitas penulisan**: Berbeda dengan bahasa pemrograman yang memiliki aturan sintaks baku, _pseudo code_ bisa ditulis dengan gaya yang berbeda oleh setiap orang, sehingga kadang bisa membingungkan jika standar penulisan tidak konsisten.
 
 **Contoh:**
-Berikut adalah contoh *pseudo code* sederhana untuk algoritma penjumlahan dua angka:
+Berikut adalah contoh _pseudo code_ sederhana untuk algoritma penjumlahan dua angka:
 
 ```plaintext
 Algoritma penjumlahan
@@ -124,11 +124,11 @@ Penjelasan:
 - Pada bagian **Deskripsi**, kita menuliskan alur langkah-langkah algoritma. Pertama, kita meminta input dari pengguna untuk variabel `a` dan `b`. Lalu, kita menjumlahkan kedua variabel tersebut dan menyimpan hasilnya ke variabel `hasil`. Terakhir, kita menampilkan hasil penjumlahan.
 
 **Aplikasi dalam Pemrograman:**
-*Pseudo code* sangat berguna dalam merancang algoritma sebelum langsung menuliskannya dalam bahasa pemrograman. Misalnya, ketika mengembangkan program yang lebih kompleks seperti pengurutan data atau pencarian informasi, menuliskannya terlebih dahulu dalam *pseudo code* dapat membantu programmer untuk mengatur alur logika sebelum berurusan dengan detail teknis dari bahasa pemrograman yang digunakan.
+_Pseudo code_ sangat berguna dalam merancang algoritma sebelum langsung menuliskannya dalam bahasa pemrograman. Misalnya, ketika mengembangkan program yang lebih kompleks seperti pengurutan data atau pencarian informasi, menuliskannya terlebih dahulu dalam _pseudo code_ dapat membantu programmer untuk mengatur alur logika sebelum berurusan dengan detail teknis dari bahasa pemrograman yang digunakan.
 
-Dengan menuliskan algoritma dalam bentuk *pseudo code*, kita dapat membuat rancangan yang mudah dipahami dan diimplementasikan oleh tim, tanpa harus khawatir tentang kesalahan sintaks atau aturan spesifik dari bahasa pemrograman.
+Dengan menuliskan algoritma dalam bentuk _pseudo code_, kita dapat membuat rancangan yang mudah dipahami dan diimplementasikan oleh tim, tanpa harus khawatir tentang kesalahan sintaks atau aturan spesifik dari bahasa pemrograman.
 
-### **Diagram Alur *(Flowchart)***
+### **Diagram Alur _(Flowchart)_**
 
 Flowchart adalah alat visual yang digunakan untuk merepresentasikan alur kerja atau proses dalam bentuk diagram. Dalam dunia pemrograman dan sistem, flowchart digunakan untuk merencanakan, menganalisis, dan memahami langkah-langkah yang diperlukan dalam menyelesaikan suatu tugas atau masalah. [^n5]
 
@@ -197,4 +197,5 @@ Macamnya:
 ![simbol_io](images/simbol_io.png)
 
 [^n4]: sumber: [https://id.wikipedia.org/wiki/Algoritma](https://id.wikipedia.org/wiki/Algoritma)
+
 [^n5]: sumber: [https://bee.telkomuniversity.ac.id/pengertian-flowchart-fungsi-jenis-simbol-dan-contohnya/](https://bee.telkomuniversity.ac.id/pengertian-flowchart-fungsi-jenis-simbol-dan-contohnya/)

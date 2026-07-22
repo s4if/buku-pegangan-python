@@ -223,7 +223,7 @@ def pesanan(**items):
     for key in items.keys():
         print('{} : {}'.format(key, items[key]))
         total += items[key]
-        
+
     print('Total: {}\n'.format(total))
 
 pesanan(es_teh=3000, bakso=10000, krupuk=1000)
@@ -384,11 +384,11 @@ Gunakan docstring untuk menjelaskan tujuan, parameter, dan nilai kembali fungsi.
 def hitung_pangkat(angka, pangkat=2):
     """
     Menghitung pangkat dari sebuah angka.
-    
+
     Parameters:
     angka (float/int): Angka yang akan dipangkatkan
     pangkat (float/int): Nilai pangkat (default 2)
-    
+
     Returns:
     float/int: Hasil perpangkatan
     """

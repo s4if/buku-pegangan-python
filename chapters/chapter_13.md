@@ -32,25 +32,25 @@ ekstensi_video = ['.mp4', '.mkv', '.avi', '.mov']
 for item in folder.iterdir():
     if item.is_file():
         ekstensi = item.suffix.lower()
-        
+
         if ekstensi in ekstensi_gambar:
             target = folder / "gambar"
             target.mkdir(exist_ok=True)
             shutil.move(str(item), str(target / item.name))
             print(f"  [GAMBAR] {item.name}")
-            
+
         elif ekstensi in ekstensi_dokumen:
             target = folder / "dokumen"
             target.mkdir(exist_ok=True)
             shutil.move(str(item), str(target / item.name))
             print(f"  [DOKUMEN] {item.name}")
-            
+
         elif ekstensi in ekstensi_video:
             target = folder / "video"
             target.mkdir(exist_ok=True)
             shutil.move(str(item), str(target / item.name))
             print(f"  [VIDEO] {item.name}")
-            
+
         else:
             target = folder / "lainnya"
             target.mkdir(exist_ok=True)
@@ -63,6 +63,7 @@ print("\\nOrganisasi selesai!")
 **Penjelasan:**
 
 Kode di atas berfungsi, tapi memiliki beberapa masalah:
+
 1. **Duplikasi kode** — logika pemindahan file ditulis berulang untuk tiap kategori
 2. **Sulit menambah kategori baru** — harus menambah blok `elif` baru
 3. **Kategori hard-coded** — ekstensi ditulis langsung di kode
@@ -105,23 +106,23 @@ def pindahkan_file(file_path, folder_tujuan, kategori):
 def organisasi_folder(folder_path):
     """Mengorganisir semua file dalam folder"""
     folder = Path(folder_path)
-    
+
     if not folder.exists():
         print(f"Error: Folder '{folder_path}' tidak ditemukan.")
         return
-    
+
     statistik = {}
     total = 0
-    
+
     for item in folder.iterdir():
         if item.is_file():
             ekstensi = item.suffix.lower()
             kategori = dapatkan_kategori(ekstensi)
             pindahkan_file(item, folder, kategori)
-            
+
             statistik[kategori] = statistik.get(kategori, 0) + 1
             total += 1
-    
+
     return statistik, total
 
 def tampilkan_laporan(statistik, total):
@@ -137,7 +138,7 @@ def tampilkan_laporan(statistik, total):
 def main():
     folder_target = input("Masukkan path folder: ").strip()
     hasil = organisasi_folder(folder_target)
-    
+
     if hasil:
         statistik, total = hasil
         tampilkan_laporan(statistik, total)
@@ -205,7 +206,7 @@ def preview_organisasi(folder_path):
     if not folder.exists():
         print(f"Error: Folder '{folder_path}' tidak ditemukan.")
         return None
-    
+
     rencana = {}
     for item in folder.iterdir():
         if item.is_file():
@@ -214,13 +215,13 @@ def preview_organisasi(folder_path):
             if kategori not in rencana:
                 rencana[kategori] = []
             rencana[kategori].append(item.name)
-    
+
     print("\\n=== RENCANA ORGANISASI ===")
     for kategori in sorted(rencana.keys()):
         print(f"\\n[DIR] {kategori}/")
         for nama in rencana[kategori]:
             print(f"   ↳ {nama}")
-    
+
     total = sum(len(files) for files in rencana.values())
     print(f"\\nTotal: {total} file akan dipindahkan.")
     return rencana
@@ -229,18 +230,18 @@ def eksekusi_organisasi(folder_path):
     """Menjalankan pemindahan file"""
     folder = Path(folder_path)
     statistik = {}
-    
+
     for item in folder.iterdir():
         if item.is_file():
             ekstensi = item.suffix.lower()
             kategori = dapatkan_kategori(ekstensi)
-            
+
             target_folder = folder / kategori
             target_folder.mkdir(exist_ok=True)
             shutil.move(str(item), str(target_folder / item.name))
-            
+
             statistik[kategori] = statistik.get(kategori, 0) + 1
-    
+
     return statistik
 
 def tampilkan_laporan(statistik):
@@ -255,11 +256,11 @@ def main():
     parser.add_argument("folder", help="Path folder yang akan diorganisir")
     parser.add_argument("-y", "--yes", action="store_true", help="Langsung eksekusi tanpa konfirmasi")
     args = parser.parse_args()
-    
+
     rencana = preview_organisasi(args.folder)
     if rencana is None:
         return
-    
+
     if args.yes:
         statistik = eksekusi_organisasi(args.folder)
         tampilkan_laporan(statistik)
@@ -324,6 +325,7 @@ python organizer.py downloads -y
 3. **Langkah 3 (Evolusi):** Fitur baru (preview dan konfirmasi) ditambahkan tanpa mengubah fungsi inti yang sudah ada. Program sekarang bisa dipanggil dari command line dengan argumen — lebih profesional.
 
 **Prinsip penting yang dipelajari:**
+
 - **Pisahkan logika dari tampilan**: Fungsi inti mengembalikan data, fungsi terpisah menangani output
 - **Gunakan struktur data yang tepat**: Dictionary memudahkan mapping ekstensi → kategori
 - **Gunakan library bawaan**: `argparse`, `pathlib`, `shutil` — semuanya sudah tersedia tanpa install

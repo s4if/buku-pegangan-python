@@ -467,11 +467,11 @@ for i in range(5):
 **Output yang diharapkan:**
 
 ```text
-1 2 3 4 5 
-1 2 3 4 5 
-1 2 3 4 5 
-1 2 3 4 5 
-1 2 3 4 5 
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
 ```
 
 ### Membuat Pola dengan Nested Loop
@@ -490,11 +490,11 @@ for i in range(1, tinggi + 1):
 **Output:**
 
 ```text
-* 
-* * 
-* * * 
-* * * * 
-* * * * * 
+*
+* *
+* * *
+* * * *
+* * * * *
 ```
 
 ```python
@@ -508,11 +508,11 @@ for i in range(1, 6):
 **Output:**
 
 ```text
-1 
-1 2 
-1 2 3 
-1 2 3 4 
-1 2 3 4 5 
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
 ```
 
 ### Kombinasi Percabangan dan Perulangan
@@ -558,7 +558,7 @@ for num in range(1, 21):
 
 ```text
 Bilangan prima antara 1-20:
-2 3 5 7 11 13 17 19 
+2 3 5 7 11 13 17 19
 ```
 
 ### Penggunaan `break` dan `continue`
@@ -604,7 +604,7 @@ for i in range(5):
 **Output:**
 
 ```text
-0 1 2 4 
+0 1 2 4
 ```
 
 Contoh praktis:
@@ -622,7 +622,7 @@ for num in range(1, 11):
 
 ```text
 Bilangan ganjil antara 1-10:
-1 3 5 7 9 
+1 3 5 7 9
 ```
 
 ## Kesimpulan
@@ -650,9 +650,9 @@ while True:
     print("2. Tambah tugas baru")
     print("3. Hapus tugas")
     print("4. Keluar")
-    
+
     pilihan = input("Pilih menu (1-4): ")
-    
+
     if pilihan == "1":
         print(">> Menampilkan daftar tugas...")
     elif pilihan == "2":

@@ -16,27 +16,27 @@ HTTP adalah protokol request-response antara **client** (program kita) dan **ser
 
 ### Metode HTTP Utama
 
-| Metode | Fungsi | Analogi |
-|--------|--------|---------|
-| **GET** | Mengambil data | Melihat halaman web |
-| **POST** | Mengirim data baru | Mengisi formulir |
-| **PUT/PATCH** | Mengubah data | Mengedit data |
-| **DELETE** | Menghapus data | Menghapus data |
+| Metode        | Fungsi             | Analogi             |
+| ------------- | ------------------ | ------------------- |
+| **GET**       | Mengambil data     | Melihat halaman web |
+| **POST**      | Mengirim data baru | Mengisi formulir    |
+| **PUT/PATCH** | Mengubah data      | Mengedit data       |
+| **DELETE**    | Menghapus data     | Menghapus data      |
 
 ### Status Code
 
 Server selalu merespon dengan kode status:
 
-| Kode | Arti | Contoh |
-|------|------|--------|
-| **200** | OK - Sukses | Data berhasil diambil |
-| **201** | Created | Data berhasil dibuat |
-| **301** | Moved | URL sudah pindah permanen |
-| **400** | Bad Request | Request tidak valid |
-| **401** | Unauthorized | Perlu login |
-| **403** | Forbidden | Akses ditolak |
-| **404** | Not Found | Halaman tidak ditemukan |
-| **500** | Server Error | Server sedang bermasalah |
+| Kode    | Arti         | Contoh                    |
+| ------- | ------------ | ------------------------- |
+| **200** | OK - Sukses  | Data berhasil diambil     |
+| **201** | Created      | Data berhasil dibuat      |
+| **301** | Moved        | URL sudah pindah permanen |
+| **400** | Bad Request  | Request tidak valid       |
+| **401** | Unauthorized | Perlu login               |
+| **403** | Forbidden    | Akses ditolak             |
+| **404** | Not Found    | Halaman tidak ditemukan   |
+| **500** | Server Error | Server sedang bermasalah  |
 
 ## Bekerja dengan `requests`
 
@@ -181,6 +181,7 @@ else:
 ```
 
 **Hal Penting tentang API Key:**
+
 - **Jangan pernah** hard-code API key di kode
 - Simpan di environment variable atau file `.env` (menggunakan `python-dotenv`)
 - Jangan commit API key ke Git repository
@@ -270,19 +271,19 @@ semua_quote = []
 while True:
     url = f"{base_url}/page/{halaman}/"
     response = requests.get(url)
-    
+
     if response.status_code != 200:
         break
-    
+
     soup = BeautifulSoup(response.text, "html.parser")
     quotes = soup.select(".quote .text")
-    
+
     if not quotes:
         break
-    
+
     for q in quotes:
         semua_quote.append(q.text)
-    
+
     print(f"Halaman {halaman}: {len(quotes)} quotes")
     halaman += 1
 
@@ -303,7 +304,7 @@ quotes = soup.select(".quote")
 with open("quotes.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
     writer.writerow(["Quote", "Penulis", "Tags"])
-    
+
     for quote in quotes:
         teks = quote.select_one(".text").text
         penulis = quote.select_one(".author").text
@@ -361,7 +362,7 @@ def scrape_halaman_utama():
     """Scrape halaman utama untuk judul berita"""
     url = "https://quotes.toscrape.com/"
     soup = ambil_halaman(url)
-    
+
     artikel_list = []
     for quote in soup.select(".quote"):
         artikel_list.append({
@@ -369,7 +370,7 @@ def scrape_halaman_utama():
             "penulis": quote.select_one(".author").text,
             "tags": ", ".join(t.text for t in quote.select(".tag"))
         })
-    
+
     return artikel_list
 
 def simpan_ke_csv(data, nama_file):
@@ -381,13 +382,13 @@ def simpan_ke_csv(data, nama_file):
 
 def main():
     print("Memulai scraping...")
-    
+
     artikel = scrape_halaman_utama()
     print(f"Ditemukan {len(artikel)} artikel")
-    
+
     simpan_ke_csv(artikel, "hasil/artikel.csv")
     print("Data disimpan ke hasil/artikel.csv")
-    
+
     print("\\nPratinjau:")
     for a in artikel[:3]:
         print(f"  - {a['judul']}")

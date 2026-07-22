@@ -5,6 +5,7 @@
 Sejauh ini program kita hanya berjalan di terminal (CLI). Bagaimana jika kita ingin membuat aplikasi yang bisa diakses lewat browser — seperti website atau REST API?
 
 **Flask** adalah framework web Python yang ringan dan mudah dipelajari. Dengan Flask, kita bisa membuat:
+
 - **Website dinamis** — halaman yang berubah sesuai data
 - **REST API** — endpoint yang mengembalikan data JSON (digunakan oleh aplikasi mobile, frontend JS, atau program lain)
 - **Web dashboard** — antarmuka visual untuk tool yang sudah kita buat
@@ -61,30 +62,30 @@ Sebelum membuat halaman web yang serius, kita perlu sedikit mengenal **HTML** da
 ```html
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <title>Judul Tab Browser</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Judul Utama</h1>
     <p>Ini sebuah paragraf.</p>
     <a href="https://python.org">Tautan ke Python</a>
-</body>
+  </body>
 </html>
 ```
 
 Beberapa tag yang sering dipakai:
 
-| Tag | Kegunaan |
-|-----|----------|
-| `<h1>` ... `<h6>` | Judul (heading) bertingkat |
-| `<p>` | Paragraf teks |
-| `<a href="...">` | Tautan (hyperlink) |
-| `<ul>`, `<ol>`, `<li>` | Daftar tak berurut / berurut / item daftar |
-| `<div>` | Wadah (container) generik untuk mengelompokkan elemen |
-| `<span>` | Wadah sebaris (inline) |
-| `<img src="...">` | Gambar |
-| `<form>`, `<input>`, `<button>` | Formulir input pengguna |
-| `<table>`, `<tr>`, `<td>` | Tabel |
+| Tag                             | Kegunaan                                              |
+| ------------------------------- | ----------------------------------------------------- |
+| `<h1>` ... `<h6>`               | Judul (heading) bertingkat                            |
+| `<p>`                           | Paragraf teks                                         |
+| `<a href="...">`                | Tautan (hyperlink)                                    |
+| `<ul>`, `<ol>`, `<li>`          | Daftar tak berurut / berurut / item daftar            |
+| `<div>`                         | Wadah (container) generik untuk mengelompokkan elemen |
+| `<span>`                        | Wadah sebaris (inline)                                |
+| `<img src="...">`               | Gambar                                                |
+| `<form>`, `<input>`, `<button>` | Formulir input pengguna                               |
+| `<table>`, `<tr>`, `<td>`       | Tabel                                                 |
 
 Sebagian besar tag berpasangan: tag pembuka `<p>` dan tag penutup `</p>`. Beberapa tag "menutup diri" seperti `<img src="...">`.
 
@@ -154,20 +155,20 @@ proyek/
 ```html
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <title>{{ judul }}</title>
-</head>
-<body>
+  </head>
+  <body>
     <h1>{{ judul }}</h1>
     <p>Selamat datang, {{ nama }}!</p>
-    
+
     <h2>Daftar Tugas</h2>
     <ul>
-    {% for tugas in daftar_tugas %}
-        <li>{{ tugas }}</li>
-    {% endfor %}
+      {% for tugas in daftar_tugas %}
+      <li>{{ tugas }}</li>
+      {% endfor %}
     </ul>
-</body>
+  </body>
 </html>
 ```
 
@@ -193,12 +194,12 @@ if __name__ == "__main__":
 
 **Sintaks Jinja2:**
 
-| Sintaks | Fungsi |
-|---------|--------|
+| Sintaks          | Fungsi                     |
+| ---------------- | -------------------------- |
 | `{{ variabel }}` | Menampilkan nilai variabel |
-| `{% for ... %}` | Perulangan (loop) |
-| `{% if ... %}` | Percabangan (conditional) |
-| `{% block %}` | Template inheritance |
+| `{% for ... %}`  | Perulangan (loop)          |
+| `{% if ... %}`   | Percabangan (conditional)  |
+| `{% block %}`    | Template inheritance       |
 
 ### Template Inheritance (Pewarisan Template)
 
@@ -209,28 +210,22 @@ Template induk `templates/base.html`:
 ```html
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <title>{% block judul %}Aplikasi{% endblock %}</title>
-</head>
-<body>
+  </head>
+  <body>
     <header><h1>Aplikasi Saya</h1></header>
-    <main>
-        {% block isi %}{% endblock %}
-    </main>
+    <main>{% block isi %}{% endblock %}</main>
     <footer><p>&copy; 2025</p></footer>
-</body>
+  </body>
 </html>
 ```
 
 Template anak `templates/beranda.html`:
 
 ```html
-{% extends "base.html" %}
-
-{% block judul %}Beranda{% endblock %}
-
-{% block isi %}
-    <p>Selamat datang di beranda!</p>
+{% extends "base.html" %} {% block judul %}Beranda{% endblock %} {% block isi %}
+<p>Selamat datang di beranda!</p>
 {% endblock %}
 ```
 
@@ -254,15 +249,21 @@ proyek/
 `static/style.css`:
 
 ```css
-body { font-family: sans-serif; max-width: 800px; margin: 0 auto; }
-h1 { color: #2c3e50; }
+body {
+  font-family: sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+}
+h1 {
+  color: #2c3e50;
+}
 ```
 
 Di dalam `base.html`, sertakan CSS-nya:
 
 ```html
 <head>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 ```
 
@@ -293,11 +294,11 @@ def sapa():
 
 ```html
 <form method="POST" action="/submit">
-    <label>Nama:</label>
-    <input type="text" name="nama">
-    <label>Pesan:</label>
-    <textarea name="pesan"></textarea>
-    <button type="submit">Kirim</button>
+  <label>Nama:</label>
+  <input type="text" name="nama" />
+  <label>Pesan:</label>
+  <textarea name="pesan"></textarea>
+  <button type="submit">Kirim</button>
 </form>
 ```
 
@@ -355,13 +356,10 @@ def hasil():
 Untuk menampilkan flash message, tambahkan di template (biasanya di `base.html` agar tampil di semua halaman):
 
 ```html
-{% with pesan = get_flashed_messages(with_categories=true) %}
-    {% if pesan %}
-        {% for kategori, isi in pesan %}
-            <div class="flash flash-{{ kategori }}">{{ isi }}</div>
-        {% endfor %}
-    {% endif %}
-{% endwith %}
+{% with pesan = get_flashed_messages(with_categories=true) %} {% if pesan %} {%
+for kategori, isi in pesan %}
+<div class="flash flash-{{ kategori }}">{{ isi }}</div>
+{% endfor %} {% endif %} {% endwith %}
 ```
 
 **Poin penting:**
@@ -401,10 +399,10 @@ def get_todo(todo_id):
 def add_todo():
     global next_id
     data = request.get_json()
-    
+
     if not data or "task" not in data:
         return jsonify({"error": "Field 'task' diperlukan"}), 400
-    
+
     new_todo = {
         "id": next_id,
         "task": data["task"],
@@ -479,17 +477,17 @@ def run_scraper():
     """Scraper yang berjalan di background"""
     scraping_status["running"] = True
     scraping_status["results"] = []
-    
+
     url = "https://quotes.toscrape.com/"
     response = requests.get(url)
     soup = BeautifulSoup(response.text, "html.parser")
-    
+
     for quote in soup.select(".quote"):
         scraping_status["results"].append({
             "text": quote.select_one(".text").text,
             "author": quote.select_one(".author").text
         })
-    
+
     scraping_status["running"] = False
     scraping_status["last_update"] = "Baru saja"
 
@@ -501,7 +499,7 @@ def dashboard():
 def start_scrape():
     if scraping_status["running"]:
         return jsonify({"error": "Scraping sedang berjalan"}), 409
-    
+
     thread = threading.Thread(target=run_scraper)
     thread.start()
     return jsonify({"message": "Scraping dimulai"}), 202
@@ -519,61 +517,75 @@ if __name__ == "__main__":
 ```html
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <title>Scraper Dashboard</title>
     <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
-        .result { border: 1px solid #ddd; padding: 10px; margin: 5px 0; border-radius: 5px; }
-        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+      body {
+        font-family: sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .result {
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 5px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <h1>Scraper Dashboard</h1>
-    
-    <p>Status: 
-        {% if status.running %}
-            <strong style="color: orange;">Sedang berjalan...</strong>
-        {% else %}
-            <strong style="color: green;">Idle</strong>
-        {% endif %}
+
+    <p>
+      Status: {% if status.running %}
+      <strong style="color: orange;">Sedang berjalan...</strong>
+      {% else %}
+      <strong style="color: green;">Idle</strong>
+      {% endif %}
     </p>
-    
+
     <button onclick="startScrape()" {% if status.running %}disabled{% endif %}>
-        Mulai Scraping
+      Mulai Scraping
     </button>
-    
+
     <h2>Hasil ({{ status.results|length }} item)</h2>
     <div id="results">
-        {% for item in status.results %}
-        <div class="result">
-            <p>"{{ item.text }}"</p>
-            <em>— {{ item.author }}</em>
-        </div>
-        {% endfor %}
+      {% for item in status.results %}
+      <div class="result">
+        <p>"{{ item.text }}"</p>
+        <em>— {{ item.author }}</em>
+      </div>
+      {% endfor %}
     </div>
-    
+
     <script>
-        async function startScrape() {
-            const btn = document.querySelector('button');
-            btn.disabled = true;
-            btn.textContent = 'Scraping...';
-            
-            await fetch('/api/start_scrape', { method: 'POST' });
-            location.reload();
-        }
+      async function startScrape() {
+        const btn = document.querySelector("button");
+        btn.disabled = true;
+        btn.textContent = "Scraping...";
+
+        await fetch("/api/start_scrape", { method: "POST" });
+        location.reload();
+      }
     </script>
-</body>
+  </body>
 </html>
 ```
 
 ## Flask vs FastAPI
 
-| Flask | FastAPI |
-|-------|---------|
-| Lebih simpel, lebih banyak tutorial | Lebih modern, lebih cepat |
-| Cocok untuk belajar dan proyek kecil | Cocok untuk API production |
-| Tidak ada validasi otomatis | Validasi otomatis dengan Pydantic |
-| Template engine (Jinja2) | Tidak punya template engine |
+| Flask                                | FastAPI                           |
+| ------------------------------------ | --------------------------------- |
+| Lebih simpel, lebih banyak tutorial  | Lebih modern, lebih cepat         |
+| Cocok untuk belajar dan proyek kecil | Cocok untuk API production        |
+| Tidak ada validasi otomatis          | Validasi otomatis dengan Pydantic |
+| Template engine (Jinja2)             | Tidak punya template engine       |
 
 Untuk belajar web backend, **mulai dari Flask**. FastAPI adalah langkah selanjutnya jika kamu serius mengembangkan API.
 
@@ -587,6 +599,7 @@ gunicorn -w 4 -b 0.0.0.0:8000 app:app
 ```
 
 Atau deploy gratis ke:
+
 - **Render.com** — Deploy Flask app gratis dengan beberapa klik
 - **PythonAnywhere** — Hosting Python gratis untuk pemula
 - **Vercel** — Dengan adapter Python/Flask

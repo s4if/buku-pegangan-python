@@ -8,8 +8,8 @@ Python sangat terkenal karena ekosistem modulnya yang besar dan beragam. Hampir 
 
 ## Apa itu Modul dan Library?
 
-* **Modul** adalah file Python (berekstensi `.py`) yang berisi kumpulan fungsi, variabel, atau kelas yang bisa digunakan kembali. Modul membantu kita mengorganisir kode agar lebih rapi.
-* **Library** adalah kumpulan dari banyak modul yang dikemas bersama untuk tujuan tertentu. Misalnya library `NumPy` berisi banyak modul untuk perhitungan numerik.
+- **Modul** adalah file Python (berekstensi `.py`) yang berisi kumpulan fungsi, variabel, atau kelas yang bisa digunakan kembali. Modul membantu kita mengorganisir kode agar lebih rapi.
+- **Library** adalah kumpulan dari banyak modul yang dikemas bersama untuk tujuan tertentu. Misalnya library `NumPy` berisi banyak modul untuk perhitungan numerik.
 
 > **Analogi sederhana:** Modul seperti sebuah alat tunggal (misalnya obeng), sedangkan library seperti kotak peralatan yang berisi banyak alat (obeng, palu, kunci inggris, dll).
 
@@ -131,8 +131,8 @@ Kekurangan: bisa membuat kode sulit dibaca jika terlalu banyak dipendekkan.
 
 Selain modul tunggal (file `.py`), Python juga mendukung **paket** (package).
 
-* **Paket** adalah folder yang berisi banyak modul, sehingga memudahkan pengorganisasian kode dalam skala besar.
-* Agar sebuah folder dikenali sebagai paket Python, di dalamnya biasanya terdapat file khusus bernama `__init__.py`.
+- **Paket** adalah folder yang berisi banyak modul, sehingga memudahkan pengorganisasian kode dalam skala besar.
+- Agar sebuah folder dikenali sebagai paket Python, di dalamnya biasanya terdapat file khusus bernama `__init__.py`.
 
 **Peran `__init__.py`:**
 
@@ -186,44 +186,44 @@ print(utils.pangkat(2, 5))                   # Output: 32
 
 ## Kapan Menggunakan Teknik Import Tertentu?
 
-* **`import modul`**
+- **`import modul`**
 
-  * Kelebihan: jelas asal fungsi.
-  * Kekurangan: penulisan lebih panjang.
-  * Waktu Tepat: saat ingin menjaga kejelasan kode.
+  - Kelebihan: jelas asal fungsi.
+  - Kekurangan: penulisan lebih panjang.
+  - Waktu Tepat: saat ingin menjaga kejelasan kode.
 
-* **`from modul import ...`**
+- **`from modul import ...`**
 
-  * Kelebihan: lebih singkat.
-  * Kekurangan: berisiko terjadi konflik nama variabel/fungsi.
-  * Waktu Tepat: jika hanya butuh beberapa fungsi dari modul.
+  - Kelebihan: lebih singkat.
+  - Kekurangan: berisiko terjadi konflik nama variabel/fungsi.
+  - Waktu Tepat: jika hanya butuh beberapa fungsi dari modul.
 
-* **`import modul as alias`**
+- **`import modul as alias`**
 
-  * Kelebihan: penulisan ringkas, umum dipakai.
-  * Kekurangan: bisa membingungkan jika alias tidak jelas.
-  * Waktu Tepat: untuk library populer dengan alias umum (misalnya `numpy as np`, `pandas as pd`).
+  - Kelebihan: penulisan ringkas, umum dipakai.
+  - Kekurangan: bisa membingungkan jika alias tidak jelas.
+  - Waktu Tepat: untuk library populer dengan alias umum (misalnya `numpy as np`, `pandas as pd`).
 
-* **`from modul import ... as ...`**
+- **`from modul import ... as ...`**
 
-  * Kelebihan: sangat ringkas.
-  * Kekurangan: bisa menurunkan keterbacaan jika terlalu sering dipakai.
-  * Waktu Tepat: jika hanya satu-dua fungsi dipakai terus-menerus.
+  - Kelebihan: sangat ringkas.
+  - Kekurangan: bisa menurunkan keterbacaan jika terlalu sering dipakai.
+  - Waktu Tepat: jika hanya satu-dua fungsi dipakai terus-menerus.
 
-* **Paket dengan `__init__.py`**
+- **Paket dengan `__init__.py`**
 
-  * Kelebihan: rapi, mudah diatur dalam folder.
-  * Kekurangan: perlu manajemen struktur folder yang lebih disiplin.
-  * Waktu Tepat: saat mengerjakan proyek besar dengan banyak modul.
+  - Kelebihan: rapi, mudah diatur dalam folder.
+  - Kekurangan: perlu manajemen struktur folder yang lebih disiplin.
+  - Waktu Tepat: saat mengerjakan proyek besar dengan banyak modul.
 
 ## Kesimpulan
 
-* **Modul** adalah file Python yang berisi fungsi/kelas/variabel, sedangkan **library** adalah kumpulan modul.
-* Ada tiga jenis modul: **built-in**, **user-defined**, dan **third-party library**.
-* Untuk menggunakan modul, kita harus melakukan **import**.
-* Python menyediakan beberapa cara import: `import modul`, `from modul import ...`, `import modul as ...`, dan `from modul import ... as ...`.
-* **Paket (package)** memungkinkan pengorganisasian modul dalam folder dengan bantuan file `__init__.py`.
-* Pemilihan teknik import bergantung pada kebutuhan: ringkas, jelas, atau fleksibel.
+- **Modul** adalah file Python yang berisi fungsi/kelas/variabel, sedangkan **library** adalah kumpulan modul.
+- Ada tiga jenis modul: **built-in**, **user-defined**, dan **third-party library**.
+- Untuk menggunakan modul, kita harus melakukan **import**.
+- Python menyediakan beberapa cara import: `import modul`, `from modul import ...`, `import modul as ...`, dan `from modul import ... as ...`.
+- **Paket (package)** memungkinkan pengorganisasian modul dalam folder dengan bantuan file `__init__.py`.
+- Pemilihan teknik import bergantung pada kebutuhan: ringkas, jelas, atau fleksibel.
 
 Dengan memahami modul, library, mekanisme import, serta paket dengan `__init__.py`, kita bisa menulis program Python yang lebih rapi, terstruktur, dan siap digunakan dalam skala kecil maupun besar.
 
@@ -337,16 +337,16 @@ python tool.py --help  # Menampilkan bantuan otomatis
 
 Salah satu kekuatan terbesar Python adalah ekosistem library pihak ketiga yang sangat kaya. Berikut adalah library populer berdasarkan domain yang akan kita pelajari:
 
-| Domain | Library | Kegunaan |
-|--------|---------|----------|
-| **Web Scraping** | `requests` | Mengambil data dari website (HTTP client) |
-| | `beautifulsoup4` | Memparsing dan mengekstrak data HTML |
-| **Web Development** | `flask` | Framework web ringan untuk API dan aplikasi |
-| | `fastapi` | Framework web modern untuk API |
-| **Data & AI** | `openai` | Client resmi untuk OpenAI API (ChatGPT) |
-| | `python-dotenv` | Membaca konfigurasi dari file `.env` |
-| **Security** | `python-nmap` | Wrapper untuk tool nmap |
-| | `scapy` | Manipulasi dan analisis paket jaringan |
+| Domain              | Library          | Kegunaan                                    |
+| ------------------- | ---------------- | ------------------------------------------- |
+| **Web Scraping**    | `requests`       | Mengambil data dari website (HTTP client)   |
+|                     | `beautifulsoup4` | Memparsing dan mengekstrak data HTML        |
+| **Web Development** | `flask`          | Framework web ringan untuk API dan aplikasi |
+|                     | `fastapi`        | Framework web modern untuk API              |
+| **Data & AI**       | `openai`         | Client resmi untuk OpenAI API (ChatGPT)     |
+|                     | `python-dotenv`  | Membaca konfigurasi dari file `.env`        |
+| **Security**        | `python-nmap`    | Wrapper untuk tool nmap                     |
+|                     | `scapy`          | Manipulasi dan analisis paket jaringan      |
 
 Semua library di atas diinstal menggunakan pip:
 

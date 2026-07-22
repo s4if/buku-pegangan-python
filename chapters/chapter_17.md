@@ -17,36 +17,36 @@ Memahami cara kerja jaringan komputer sangat penting — bukan hanya untuk memba
 
 Setiap perangkat yang terhubung ke jaringan memiliki **alamat IP** (Internet Protocol) — seperti alamat rumah untuk komputer.
 
-| Jenis | Contoh | Keterangan |
-|-------|--------|------------|
-| **IPv4** | `192.168.1.10` | Format paling umum, 32-bit |
-| **IPv6** | `2001:db8::1` | Format baru, 128-bit |
-| **Localhost** | `127.0.0.1` | Alamat loopback — menunjuk ke komputer sendiri |
+| Jenis         | Contoh         | Keterangan                                     |
+| ------------- | -------------- | ---------------------------------------------- |
+| **IPv4**      | `192.168.1.10` | Format paling umum, 32-bit                     |
+| **IPv6**      | `2001:db8::1`  | Format baru, 128-bit                           |
+| **Localhost** | `127.0.0.1`    | Alamat loopback — menunjuk ke komputer sendiri |
 
 ### Port
 
 Port adalah "pintu" di komputer yang digunakan aplikasi untuk berkomunikasi. Setiap layanan mendengarkan di port tertentu:
 
-| Port | Layanan | Keterangan |
-|------|---------|------------|
-| 80 | HTTP | Web server |
-| 443 | HTTPS | Web server (secure) |
-| 22 | SSH | Remote access (Linux) |
-| 21 | FTP | Transfer file |
-| 3306 | MySQL | Database |
-| 5432 | PostgreSQL | Database |
-| 27017 | MongoDB | Database |
+| Port  | Layanan    | Keterangan            |
+| ----- | ---------- | --------------------- |
+| 80    | HTTP       | Web server            |
+| 443   | HTTPS      | Web server (secure)   |
+| 22    | SSH        | Remote access (Linux) |
+| 21    | FTP        | Transfer file         |
+| 3306  | MySQL      | Database              |
+| 5432  | PostgreSQL | Database              |
+| 27017 | MongoDB    | Database              |
 
 Komputer memiliki 65.535 port yang tersedia (0-65535).
 
 ### TCP vs UDP
 
-| TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |
-|-------------------------------------|------------------------------|
-| Berorientasi koneksi (handshake) | Tanpa koneksi (fire-and-forget) |
-| Data dijamin sampai | Data bisa hilang |
-| Lebih lambat | Lebih cepat |
-| Web (HTTP), Email, SSH | Streaming, game online, DNS |
+| TCP (Transmission Control Protocol) | UDP (User Datagram Protocol)    |
+| ----------------------------------- | ------------------------------- |
+| Berorientasi koneksi (handshake)    | Tanpa koneksi (fire-and-forget) |
+| Data dijamin sampai                 | Data bisa hilang                |
+| Lebih lambat                        | Lebih cepat                     |
+| Web (HTTP), Email, SSH              | Streaming, game online, DNS     |
 
 ## Socket Programming Dasar
 
@@ -103,24 +103,24 @@ print("[*] Menunggu koneksi di 0.0.0.0:9999")
 while True:
     client, addr = server.accept()
     print(f"[+] Koneksi diterima dari {addr[0]}:{addr[1]}")
-    
+
     client.send(b"Selamat datang di server Python!\\n")
     client.send(b"Ketik 'exit' untuk keluar.\\n")
-    
+
     while True:
         data = client.recv(1024)
         if not data:
             break
-        
+
         pesan = data.decode().strip()
         print(f"[{addr[0]}] {pesan}")
-        
+
         if pesan.lower() == "exit":
             client.send(b"Selamat tinggal!\\n")
             break
-        
+
         client.send(f"Server menerima: {pesan}\\n".encode())
-    
+
     client.close()
     print(f"[-] Koneksi {addr[0]} ditutup")
 ```
@@ -150,9 +150,9 @@ def scan_range(host, start_port, end_port):
     """Memindai rentang port di host tertentu"""
     print(f"\\nMemindai {host} (port {start_port}-{end_port})...")
     print("-" * 50)
-    
+
     open_ports = []
-    
+
     for port in range(start_port, end_port + 1):
         status = scan_port(host, port)
         if status:
@@ -161,7 +161,7 @@ def scan_range(host, start_port, end_port):
         elif status is None:
             print(f"[!] Error: Hostname '{host}' tidak valid")
             return
-    
+
     print("-" * 50)
     print(f"Total port terbuka: {len(open_ports)}")
     return open_ports
@@ -190,10 +190,10 @@ def grab_banner(host, port, timeout=3):
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         sock.settimeout(timeout)
         sock.connect((host, port))
-        
+
         # Kirim data kosong atau trigger untuk mendapatkan banner
         sock.send(b"HEAD / HTTP/1.0\\r\\n\\r\\n")
-        
+
         banner = sock.recv(1024)
         sock.close()
         return banner.decode(errors="ignore").strip()
@@ -237,14 +237,14 @@ def enumerate_subdomain(domain, wordlist):
     """Mencoba wordlist subdomain terhadap domain target"""
     print(f"\\nEnumerasi subdomain untuk {domain}")
     print("-" * 50)
-    
+
     found = 0
     with open(wordlist, "r") as f:
         for line in f:
             sub = line.strip()
             if sub and cek_subdomain(domain, sub):
                 found += 1
-    
+
     print("-" * 50)
     print(f"Total subdomain ditemukan: {found}")
 
@@ -278,22 +278,22 @@ def dns_lookup(domain):
     """Melakukan lookup DNS untuk domain"""
     print(f"\\nDNS Lookup: {domain}")
     print("-" * 40)
-    
+
     try:
         # Mendapatkan alamat IP
         ip = socket.gethostbyname(domain)
         print(f"  IPv4      : {ip}")
-        
+
         # Mendapatkan semua IP (IPv4)
         ips = socket.gethostbyname_ex(domain)
         print(f"  Hostname  : {ips[0]}")
         print(f"  Aliases   : {', '.join(ips[1]) if ips[1] else '(tidak ada)'}")
         print(f"  Semua IP  : {', '.join(ips[2])}")
-        
+
         # Mendapatkan FQDN dari IP (reverse lookup)
         hostname = socket.gethostbyaddr(ip)
         print(f"  Reverse   : {hostname[0]}")
-        
+
     except socket.gaierror:
         print(f"  Error: Tidak bisa resolve {domain}")
     except Exception as e:
@@ -306,11 +306,11 @@ dns_lookup("google.com")
 
 ### CIA Triad (Tiga Pilar Keamanan)
 
-| Pilar | Arti | Contoh Implementasi |
-|-------|------|---------------------|
-| **Confidentiality** | Kerahasiaan | Enkripsi data, access control |
-| **Integrity** | Keutuhan | Hash, digital signature |
-| **Availability** | Ketersediaan | Backup, redundansi, DDoS protection |
+| Pilar               | Arti         | Contoh Implementasi                 |
+| ------------------- | ------------ | ----------------------------------- |
+| **Confidentiality** | Kerahasiaan  | Enkripsi data, access control       |
+| **Integrity**       | Keutuhan     | Hash, digital signature             |
+| **Availability**    | Ketersediaan | Backup, redundansi, DDoS protection |
 
 ### Password Hashing
 

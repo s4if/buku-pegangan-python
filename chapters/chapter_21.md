@@ -27,10 +27,12 @@ Bab ini akan membahas:
 ```
 
 Kita mengirim:
+
 - **Prompt** — Instruksi atau pertanyaan dalam bahasa alami
 - **Parameters** — Pengaturan seperti suhu (kreativitas), max tokens, dll
 
 Server AI mengembalikan:
+
 - **Completion** — Teks yang dihasilkan oleh model
 - **Usage** — Statistik penggunaan token
 
@@ -45,10 +47,10 @@ Instruktur akan mendistribusikan dua file:
 
 Tempatkan kedua file di folder terpisah **di luar project** — misalnya di `Documents`:
 
-| OS | Path yang direkomendasikan |
-|----|---------------------------|
-| **Linux** | `~/Documents/llama-cpp/` |
-| **Mac** | `~/Documents/llama-cpp/` |
+| OS          | Path yang direkomendasikan             |
+| ----------- | -------------------------------------- |
+| **Linux**   | `~/Documents/llama-cpp/`               |
+| **Mac**     | `~/Documents/llama-cpp/`               |
 | **Windows** | `C:\Users\<nama>\Documents\llama-cpp\` |
 
 > Model akan disesuaikan dengan dukungan hardware dan software yang tersedia di lab.
@@ -131,20 +133,20 @@ pengembangan web, analisis data, kecerdasan buatan, dan automasi.
 
 **Penjelasan parameter:**
 
-| Parameter | Fungsi | Rentang |
-|-----------|--------|---------|
-| `model` | Model AI yang digunakan | Diabaikan llama.cpp (model sudah dimuat via GGUF) |
-| `messages` | Riwayat percakapan (system + user + assistant) | List of dict |
-| `temperature` | Kreativitas (0 = deterministik, 1+ = kreatif) | 0.0 - 2.0 |
-| `max_tokens` | Batas panjang jawaban | 1 - 4096+ |
+| Parameter     | Fungsi                                         | Rentang                                           |
+| ------------- | ---------------------------------------------- | ------------------------------------------------- |
+| `model`       | Model AI yang digunakan                        | Diabaikan llama.cpp (model sudah dimuat via GGUF) |
+| `messages`    | Riwayat percakapan (system + user + assistant) | List of dict                                      |
+| `temperature` | Kreativitas (0 = deterministik, 1+ = kreatif)  | 0.0 - 2.0                                         |
+| `max_tokens`  | Batas panjang jawaban                          | 1 - 4096+                                         |
 
 ### Message Roles
 
-| Role | Fungsi | Contoh |
-|------|--------|--------|
-| `system` | Mengatur perilaku asisten | "Kamu adalah tutor Python yang sabar." |
-| `user` | Pesan dari pengguna | "Jelaskan tentang list comprehension." |
-| `assistant` | Jawaban sebelumnya dari AI | (Diisi otomatis oleh API) |
+| Role        | Fungsi                     | Contoh                                 |
+| ----------- | -------------------------- | -------------------------------------- |
+| `system`    | Mengatur perilaku asisten  | "Kamu adalah tutor Python yang sabar." |
+| `user`      | Pesan dari pengguna        | "Jelaskan tentang list comprehension." |
+| `assistant` | Jawaban sebelumnya dari AI | (Diisi otomatis oleh API)              |
 
 ## Percakapan Multi-Turn (Chat)
 
@@ -166,17 +168,17 @@ while True:
     user_input = input("Kamu: ")
     if user_input.lower() == "exit":
         break
-    
+
     riwayat.append({"role": "user", "content": user_input})
-    
+
     response = client.chat.completions.create(
         messages=riwayat,
         temperature=0.7
     )
-    
+
     jawaban = response.choices[0].message.content
     riwayat.append({"role": "assistant", "content": jawaban})
-    
+
     print(f"AI: {jawaban}\n")
 ```
 
@@ -224,22 +226,22 @@ def main():
         print("Cara pakai: python summarizer.py <file_teks>")
         print("Contoh  : python summarizer.py artikel.txt")
         return
-    
+
     file_path = Path(sys.argv[1])
-    
+
     if not file_path.exists():
         print(f"Error: File '{sys.argv[1]}' tidak ditemukan.")
         return
-    
+
     with open(file_path, "r") as f:
         teks = f.read()
-    
+
     print("Meringkas teks...\n")
     ringkasan = ringkas_teks(teks)
-    
+
     print("=== RINGKASAN ===")
     print(ringkasan)
-    
+
     # Simpan ke file
     output_file = file_path.stem + "_ringkasan.txt"
     with open(output_file, "w") as f:
@@ -312,7 +314,7 @@ def streaming_chat(prompt):
         ],
         stream=True  # Aktifkan streaming
     )
-    
+
     print("AI: ", end="", flush=True)
     for chunk in stream:
         if chunk.choices[0].delta.content:
@@ -325,6 +327,7 @@ streaming_chat("Jelaskan tentang Python decorator dalam 3 paragraf pendek.")
 ## Counting Tokens
 
 Token adalah satuan yang digunakan LLM untuk menghitung biaya. Kira-kira:
+
 - 1 token ≈ 4 karakter (Bahasa Inggris)
 - 1 token ≈ 2-3 karakter (Bahasa Indonesia)
 - 1000 token ≈ 750 kata
@@ -348,22 +351,22 @@ print(f"Jumlah token: {hitung_token(teks)}")
 
 ### Perbandingan
 
-| Aspek | LLM Lokal (llama.cpp) | LLM Cloud (OpenAI, dll) |
-|-------|----------------------|-------------------------|
-| **Biaya** | Gratis | Berbayar per token |
-| **Internet** | Tidak perlu | Wajib |
-| **Privasi** | Data tetap di komputer | Data dikirim ke server |
-| **Performa** | Terbatas CPU (2B–9B) | Sangat powerful (ratusan B) |
-| **Setup** | Download model GGUF | Cukup API key |
+| Aspek        | LLM Lokal (llama.cpp)  | LLM Cloud (OpenAI, dll)     |
+| ------------ | ---------------------- | --------------------------- |
+| **Biaya**    | Gratis                 | Berbayar per token          |
+| **Internet** | Tidak perlu            | Wajib                       |
+| **Privasi**  | Data tetap di komputer | Data dikirim ke server      |
+| **Performa** | Terbatas CPU (2B–9B)   | Sangat powerful (ratusan B) |
+| **Setup**    | Download model GGUF    | Cukup API key               |
 
 ### Model GGUF Populer (2B–9B, CPU-Friendly)
 
-| Model | Ukuran | Catatan |
-|-------|--------|---------|
-| **Qwen2.5 7B** | 7B params | Support Bahasa Indonesia baik |
-| **Llama 3.2 3B** | 3B params | Ringan, cepat di CPU |
-| **Gemma 2 9B** | 9B params | Google, performa kuat |
-| **Phi-3.5 Mini** | 3.8B params | Microsoft, reasoning bagus |
+| Model            | Ukuran      | Catatan                       |
+| ---------------- | ----------- | ----------------------------- |
+| **Qwen2.5 7B**   | 7B params   | Support Bahasa Indonesia baik |
+| **Llama 3.2 3B** | 3B params   | Ringan, cepat di CPU          |
+| **Gemma 2 9B**   | 9B params   | Google, performa kuat         |
+| **Phi-3.5 Mini** | 3.8B params | Microsoft, reasoning bagus    |
 
 > Model yang akan digunakan disesuaikan dengan dukungan hardware dan software yang tersedia di lab.
 
@@ -384,12 +387,12 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 ### Provider Cloud Lainnya
 
-| Provider | Python Library | Keunggulan |
-|----------|---------------|------------|
-| **Anthropic** | `anthropic` | Claude — bagus untuk reasoning |
-| **Google** | `google-generativeai` | Gemini — integrasi Google |
-| **Groq** | `groq` | Inference super cepat, gratis tier |
-| **DeepSeek** | `openai` (compatible) | Model open-source, murah |
+| Provider      | Python Library        | Keunggulan                         |
+| ------------- | --------------------- | ---------------------------------- |
+| **Anthropic** | `anthropic`           | Claude — bagus untuk reasoning     |
+| **Google**    | `google-generativeai` | Gemini — integrasi Google          |
+| **Groq**      | `groq`                | Inference super cepat, gratis tier |
+| **DeepSeek**  | `openai` (compatible) | Model open-source, murah           |
 
 ## Studi Kasus: AI di dalam Aplikasi Web dengan Flask
 
@@ -444,19 +447,27 @@ if __name__ == "__main__":
 ```html
 <!DOCTYPE html>
 <html>
-<head><title>AI Ringkasan</title></head>
-<body style="font-family: sans-serif; max-width: 700px; margin: auto;">
+  <head>
+    <title>AI Ringkasan</title>
+  </head>
+  <body style="font-family: sans-serif; max-width: 700px; margin: auto;">
     <h1>AI Ringkasan</h1>
     <form method="post">
-        <p><textarea name="teks" rows="8" cols="80"
-                     placeholder="Tempelkan teks panjang di sini..."></textarea></p>
-        <button type="submit">Ringkas</button>
+      <p>
+        <textarea
+          name="teks"
+          rows="8"
+          cols="80"
+          placeholder="Tempelkan teks panjang di sini..."
+        ></textarea>
+      </p>
+      <button type="submit">Ringkas</button>
     </form>
     {% if hasil %}
-        <h2>Hasil Ringkasan</h2>
-        <p>{{ hasil }}</p>
+    <h2>Hasil Ringkasan</h2>
+    <p>{{ hasil }}</p>
     {% endif %}
-</body>
+  </body>
 </html>
 ```
 

@@ -185,7 +185,7 @@ print(a, "+", b, "=", c)
 
 Python memiliki aturan tertentu dalam penamaan variabel:
 
-1. **Hanya boleh mengandung huruf, angka, dan underscore (_)**
+1. **Hanya boleh mengandung huruf, angka, dan underscore (\_)**
 
    ```python
    nama = "ihsan"
@@ -212,6 +212,11 @@ Python memiliki aturan tertentu dalam penamaan variabel:
    for = 3  # Error: for adalah kata kunci Python
    ```
 
+nalisis data, kecerdasan buatan, dan automasi. Bab ini akan membahas konsep-konsep dasar pemrograman Python yang perlu dikuasai oleh pemula.
+
+## Statement (Pernyataan)
+
+**Statement** adalah instruksi atau perintah yang diberikan kepada Python untuk melakukan suatu tindakan. Setiap statement biasanya ditulis dalam
 Python adalah case-sensitive, artinya variabel `Nama` dan `nama` dianggap sebagai dua variabel yang berbeda.
 
 ## Tipe Data

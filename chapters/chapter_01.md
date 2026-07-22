@@ -94,5 +94,7 @@ Setelah membuat algoritma untuk menghitung rata-rata nilai siswa, kamu bisa menu
 Dengan mengikuti ketiga langkah ini, kamu bisa menyelesaikan berbagai masalah secara terstruktur, mulai dari menganalisis masalah hingga membuat solusi yang bisa digunakan secara efektif.[^n2] [^n3]
 
 [^n1]: BBC: [https://www.bbc.co.uk/bitesize/guides/zp92mp3/revision/1](https://www.bbc.co.uk/bitesize/guides/zp92mp3/revision/1)
+
 [^n2]: Sumber 1: [https://glints.com/id/lowongan/computational-thinking-adalah/](https://glints.com/id/lowongan/computational-thinking-adalah/)
+
 [^n3]: Sumber 2: [https://towardsdatascience.com/computational-thinking-defined-7806ffc70f5e](https://towardsdatascience.com/computational-thinking-defined-7806ffc70f5e)

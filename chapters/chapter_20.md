@@ -145,35 +145,35 @@ Dengan **template inheritance** Jinja2, kita buat satu template induk yang beris
 ```html
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block judul %}Catatan Web{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
     <header>
-        <h1><a href="{{ url_for('index') }}">Catatan Web</a></h1>
+      <h1><a href="{{ url_for('index') }}">Catatan Web</a></h1>
     </header>
 
     <main>
-        {% with pesan = get_flashed_messages(with_categories=true) %}
-            {% if pesan %}
-                <div class="flash-container">
-                    {% for kategori, isi in pesan %}
-                        <div class="flash flash-{{ kategori }}">{{ isi }}</div>
-                    {% endfor %}
-                </div>
-            {% endif %}
-        {% endwith %}
-
-        {% block isi %}{% endblock %}
+      {% with pesan = get_flashed_messages(with_categories=true) %} {% if pesan
+      %}
+      <div class="flash-container">
+        {% for kategori, isi in pesan %}
+        <div class="flash flash-{{ kategori }}">{{ isi }}</div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %} {% block isi %}{% endblock %}
     </main>
 
     <footer>
-        <p>Dibuat dengan Flask &amp; SQLite</p>
+      <p>Dibuat dengan Flask &amp; SQLite</p>
     </footer>
-</body>
+  </body>
 </html>
 ```
 
@@ -188,62 +188,96 @@ Dengan **template inheritance** Jinja2, kita buat satu template induk yang beris
 `static/style.css`:
 
 ```css
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 body {
-    font-family: sans-serif;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
-    background: #f5f5f5;
-    color: #222;
+  font-family: sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #f5f5f5;
+  color: #222;
 }
 header h1 a {
-    color: #2c3e50;
-    text-decoration: none;
+  color: #2c3e50;
+  text-decoration: none;
 }
 .catatan {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 15px;
-    margin-bottom: 12px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 12px;
 }
-.catatan h3 { margin-top: 0; }
-.catatan .meta { color: #888; font-size: 0.85em; }
-.aksi a, .aksi button {
-    font-size: 0.85em;
-    margin-right: 8px;
+.catatan h3 {
+  margin-top: 0;
 }
-form label { display: block; margin-top: 10px; font-weight: bold; }
-form input, form textarea {
-    width: 100%;
-    padding: 8px;
-    margin-top: 4px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+.catatan .meta {
+  color: #888;
+  font-size: 0.85em;
 }
-form textarea { min-height: 150px; }
-button, .btn {
-    background: #2c3e50;
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 4px;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
+.aksi a,
+.aksi button {
+  font-size: 0.85em;
+  margin-right: 8px;
 }
-button:hover, .btn:hover { background: #1a252f; }
-.btn-danger { background: #c0392b; }
-.btn-danger:hover { background: #922b21; }
+form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+form input,
+form textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+form textarea {
+  min-height: 150px;
+}
+button,
+.btn {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover,
+.btn:hover {
+  background: #1a252f;
+}
+.btn-danger {
+  background: #c0392b;
+}
+.btn-danger:hover {
+  background: #922b21;
+}
 .flash {
-    padding: 10px 15px;
-    border-radius: 4px;
-    margin-bottom: 12px;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 12px;
 }
-.flash-success { background: #d4edda; color: #155724; }
-.flash-error { background: #f8d7da; color: #721c24; }
-.kosong { color: #888; font-style: italic; text-align: center; padding: 30px; }
+.flash-success {
+  background: #d4edda;
+  color: #155724;
+}
+.flash-error {
+  background: #f8d7da;
+  color: #721c24;
+}
+.kosong {
+  color: #888;
+  font-style: italic;
+  text-align: center;
+  padding: 30px;
+}
 ```
 
 Kamu bebas memodifikasi CSS ini. Tujuannya hanya agar aplikasi terlihat rapi, bukan menjadi desainer web.
@@ -253,33 +287,30 @@ Kamu bebas memodifikasi CSS ini. Tujuannya hanya agar aplikasi terlihat rapi, bu
 `templates/index.html`:
 
 ```html
-{% extends "base.html" %}
-
-{% block judul %}Daftar Catatan{% endblock %}
-
-{% block isi %}
+{% extends "base.html" %} {% block judul %}Daftar Catatan{% endblock %} {% block
+isi %}
 <a href="{{ url_for('form_tambah') }}" class="btn">+ Tambah Catatan</a>
 
-{% if catatan_list %}
-    {% for c in catatan_list %}
-    <div class="catatan">
-        <h3>{{ c.judul }}</h3>
-        <div class="meta">Dibuat: {{ c.dibuat }}</div>
-        <p>{{ c.isi }}</p>
-        <div class="aksi">
-            <a href="{{ url_for('form_ubah', id_catatan=c.id) }}">Ubah</a>
-            <form action="{{ url_for('hapus', id_catatan=c.id) }}" method="post"
-                  style="display:inline;"
-                  onsubmit="return confirm('Hapus catatan ini?');">
-                <button type="submit" class="btn-danger">Hapus</button>
-            </form>
-        </div>
-    </div>
-    {% endfor %}
-{% else %}
-    <p class="kosong">Belum ada catatan. Buat catatan pertamamu!</p>
-{% endif %}
-{% endblock %}
+{% if catatan_list %} {% for c in catatan_list %}
+<div class="catatan">
+  <h3>{{ c.judul }}</h3>
+  <div class="meta">Dibuat: {{ c.dibuat }}</div>
+  <p>{{ c.isi }}</p>
+  <div class="aksi">
+    <a href="{{ url_for('form_ubah', id_catatan=c.id) }}">Ubah</a>
+    <form
+      action="{{ url_for('hapus', id_catatan=c.id) }}"
+      method="post"
+      style="display:inline;"
+      onsubmit="return confirm('Hapus catatan ini?');"
+    >
+      <button type="submit" class="btn-danger">Hapus</button>
+    </form>
+  </div>
+</div>
+{% endfor %} {% else %}
+<p class="kosong">Belum ada catatan. Buat catatan pertamamu!</p>
+{% endif %} {% endblock %}
 ```
 
 **Penjelasan:**
@@ -296,24 +327,28 @@ Satu template `form.html` dipakai untuk kedua operasi karena mirip:
 `templates/form.html`:
 
 ```html
-{% extends "base.html" %}
-
-{% block judul %}{{ judul_halaman }}{% endblock %}
-
-{% block isi %}
+{% extends "base.html" %} {% block judul %}{{ judul_halaman }}{% endblock %} {%
+block isi %}
 <h2>{{ judul_halaman }}</h2>
 
 <form method="post">
-    <label for="judul">Judul</label>
-    <input type="text" id="judul" name="judul" value="{{ catatan.judul if catatan else '' }}" required>
+  <label for="judul">Judul</label>
+  <input
+    type="text"
+    id="judul"
+    name="judul"
+    value="{{ catatan.judul if catatan else '' }}"
+    required
+  />
 
-    <label for="isi">Isi Catatan</label>
-    <textarea id="isi" name="isi" required>{{ catatan.isi if catatan else '' }}</textarea>
+  <label for="isi">Isi Catatan</label>
+  <textarea id="isi" name="isi" required>
+{{ catatan.isi if catatan else '' }}</textarea>
 
-    <div style="margin-top: 15px;">
-        <button type="submit">Simpan</button>
-        <a href="{{ url_for('index') }}" class="btn">Batal</a>
-    </div>
+  <div style="margin-top: 15px;">
+    <button type="submit">Simpan</button>
+    <a href="{{ url_for('index') }}" class="btn">Batal</a>
+  </div>
 </form>
 {% endblock %}
 ```
@@ -437,18 +472,18 @@ Karena `debug=True`, setiap kali kamu mengubah kode dan menyimpannya, server Fla
 
 Proyek ini menggabungkan hampir semua keterampilan yang telah kamu pelajari:
 
-| Keterampilan | Di mana digunakan |
-|--------------|-------------------|
-| **Fungsi** | Setiap rute adalah fungsi; metode kelas `Database` |
-| **Struktur kontrol** | Validasi `if`, perulangan `{% for %}` di template |
-| **Struktur data** | Baris hasil SQLite (list of Row) |
-| **Error handling** | Validasi form, pengecekan catatan tidak ditemukan |
-| **OOP** | Kelas `Database` yang membungkus semua SQL |
-| **File I/O & basis data** | SQLite untuk penyimpanan permanen |
-| **Web backend (Flask)** | Routing, template, form, flash message |
-| **SQL** | `SELECT`, `INSERT`, `UPDATE`, `DELETE` dengan placeholder |
-| **Template inheritance** | `base.html` diwarisi semua halaman |
-| **Keamanan dasar** | Parameterized query, POST untuk operasi mutasi |
+| Keterampilan              | Di mana digunakan                                         |
+| ------------------------- | --------------------------------------------------------- |
+| **Fungsi**                | Setiap rute adalah fungsi; metode kelas `Database`        |
+| **Struktur kontrol**      | Validasi `if`, perulangan `{% for %}` di template         |
+| **Struktur data**         | Baris hasil SQLite (list of Row)                          |
+| **Error handling**        | Validasi form, pengecekan catatan tidak ditemukan         |
+| **OOP**                   | Kelas `Database` yang membungkus semua SQL                |
+| **File I/O & basis data** | SQLite untuk penyimpanan permanen                         |
+| **Web backend (Flask)**   | Routing, template, form, flash message                    |
+| **SQL**                   | `SELECT`, `INSERT`, `UPDATE`, `DELETE` dengan placeholder |
+| **Template inheritance**  | `base.html` diwarisi semua halaman                        |
+| **Keamanan dasar**        | Parameterized query, POST untuk operasi mutasi            |
 
 Pola yang kamu pelajari di sini — kelas pembantu basis data + rute CRUD + template — adalah pola yang dipakai hampir semua framework web, dari Flask ke Django, bahkan ke framework bahasa lain seperti Ruby on Rails atau Laravel.
 
