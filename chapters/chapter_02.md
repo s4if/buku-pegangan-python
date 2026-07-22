@@ -1,20 +1,20 @@
 # Algoritma Pemrograman
 
-## **Pengenalan Algoritma Pemrograman**
+## Pengenalan Algoritma Pemrograman
 
-### **Sejarah Algoritma**
+### Sejarah Algoritma
 
 Istilah "algoritma" berasal dari nama seorang ilmuwan Persia bernama Abu Ja’far Mohammed Ibn Musa al-Khowarizmi, yang hidup pada abad ke-9. Ia menulis sebuah buku berjudul _al-Mukhtasar fi Hisab al-Jabr wal-Muqabala_, yang dalam bahasa Inggris dikenal sebagai _The Compendious Book on Calculation by Completion and Balancing_. Karya ini mengandung dasar-dasar ilmu aljabar dan dianggap sebagai salah satu buku matematika paling berpengaruh di dunia. Dari namanya, muncullah kata "algoritma" yang kini digunakan dalam dunia teknologi untuk menggambarkan urutan langkah yang logis untuk menyelesaikan masalah. [^n4]
 
-### **Definisi Algoritma**
+### Definisi Algoritma
 
 Secara umum, algoritma adalah serangkaian langkah atau instruksi yang dirancang untuk menyelesaikan masalah tertentu. Langkah-langkah ini harus jelas, terstruktur, dan dapat diterapkan secara berulang pada situasi atau data yang berbeda untuk mendapatkan hasil yang diinginkan. Dalam kehidupan sehari-hari, kita sering menggunakan algoritma, meskipun mungkin tidak kita sadari. Misalnya, resep masakan adalah algoritma—langkah-langkah sistematis untuk menghasilkan hidangan.
 
-### **Algoritma dalam Pemrograman**
+### Algoritma dalam Pemrograman
 
 Dalam konteks pemrograman, algoritma lebih spesifik sebagai urutan langkah yang digunakan untuk menyelesaikan masalah matematika atau logika dengan bantuan komputer. Pemrograman adalah proses menuliskan algoritma tersebut dalam bahasa pemrograman agar komputer dapat menjalankannya. Sebagai contoh, sebuah algoritma bisa digunakan untuk menyelesaikan masalah seperti pengurutan angka dari yang terkecil hingga yang terbesar, menghitung rata-rata nilai, atau bahkan memprediksi cuaca berdasarkan data historis.
 
-### **Sifat-Sifat Algoritma**
+### Sifat-Sifat Algoritma
 
 Agar algoritma bisa digunakan secara efektif, menurut **Donald E.Knuth** ia harus memenuhi beberapa kriteria penting yaitu:
 
@@ -23,13 +23,13 @@ Agar algoritma bisa digunakan secara efektif, menurut **Donald E.Knuth** ia haru
 - **Efisien**: Algoritma harus disusun sedemikian rupa agar dapat menyelesaikan masalah dalam waktu dan sumber daya yang efisien.
 - **Input dan Output**: Algoritma harus menerima input (data awal) dan menghasilkan output (hasil dari langkah-langkah pemrosesan).
 
-## **Penulisan Algoritma Pemrograman**
+## Penulisan Algoritma Pemrograman
 
 Algoritma pemrograman dapat dituliskan dengan tiga macam notasi yaitu _Kalimat Terstruktur_, _Pseudo Code_ dan _Flowchart_
 
 Berikut penjelasan lebih lanjut untuk poin tentang _Kalimat Terstruktur_ dalam algoritma pemrograman:
 
-### **Kalimat Terstruktur**
+### Kalimat Terstruktur
 
 _Kalimat terstruktur_ adalah cara sederhana untuk mendeskripsikan langkah-langkah sebuah algoritma dengan menggunakan bahasa yang mudah dipahami. Notasi ini menggunakan kalimat biasa yang diatur secara jelas dan berurutan. Tidak ada aturan baku yang harus diikuti, tetapi penting untuk menyusun setiap langkah dengan rapi dan logis agar mudah dimengerti. Kalimat terstruktur sering digunakan ketika algoritma masih dalam tahap awal perancangan atau ketika kita mencoba untuk menjelaskan cara kerja algoritma kepada seseorang yang tidak terlalu familiar dengan pemrograman.
 
@@ -73,7 +73,7 @@ Jadi, _kalimat terstruktur_ adalah titik awal yang baik dalam merancang algoritm
 
 Berikut penjelasan lebih lanjut mengenai _Pseudo Code_ dan penjelasan lebih dalam tentang penerapannya dalam pemrograman:
 
-### **Pseudo Code**
+### Pseudo Code
 
 **Definisi:**
 _Pseudo Code_ adalah cara penulisan algoritma yang menyerupai bahasa pemrograman, namun tidak mengikuti aturan ketat dari bahasa pemrograman apapun. Dengan menulis algoritma dalam bentuk _pseudo code_, kita dapat menjembatani antara rancangan logika algoritma dan penerjemahan algoritma tersebut ke dalam kode program yang sesungguhnya. Tujuan utama dari _pseudo code_ adalah untuk memudahkan proses konversi dari langkah-langkah logis menjadi sintaks pemrograman.
@@ -128,18 +128,18 @@ _Pseudo code_ sangat berguna dalam merancang algoritma sebelum langsung menulisk
 
 Dengan menuliskan algoritma dalam bentuk _pseudo code_, kita dapat membuat rancangan yang mudah dipahami dan diimplementasikan oleh tim, tanpa harus khawatir tentang kesalahan sintaks atau aturan spesifik dari bahasa pemrograman.
 
-### **Diagram Alur _(Flowchart)_**
+### Diagram Alur _(Flowchart)_
 
 Flowchart adalah alat visual yang digunakan untuk merepresentasikan alur kerja atau proses dalam bentuk diagram. Dalam dunia pemrograman dan sistem, flowchart digunakan untuk merencanakan, menganalisis, dan memahami langkah-langkah yang diperlukan dalam menyelesaikan suatu tugas atau masalah. [^n5]
 
-#### **Model dan Jenis Flowchart**
+#### Model dan Jenis Flowchart
 
 Flowchart atau bagan alur merupakan diagram yang menggunakan simbol-simbol grafis untuk merepresentasikan urutan langkah, proses, atau aktivitas dalam menyelesaikan suatu masalah. Ada dua model utama flowchart yang umum digunakan, yaitu:
 
 1. **System Flowchart**
 2. **Program Flowchart**
 
-##### **System Flowchart (Bagan Alur Sistem)**
+##### System Flowchart (Bagan Alur Sistem)
 
 **System flowchart** adalah jenis flowchart yang digunakan untuk menggambarkan keseluruhan sistem peralatan komputer yang terlibat dalam proses pengolahan data. Bagan ini menunjukkan hubungan antara satu perangkat dengan perangkat lainnya dalam suatu sistem informasi.
 
@@ -154,20 +154,20 @@ Contoh: Sistem komputer memiliki keyboard, monitor, sistem proses dan sistem pen
 
 ![system image](images/system_flowchart.png)
 
-##### **Program Flowchart (Bagan Alur Program)**
+##### Program Flowchart (Bagan Alur Program)
 
 **Program flowchart** adalah jenis flowchart yang digunakan untuk menggambarkan secara visual urutan logika atau alur dari suatu program komputer. Bagan ini sangat penting dalam dunia pemrograman karena membantu programmer dalam merancang solusi sebelum menulis kode.
 
 Ada dua metode utama dalam membuat program flowchart, yaitu:
 
-###### **Conceptual Flowchart**
+###### Conceptual Flowchart
 
 - Merupakan bagan alur yang menggambarkan alur pemecahan masalah secara umum atau konseptual.
 - Tidak terlalu detail dalam hal langkah-langkah teknis, tetapi memberikan gambaran besar tentang cara suatu masalah akan diselesaikan melalui program.
 - Digunakan pada tahap awal perencanaan program untuk menyusun ide dan logika dasar.
 - Contoh:
 
-###### **Detail Flowchart**
+###### Detail Flowchart
 
 - Merupakan bagan alur yang menggambarkan proses pemecahan masalah secara lengkap dan rinci.
 - Semua langkah, kondisi, dan operasi ditampilkan secara spesifik sesuai dengan alur program yang akan dibuat.
@@ -175,22 +175,22 @@ Ada dua metode utama dalam membuat program flowchart, yaitu:
 
 Dengan kedua jenis flowchart tersebut, seorang programmer dapat lebih mudah memahami serta menerjemahkan algoritma menjadi program yang dapat dijalankan oleh komputer.
 
-#### **Simbol-simbol dalam Flowchart**
+#### Simbol-simbol dalam Flowchart
 
-##### **Flow direction symbols**
+##### Flow direction symbols
 
 Digunakan untuk menghubungkan simbol satu dengan yang lain, disebut juga connecting line
 Macamnya:
 
 ![simbol_arus](images/simbol_arus.png)
 
-##### **Processing symbols**
+##### Processing symbols
 
 Menunjukan jenis operasi pengolahan dalam suatu proses / prosedur  
 Macamnya:  
 ![simbol_proses](images/simbol_proses.png)
 
-##### **Input / Output symbols**
+##### Input / Output symbols
 
 Menunjukkan jenis input atau output dari suatu sistem
 Macamnya:  
