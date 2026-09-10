@@ -212,11 +212,6 @@ Python memiliki aturan tertentu dalam penamaan variabel:
    for = 3  # Error: for adalah kata kunci Python
    ```
 
-nalisis data, kecerdasan buatan, dan automasi. Bab ini akan membahas konsep-konsep dasar pemrograman Python yang perlu dikuasai oleh pemula.
-
-## Statement (Pernyataan)
-
-**Statement** adalah instruksi atau perintah yang diberikan kepada Python untuk melakukan suatu tindakan. Setiap statement biasanya ditulis dalam
 Python adalah case-sensitive, artinya variabel `Nama` dan `nama` dianggap sebagai dua variabel yang berbeda.
 
 ## Tipe Data
@@ -287,15 +282,6 @@ variable d bertipe <class 'bool'> dengan nilai True
 ```
 
 Fungsi `type()` mengembalikan objek tipe data dari variabel yang diperiksa. Dalam Python, semua tipe data sebenarnya adalah objek (kelas), sehingga outputnya berupa `<class 'tipe_data'>`.
-
-**Output :**
-
-```text
-variable a bertipe <class 'int'> dengan nilai 4
-variable b bertipe <class 'float'> dengan nilai 4.4
-variable c bertipe <class 'str'> dengan nilai 4
-variable d bertipe <class 'bool'> dengan nilai True
-```
 
 ### Konversi Tipe Data
 
