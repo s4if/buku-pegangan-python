@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bab 11: Path dan Command-Line</title>
+<!--
+  Presentasi 11 — Bab 11 "File, Path, dan Command-Line Dasar" · Bagian 2/2: Path dan Command-Line
+  Durasi: ±30 menit | Layout: 1280x720 (720p)
+  Palet : ivory + merah tua (aksen utama) + pink (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#3A2620;
+    --ink-soft:#7A6A5E;
+    --accent:#8B1E2D;
+    --accent-dark:#61141F;
+    --accent-tint:#F3DDE1;
+    --accent2:#AD1457;
+    --accent2-dark:#78002E;
+    --accent2-tint:#F8DCE8;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#351820;
+    --terminal-ink:#FFD9E5;
+    --ok:#2E7D32;
+    --err:#C62828;
+    --line:rgba(58,38,32,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{background:radial-gradient(1100px 700px at 88% -8%,var(--accent-tint) 0,rgba(243,221,225,0) 60%),radial-gradient(1000px 650px at -8% 108%,var(--accent2-tint) 0,rgba(248,220,232,0) 55%),var(--bg);}
+  .reveal{font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;}
+  .reveal .slides{text-align:left;}.reveal .slides section{height:100%;width:100%;box-sizing:border-box;padding:44px 64px 34px;display:flex;flex-direction:column;}.slide-center{align-items:center;justify-content:center;text-align:center;}
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}.reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}.reveal h2::after{content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);}.reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}.reveal p{margin:12px 0 0;line-height:1.45;}.kicker{font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}.sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}.reveal li{margin:13px 0;line-height:1.4;}.reveal ul li::marker{color:var(--accent);font-size:1.15em;}.reveal ol li::marker{color:var(--accent);font-weight:700;}
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}.reveal pre code{display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;background:var(--code-bg);color:var(--ink);border:2px solid var(--line);border-left:10px solid var(--accent);}.hljs{background:var(--code-bg);color:var(--ink);}.hljs-keyword,.hljs-literal{color:var(--accent-dark);font-weight:600;}.hljs-built_in{color:var(--accent2-dark);font-weight:600;}.hljs-string{color:#A66B00;}.hljs-number{color:#6D4C41;}.hljs-comment{color:#A1887F;font-style:italic;}.hljs-params,.hljs-title{color:var(--ink);}
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}.terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}.terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}.dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}.terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}.terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}.terminal .in{color:#FFF;font-weight:600;}
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}.col{flex:1;min-width:0;}.col-narrow{flex:.85;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}.card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}.card.o{border-top-color:var(--accent2);}.card h3{margin:0 0 6px;}.card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}.card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}.ok{color:var(--ok);font-weight:600;}.err{color:var(--err);font-weight:600;}
+  .callout{display:flex;gap:16px;align-items:flex-start;margin-top:16px;background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;padding:14px 20px;font-size:27px;line-height:1.4;}.callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}.callout .ico{font-size:32px;line-height:1.15;}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}.chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}.chip.o{border-color:var(--accent2);}
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}.agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}.agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}.agenda .item:nth-child(even) .num{background:var(--accent2);}.agenda .t{font-size:26px;font-weight:700;line-height:1.2;}.agenda .s{font-size:20px;color:var(--ink-soft);}
+  .reveal table.truth{border-collapse:collapse;margin:14px auto 0;font-size:27px;}.reveal table.truth th{padding:9px 26px;font-weight:700;color:#fff;}.reveal table.truth th.r{background:var(--accent);}.reveal table.truth th.o{background:var(--accent2);}.reveal table.truth td{padding:8px 26px;border-bottom:2px solid var(--line);text-align:center;font-family:'Fira Code',monospace;}.reveal table.truth tr:last-child td{border-bottom:none;}.tv{color:var(--ok);font-weight:700;}.fv{color:var(--err);font-weight:700;}
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}.credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}.xform{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;}.xform .box{font-family:'Fira Code',monospace;font-size:34px;font-weight:600;background:#FFFDF6;border:3px solid var(--line);border-radius:14px;padding:16px 30px;}.xform .box.hot{border-color:var(--accent);background:var(--accent-tint);}.xform .arr{font-size:44px;font-weight:700;color:var(--accent2);}
+  .reveal .controls{color:var(--accent);}.reveal .progress{color:var(--accent);height:9px;}.reveal .slide-number{font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;background:rgba(58,38,32,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;}
+  .reveal section.compact{padding:34px 56px 26px;}.reveal .compact .cols{margin-top:10px;}.reveal .compact ul,.reveal .compact ol{margin-top:6px;}.reveal .compact li{margin:6px 0;}.reveal .compact h3{font-size:27px;margin-bottom:4px;}.reveal .compact .callout{margin-top:12px;padding:10px 18px;font-size:24px;line-height:1.35;}.reveal .compact .callout .ico{font-size:28px;}.reveal .compact .cards{margin-top:12px;}.reveal .compact .card{padding:12px 18px;}.reveal .compact .terminal{margin-top:12px;padding:12px 20px 14px;}.reveal .compact .terminal pre{font-size:21px;}.reveal pre code.sm{font-size:22px;}.reveal pre code.xs{font-size:19px;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 11 · Bagian 2/2</div>
+  <h1>Path &amp; Command-Line</h1>
+  <p class="sub">Temukan file · terima argumen · bangun tool sederhana</p>
+  <div class="terminal title-terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">terminal</span></div><pre>$ python baca_file.py <span class="in">data.txt</span>
+=== Isi file: data.txt ===
+   1 | Halo dunia</pre></div>
+  <div class="chips" style="justify-content:center;"><span class="chip">Path</span><span class="chip o">folder</span><span class="chip">sys.argv</span><span class="chip o">tool CLI</span></div>
+  <p class="credit">Durasi ±30 menit · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Tunjukkan bahwa nama file diberikan saat program dijalankan, bukan lewat input setelah program terbuka. Tanyakan bagian mana yang berubah jika kita ingin membaca file lain.</aside>
+</section>
+
+<!-- ═══════════ 2 · AGENDA ═══════════ -->
+<section>
+  <div class="kicker">Peta sesi</div><h2>Dari alamat file menjadi tool CLI</h2>
+  <div class="agenda">
+    <div class="item"><span class="num">1</span><span><span class="t">Path</span><br><span class="s">alamat file dan folder</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Operasi folder</span><br><span class="s">cek, buat, telusuri, gabung</span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t">Argumen CLI</span><br><span class="s">data dari sys.argv</span></span></div>
+    <div class="item"><span class="num">4</span><span><span class="t">Studi kasus</span><br><span class="s">File Reader &amp; Task Manager</span></span></div>
+  </div>
+  <div class="callout"><span class="ico">🔗</span><span>Bagian 1 menjawab “bagaimana membaca file”; bagian ini menjawab “<b>file yang mana</b> dan <b>dari mana namanya</b>?”</span></div>
+  <aside class="notes">⏱ ±1.5 menit. Minta siswa membuka bagian “Bekerja dengan Path dan Folder”. Jelaskan bahwa studi kasus panjang akan dipetakan, bukan dibacakan baris demi baris.</aside>
+</section>
+
+<!-- ═══════════ 3 · PATH MENTAL MODEL ═══════════ -->
+<section>
+  <div class="kicker">Path · model mental</div><h2>Path adalah alamat menuju data</h2>
+  <div class="xform" style="margin-top:46px;"><span class="box hot">hasil_scraping</span><span class="arr">/</span><span class="box">data.json</span></div>
+  <div class="cards" style="margin-top:38px;">
+    <div class="card"><h3>📁 Folder</h3><p>Tempat yang dapat berisi file atau folder lain.</p></div>
+    <div class="card o"><h3>📄 File</h3><p>Data yang dituju oleh alamat tersebut.</p></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">🧭</span><span><code class="mono">pathlib.Path</code> membantu Python menangani alamat tanpa merangkai separator secara manual.</span></div>
+  <aside class="notes">⏱ ±2 menit. Gunakan analogi alamat rumah: folder seperti wilayah, file seperti rumah tujuan. Tanyakan mana nama folder dan mana nama file pada hasil_scraping/data.json.</aside>
+</section>
+
+<!-- ═══════════ 4 · EXISTS ═══════════ -->
+<section>
+  <div class="kicker">Path · memeriksa</div><h2>Jangan membuka sebelum mengecek</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">from pathlib import Path
+
+if Path("data.txt").exists():
+    print("File data.txt ditemukan!")
+else:
+    print("File data.txt tidak ditemukan.")</code></pre></div>
+    <div class="col col-narrow"><div class="cards" style="grid-template-columns:1fr;margin-top:0;"><div class="card"><h3><code class="mono">exists()</code></h3><p>Apakah alamat tersebut tersedia?</p></div><div class="card o"><h3><code class="mono">is_file()</code></h3><p>Apakah alamat itu benar-benar sebuah file?</p></div></div><div class="callout fragment fade-up"><span class="ico">🔍</span><span>Ada belum tentu file—alamat tersebut bisa saja sebuah folder.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Kuis: jika folder bernama data.txt ada, exists bernilai apa? True. Apakah aman langsung dibaca sebagai file? Belum; periksa is_file().</aside>
+</section>
+
+<!-- ═══════════ 5 · MKDIR + JOIN ═══════════ -->
+<section>
+  <div class="kicker">Path · membuat dan menggabung</div><h2>Bangun alamat dengan operator <code class="mono">/</code></h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">from pathlib import Path
+
+folder = Path("hasil_scraping")
+folder.mkdir(exist_ok=True)
+
+file = folder / "data.json"
+print(file)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>hasil_scraping/data.json</pre></div><ul><li class="fragment fade-up"><code class="mono">mkdir()</code> membuat folder</li><li class="fragment fade-up"><code class="mono">exist_ok=True</code> aman jika sudah ada</li><li class="fragment fade-up"><code class="mono">/</code> menggabungkan bagian path</li></ul></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Tekankan bahwa / di sini bukan pembagian angka, melainkan operator Path. Jalankan dua kali untuk menunjukkan exist_ok=True mencegah error pada eksekusi kedua.</aside>
+</section>
+
+<!-- ═══════════ 6 · ITERDIR ═══════════ -->
+<section>
+  <div class="kicker">Path · menelusuri</div><h2><code class="mono">iterdir()</code>: lihat isi folder</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">from pathlib import Path
+
+folder = Path(".")
+for item in folder.iterdir():
+    tipe = "Folder" if item.is_dir() else "File"
+    print(f"[{tipe}] {item.name}")</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">contoh output</span></div><pre>[File] tool.py
+[File] data.txt
+[Folder] hasil_scraping</pre></div><div class="callout fragment fade-up"><span class="ico">📂</span><span><code class="mono">Path(".")</code> berarti folder tempat program sedang dijalankan.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Hubungkan kembali ke for. Tanyakan mengapa output tiap komputer dapat berbeda; karena isi folder aktifnya berbeda. Sorot item.name agar hanya nama yang ditampilkan.</aside>
+</section>
+
+<!-- ═══════════ 7 · ARGV ANATOMY ═══════════ -->
+<section>
+  <div class="kicker">Command-line · argumen</div><h2><code class="mono">sys.argv</code> adalah list</h2>
+  <div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">perintah</span></div><pre>$ python tool.py halo dunia 123</pre></div>
+  <div class="xform"><span class="box hot" style="font-size:28px;">[0] tool.py</span><span class="box" style="font-size:28px;">[1] halo</span><span class="box hot" style="font-size:28px;">[2] dunia</span><span class="box" style="font-size:28px;">[3] 123</span></div>
+  <div class="callout fragment fade-up"><span class="ico">🔑</span><span>Elemen pertama selalu nama script; argumen pengguna dimulai dari indeks <code class="mono">1</code>.</span></div>
+  <aside class="notes">⏱ ±2 menit. Minta siswa menghitung len(sys.argv) sebelum ditampilkan; jawab 4. Ingatkan bahwa semua elemen argv berupa string, termasuk "123".</aside>
+</section>
+
+<!-- ═══════════ 8 · ARGV CODE ═══════════ -->
+<section>
+  <div class="kicker">Command-line · membaca</div><h2>Periksa panjang sebelum mengambil indeks</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">import sys
+
+print(f"Argumen: {sys.argv}")
+
+if len(sys.argv) &gt;= 2:
+    for i, arg in enumerate(sys.argv[1:], start=1):
+        print(f"Argumen ke-{i}: {arg}")</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>Argumen: ['tool.py', 'halo',
+'dunia', '123']
+Argumen ke-1: halo
+Argumen ke-2: dunia
+Argumen ke-3: 123</pre></div></div>
+  </div>
+  <div class="callout warn fragment fade-up"><span class="ico">⚠️</span><span>Mengambil <code class="mono">sys.argv[1]</code> tanpa argumen dapat menghasilkan <code class="mono">IndexError</code>.</span></div>
+  <aside class="notes">⏱ ±2 menit. Jalankan sekali dengan argumen dan sekali tanpa argumen. Minta kelas menunjukkan bagian yang mencegah akses indeks saat list hanya berisi nama script.</aside>
+</section>
+
+<!-- ═══════════ 9 · FILE READER ARCHITECTURE ═══════════ -->
+<section>
+  <div class="kicker">Studi kasus · File Reader</div><h2>Pahami komponen sebelum kode lengkap</h2>
+  <div class="xform" style="margin-top:42px;"><span class="box hot" style="font-size:27px;">sys.argv[1]</span><span class="arr">→</span><span class="box" style="font-size:27px;">baca_file()</span><span class="arr">→</span><span class="box hot" style="font-size:27px;">Path</span><span class="arr">→</span><span class="box" style="font-size:27px;">output bernomor</span></div>
+  <div class="cards" style="margin-top:38px;">
+    <div class="card"><h3>Penjaga awal</h3><p><code class="mono">exists()</code> dan <code class="mono">is_file()</code> menolak alamat yang salah.</p></div>
+    <div class="card o"><h3>Proses utama</h3><p><code class="mono">with</code>, <code class="mono">enumerate()</code>, dan <code class="mono">rstrip()</code> membaca isinya.</p></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">📖</span><span><b>Buka buku:</b> “Studi Kasus: File Reader Sederhana”. Cari empat komponen pada diagram.</span></div>
+  <aside class="notes">⏱ ±2 menit. Jangan tampilkan program lengkap. Beri waktu 30 detik agar siswa menandai argv, pemanggilan fungsi, pemeriksaan Path, dan loop pembacaan pada printout.</aside>
+</section>
+
+<!-- ═══════════ 10 · FILE READER PATHS ═══════════ -->
+<section class="compact">
+  <div class="kicker">Studi kasus · alur keputusan</div><h2>Tiga kemungkinan eksekusi</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="card"><h3>Tanpa argumen</h3><p>Tampilkan cara pakai; fungsi belum dipanggil.</p></div>
+    <div class="card o"><h3>Path tidak valid</h3><p>Tampilkan error lalu <code class="mono">return</code>.</p></div>
+    <div class="card"><h3>File valid</h3><p>Baca setiap baris dan tampilkan nomor.</p></div>
+  </div>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python sm">if len(sys.argv) &lt; 2:
+    print("Cara pakai: python baca_file.py &lt;file&gt;")
+else:
+    baca_file(sys.argv[1])</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">prediksi</span></div><pre style="font-size:19px;">$ python baca_file.py
+Cara pakai: python baca_file.py &lt;file&gt;</pre></div></div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Berikan tiga perintah lisan dan minta siswa memilih kartu alurnya. Tekankan return sebagai pintu keluar awal saat path tidak valid.</aside>
+</section>
+
+<!-- ═══════════ 11 · TASK DATA SHAPE ═══════════ -->
+<section>
+  <div class="kicker">Studi kasus · Task Manager</div><h2>Mulai dari bentuk datanya</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">tugas_list = [
+    {
+        "nama": "Belajar Python",
+        "selesai": False
+    },
+    {
+        "nama": "Kerjakan latihan",
+        "selesai": True
+    }
+]</code></pre></div>
+    <div class="col col-narrow"><div class="cards" style="grid-template-columns:1fr;margin-top:0;"><div class="card"><h3>List</h3><p>Menampung banyak tugas.</p></div><div class="card o"><h3>Dictionary</h3><p>Memberi label nama dan status.</p></div><div class="card"><h3>JSON</h3><p>Menyimpan struktur tersebut di disk.</p></div></div></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Jangan mulai dari menu. Minta siswa menyebut tipe data dari luar ke dalam. Kuis: nilai apa yang perlu berubah saat tugas ditandai selesai? Key selesai menjadi True.</aside>
+</section>
+
+<!-- ═══════════ 12 · TASK ARCHITECTURE ═══════════ -->
+<section>
+  <div class="kicker">Task Manager · arsitektur</div><h2>Muat → interaksi → simpan</h2>
+  <div class="xform" style="margin-top:38px;"><span class="box hot" style="font-size:27px;">tugas.json</span><span class="arr">→</span><span class="box" style="font-size:27px;">muat_tugas()</span><span class="arr">→</span><span class="box hot" style="font-size:27px;">tugas_list</span></div>
+  <div class="xform"><span class="box hot" style="font-size:27px;">tugas_list berubah</span><span class="arr">→</span><span class="box" style="font-size:27px;">simpan_tugas()</span><span class="arr">→</span><span class="box hot" style="font-size:27px;">tugas.json</span></div>
+  <div class="callout fragment fade-up"><span class="ico">🧠</span><span>Menu bekerja pada list <b>di memori</b>; fungsi simpan membuat perubahan itu <b>permanen</b>.</span></div>
+  <aside class="notes">⏱ ±2.5 menit. Minta siswa membuka bagian Task Manager dan memberi label: fungsi muat, fungsi simpan, main loop. Ulangi perbedaan memori dan disk dari presentasi sebelumnya.</aside>
+</section>
+
+<!-- ═══════════ 13 · TRACE ADD ═══════════ -->
+<section class="compact">
+  <div class="kicker">Task Manager · satu jejak eksekusi</div><h2>Apa yang terjadi saat memilih “Tambah”?</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python sm">elif pilihan == "2":
+    nama = input("&gt;&gt; Nama tugas: ")
+    tugas_list.append({
+        "nama": nama,
+        "selesai": False
+    })
+    simpan_tugas(tugas_list)</code></pre></div>
+    <div class="col col-narrow"><div class="agenda" style="grid-template-columns:1fr;margin-top:0;gap:10px;"><div class="item"><span class="num">1</span><span class="t">Ambil nama</span></div><div class="item"><span class="num">2</span><span class="t">Ubah list di memori</span></div><div class="item"><span class="num">3</span><span class="t">Tulis list ke JSON</span></div></div></div>
+  </div>
+  <div class="callout warn fragment fade-up"><span class="ico">🔮</span><span>Jika baris <code class="mono">simpan_tugas(...)</code> dihapus, tugas terlihat sekarang tetapi hilang setelah program dimulai ulang.</span></div>
+  <aside class="notes">⏱ ±2.5 menit. Trace satu cabang saja. Tanyakan kapan file berubah: bukan saat input dan bukan saat append, tetapi ketika fungsi simpan memanggil json.dump().</aside>
+</section>
+
+<!-- ═══════════ 14 · CODE HUNT ═══════════ -->
+<section>
+  <div class="kicker">Baca kode panjang secara strategis</div><h2>Berburu empat operasi di printout</h2>
+  <div class="cards">
+    <div class="card"><h3>👀 Lihat</h3><p>Di mana list dibaca tanpa diubah?</p></div>
+    <div class="card o"><h3>➕ Tambah</h3><p>Di mana dictionary baru dibuat?</p></div>
+    <div class="card o"><h3>✓ Selesai</h3><p>Di mana key <code class="mono">selesai</code> menjadi <code class="mono">True</code>?</p></div>
+    <div class="card"><h3>🗑️ Hapus</h3><p>Di mana <code class="mono">pop()</code> mengurangi list?</p></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">✏️</span><span>Lingkari setiap perubahan list, lalu garis-bawahi pemanggilan <code class="mono">simpan_tugas()</code> sesudahnya.</span></div>
+  <aside class="notes">⏱ ±2 menit. Beri 45–60 detik untuk pencarian berpasangan. Minta satu pasangan menjawab tiap kartu. Tujuannya mengenali pola, bukan menjelaskan semua sintaks.</aside>
+</section>
+
+<!-- ═══════════ 15 · RINGKASAN + PRAKTIK ═══════════ -->
+<section class="compact">
+  <div class="kicker">Ringkasan &amp; jembatan praktik</div><h2>Dari file menjadi program yang berguna</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="card"><h3><code class="mono">Path</code></h3><p>Cek, buat, gabung, dan telusuri alamat.</p></div>
+    <div class="card o"><h3><code class="mono">sys.argv</code></h3><p>Terima pilihan ketika program dijalankan.</p></div>
+    <div class="card"><h3>Persistensi</h3><p>Muat JSON, ubah list, simpan kembali.</p></div>
+  </div>
+  <div class="agenda" style="grid-template-columns:1fr;margin-top:14px;gap:10px;">
+    <div class="item"><span class="num">1</span><span><span class="t">Jalankan &amp; amati</span><br><span class="s">tambah tugas, tutup, lalu buka kembali</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Trace &amp; modifikasi</span><br><span class="s">tambahkan deadline dan uji tugas.json</span></span></div>
+  </div>
+  <div class="callout warn"><span class="ico">🏁</span><span>Rencana lengkap praktik tersedia di <code class="mono">TASKMASTER_PRACTICE_PLAN.md</code>.</span></div>
+  <aside class="notes">⏱ ±2 menit. Kuis akhir: path menjawab apa, argv menjawab apa, JSON menjawab apa. Perkenalkan praktik sebagai kesempatan menjalankan dan memodifikasi program lengkap.</aside>
+</section>
+
+<!-- ═══════════ 16 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 11 selesai 🎉</div><h1 style="font-size:84px;">Bangun tool, bukan sekadar script.</h1>
+  <p class="sub">Temukan inputnya · proses datanya · simpan hasilnya</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;"><span class="chip">File</span><span class="chip o">Path</span><span class="chip">CLI</span><span class="chip o">Automation</span></div>
+  <p class="credit">Bab 11 · File, Path, dan Command-Line Dasar</p>
+  <aside class="notes">⏱ ±1 menit. Tutup dengan menghubungkan ketiga kemampuan ke automation. Ingatkan siswa membawa printout ke sesi praktik Task Manager.</aside>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>

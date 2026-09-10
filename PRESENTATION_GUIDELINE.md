@@ -224,5 +224,7 @@ rg -c 'aside class="notes"' presentation/presentasi-N-*.html  # harus sama
 | `presentasi-7-fungsi.html`                       | Bab 9              | Fungsi: def, pemanggilan, parameter (biasa/default/*args/**kwargs), return, best practices, studi kasus kalkulator & data, sekilas decorator — **durasi panjang ±38 menit, 19 slide** | hijau tua + olive |
 | `presentasi-8-struktur-data-list.html`           | Bab 10 · Bagian 1/2 | List: deklarasi, indeks, mutable, method tambah/hapus/gabung, program hari/pesanan, list multidimensi | navy + cyan |
 | `presentasi-9-tuple-dan-dictionary.html`         | Bab 10 · Bagian 2/2 | Tuple: immutable dan pemilihan struktur; dictionary: key-value, get(), modifikasi, list berisi dictionary, program pesanan | navy + cyan |
+| `presentasi-10-file-dan-format-data.html`         | Bab 11 · Bagian 1/2 | File teks: open/read/write, baris per baris, mode r/w/a, context manager with, JSON dump/load, CSV | merah tua + pink |
+| `presentasi-11-path-dan-cli.html`                 | Bab 11 · Bagian 2/2 | Pathlib: cek/buat/telusuri/gabung path; sys.argv; arsitektur File Reader dan Task Manager | merah tua + pink |
 
-Deck berikutnya mulai dari Bab 11 dengan nomor `presentasi-10-...`. Deck dengan durasi non-standar (seperti presentasi 7) tetap satu file; catat penyimpangannya di kolom Cakupan dan blok komentar header.
+Deck berikutnya mulai dari Bab 12 dengan nomor `presentasi-12-...`. Deck dengan durasi non-standar (seperti presentasi 7) tetap satu file; catat penyimpangannya di kolom Cakupan dan blok komentar header.

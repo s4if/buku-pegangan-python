@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bab 11: File dan Format Data</title>
+<!--
+  Presentasi 10 — Bab 11 "File, Path, dan Command-Line Dasar" · Bagian 1/2: File dan Format Data
+  Durasi: ±30 menit | Layout: 1280x720 (720p)
+  Palet : ivory + merah tua (aksen utama) + pink (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#3A2620;
+    --ink-soft:#7A6A5E;
+    --accent:#8B1E2D;
+    --accent-dark:#61141F;
+    --accent-tint:#F3DDE1;
+    --accent2:#AD1457;
+    --accent2-dark:#78002E;
+    --accent2-tint:#F8DCE8;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#351820;
+    --terminal-ink:#FFD9E5;
+    --ok:#2E7D32;
+    --err:#C62828;
+    --line:rgba(58,38,32,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{background:radial-gradient(1100px 700px at 88% -8%,var(--accent-tint) 0,rgba(243,221,225,0) 60%),radial-gradient(1000px 650px at -8% 108%,var(--accent2-tint) 0,rgba(248,220,232,0) 55%),var(--bg);}
+  .reveal{font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;}
+  .reveal .slides{text-align:left;}.reveal .slides section{height:100%;width:100%;box-sizing:border-box;padding:44px 64px 34px;display:flex;flex-direction:column;}.slide-center{align-items:center;justify-content:center;text-align:center;}
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}.reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}.reveal h2::after{content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);}.reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}.reveal p{margin:12px 0 0;line-height:1.45;}.kicker{font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}.sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}.reveal li{margin:13px 0;line-height:1.4;}.reveal ul li::marker{color:var(--accent);font-size:1.15em;}.reveal ol li::marker{color:var(--accent);font-weight:700;}
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}.reveal pre code{display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;background:var(--code-bg);color:var(--ink);border:2px solid var(--line);border-left:10px solid var(--accent);}.hljs{background:var(--code-bg);color:var(--ink);}.hljs-keyword,.hljs-literal{color:var(--accent-dark);font-weight:600;}.hljs-built_in{color:var(--accent2-dark);font-weight:600;}.hljs-string{color:#A66B00;}.hljs-number{color:#6D4C41;}.hljs-comment{color:#A1887F;font-style:italic;}.hljs-params,.hljs-title{color:var(--ink);}
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}.terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}.terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}.dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}.terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}.terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}.terminal .in{color:#FFF;font-weight:600;}
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}.col{flex:1;min-width:0;}.col-narrow{flex:.85;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}.card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}.card.o{border-top-color:var(--accent2);}.card h3{margin:0 0 6px;}.card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}.card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}.ok{color:var(--ok);font-weight:600;}.err{color:var(--err);font-weight:600;}
+  .callout{display:flex;gap:16px;align-items:flex-start;margin-top:16px;background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;padding:14px 20px;font-size:27px;line-height:1.4;}.callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}.callout .ico{font-size:32px;line-height:1.15;}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}.chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}.chip.o{border-color:var(--accent2);}
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}.agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}.agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}.agenda .item:nth-child(even) .num{background:var(--accent2);}.agenda .t{font-size:26px;font-weight:700;line-height:1.2;}.agenda .s{font-size:20px;color:var(--ink-soft);}
+  .reveal table.truth{border-collapse:collapse;margin:14px auto 0;font-size:27px;}.reveal table.truth th{padding:9px 26px;font-weight:700;color:#fff;}.reveal table.truth th.r{background:var(--accent);}.reveal table.truth th.o{background:var(--accent2);}.reveal table.truth td{padding:8px 26px;border-bottom:2px solid var(--line);text-align:center;font-family:'Fira Code',monospace;}.reveal table.truth tr:last-child td{border-bottom:none;}.tv{color:var(--ok);font-weight:700;}.fv{color:var(--err);font-weight:700;}
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}.credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}.xform{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;}.xform .box{font-family:'Fira Code',monospace;font-size:34px;font-weight:600;background:#FFFDF6;border:3px solid var(--line);border-radius:14px;padding:16px 30px;}.xform .box.hot{border-color:var(--accent);background:var(--accent-tint);}.xform .arr{font-size:44px;font-weight:700;color:var(--accent2);}
+  .reveal .controls{color:var(--accent);}.reveal .progress{color:var(--accent);height:9px;}.reveal .slide-number{font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;background:rgba(58,38,32,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;}
+  .reveal section.compact{padding:34px 56px 26px;}.reveal .compact .cols{margin-top:10px;}.reveal .compact ul,.reveal .compact ol{margin-top:6px;}.reveal .compact li{margin:6px 0;}.reveal .compact h3{font-size:27px;margin-bottom:4px;}.reveal .compact .callout{margin-top:12px;padding:10px 18px;font-size:24px;line-height:1.35;}.reveal .compact .callout .ico{font-size:28px;}.reveal .compact .cards{margin-top:12px;}.reveal .compact .card{padding:12px 18px;}.reveal .compact .terminal{margin-top:12px;padding:12px 20px 14px;}.reveal .compact .terminal pre{font-size:21px;}.reveal pre code.sm{font-size:22px;}.reveal pre code.xs{font-size:19px;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 11 · Bagian 1/2</div>
+  <h1>File &amp; Format Data</h1>
+  <p class="sub">Menyimpan data agar tidak hilang saat program berhenti</p>
+  <div class="terminal title-terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">dua kali dijalankan</span></div><pre>Jalankan 1 → simpan: <span class="in">Belajar Python</span>
+Program berhenti...
+Jalankan 2 → baca  : Belajar Python ✓</pre></div>
+  <div class="chips" style="justify-content:center;"><span class="chip">open()</span><span class="chip o">with</span><span class="chip">JSON</span><span class="chip o">CSV</span></div>
+  <p class="credit">Durasi ±30 menit · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Buka dengan pertanyaan: data variabel pergi ke mana setelah program ditutup? Tekankan kejutan bahwa file membuat data dapat ditemukan kembali pada eksekusi berikutnya.</aside>
+</section>
+
+<!-- ═══════════ 2 · AGENDA ═══════════ -->
+<section>
+  <div class="kicker">Peta sesi</div><h2>Empat langkah menuju data permanen</h2>
+  <div class="agenda">
+    <div class="item"><span class="num">1</span><span><span class="t">File teks</span><br><span class="s">buka, baca, tulis, tutup</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Context manager</span><br><span class="s">file aman dengan with</span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t">JSON</span><br><span class="s">dictionary ↔ data terstruktur</span></span></div>
+    <div class="item"><span class="num">4</span><span><span class="t">CSV</span><br><span class="s">baris, kolom, spreadsheet</span></span></div>
+  </div>
+  <div class="callout"><span class="ico">🔗</span><span>Bab 10 memberi kita list dan dictionary. Sekarang kita menyimpannya <b>di luar memori program</b>.</span></div>
+  <aside class="notes">⏱ ±1.5 menit. Minta siswa membuka bagian “Membaca dan Menulis File Teks”. Jelaskan bahwa slide menjadi peta; kode lengkap tetap ada di buku.</aside>
+</section>
+
+<!-- ═══════════ 3 · MEMORI VS FILE ═══════════ -->
+<section>
+  <div class="kicker">Mengapa file?</div><h2>Memori cepat, file bertahan</h2>
+  <div class="cards">
+    <div class="card"><h3>🧠 Variabel di memori</h3><p>Ada selama program berjalan. Hilang ketika proses selesai.</p></div>
+    <div class="card o"><h3>💾 File di penyimpanan</h3><p>Tetap ada setelah program berhenti dan dapat dibaca lagi.</p></div>
+  </div>
+  <div class="xform"><span class="box hot">data Python</span><span class="arr">→</span><span class="box">file</span><span class="arr">→</span><span class="box hot">data Python lagi</span></div>
+  <div class="callout fragment fade-up"><span class="ico">💡</span><span>File adalah “ingatan jangka panjang” program.</span></div>
+  <aside class="notes">⏱ ±2 menit. Gunakan analogi papan tulis versus buku catatan: papan mudah diubah tetapi dihapus; catatan bisa dibuka lagi besok. Kuis: apakah list bertahan sendiri setelah program ditutup? Tidak.</aside>
+</section>
+
+<!-- ═══════════ 4 · SIKLUS FILE ═══════════ -->
+<section>
+  <div class="kicker">Model mental</div><h2>Siklus kerja sebuah file</h2>
+  <div class="xform" style="margin-top:54px;"><span class="box hot">1 · open()</span><span class="arr">→</span><span class="box">2 · baca / tulis</span><span class="arr">→</span><span class="box hot">3 · close()</span></div>
+  <div class="cards" style="margin-top:38px;">
+    <div class="card"><h3>File object</h3><p><code class="mono">open()</code> memberi objek yang menjadi penghubung program dengan file.</p></div>
+    <div class="card o"><h3>Mode akses</h3><p>Mode menentukan apakah penghubung dipakai untuk membaca atau menulis.</p></div>
+  </div>
+  <div class="callout warn fragment fade-up"><span class="ico">⚠️</span><span>Lupa menutup file dapat menahan resource sistem atau membuat data belum tersimpan sempurna.</span></div>
+  <aside class="notes">⏱ ±2 menit. Ajak siswa menyebut urutan tiga tahap sebelum kode muncul. Analogi: buka buku, gunakan, lalu tutup dan kembalikan. Beri tahu bahwa sebentar lagi with akan mengurus tahap ketiga.</aside>
+</section>
+
+<!-- ═══════════ 5 · READ ALL ═══════════ -->
+<section>
+  <div class="kicker">File teks · membaca</div><h2><code class="mono">read()</code>: ambil seluruh isi</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">file = open("data.txt", "r")
+isi = file.read()
+file.close()
+
+print(isi)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">data.txt → output</span></div><pre>Halo dunia
+Belajar Python
+Sangat menyenangkan</pre></div><ul><li class="fragment fade-up"><code class="mono">"r"</code> = read</li><li class="fragment fade-up"><code class="mono">isi</code> menjadi satu string</li><li class="fragment fade-up">File harus sudah tersedia</li></ul></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Minta siswa menunjuk tiga tahap pada kode: open, read, close. Tanyakan tipe data isi; jawab string. Sebutkan FileNotFoundError hanya sebagai konsekuensi jika data.txt tidak ada.</aside>
+</section>
+
+<!-- ═══════════ 6 · BARIS PER BARIS ═══════════ -->
+<section>
+  <div class="kicker">File teks · membaca</div><h2>File besar? Baca satu baris sekali</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">file = open("data.txt", "r")
+
+for baris in file:
+    print(baris.strip())
+
+file.close()</code></pre></div>
+    <div class="col col-narrow"><div class="cards" style="grid-template-columns:1fr;margin-top:0;"><div class="card"><h3>📏 Hemat memori</h3><p>Tidak perlu memuat seluruh file sekaligus.</p></div><div class="card o"><h3>✂️ <code class="mono">strip()</code></h3><p>Menghapus newline dan spasi di ujung baris.</p></div></div><div class="callout fragment fade-up"><span class="ico">🔍</span><span>File dapat langsung menjadi sumber data untuk perulangan <code class="mono">for</code>.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Hubungkan dengan materi for pada Bab 8. Demonstrasikan sementara tanpa strip agar kelas melihat jarak baris ganda akibat newline file ditambah newline dari print().</aside>
+</section>
+
+<!-- ═══════════ 7 · MODES ═══════════ -->
+<section>
+  <div class="kicker">File teks · mode</div><h2><code class="mono">r</code>, <code class="mono">w</code>, atau <code class="mono">a</code>?</h2>
+  <table class="truth">
+    <thead><tr><th class="r">Mode</th><th class="o">Tujuan</th><th class="r">Jika file ada</th><th class="o">Jika belum ada</th></tr></thead>
+    <tbody>
+      <tr><td><b>r</b></td><td>baca</td><td>isi dipertahankan</td><td class="fv">error</td></tr>
+      <tr><td><b>w</b></td><td>tulis</td><td class="fv">ditimpa</td><td class="tv">dibuat</td></tr>
+      <tr><td><b>a</b></td><td>tambah</td><td>ditambah di akhir</td><td class="tv">dibuat</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn fragment fade-up"><span class="ico">⚠️</span><span>Jebakan utama: mode <code class="mono">"w"</code> mengosongkan isi lama sebelum menulis.</span></div>
+  <aside class="notes">⏱ ±2 menit. Kuis cepat tiga skenario: melihat laporan → r; mengganti laporan → w; menambah log → a. Beri tekanan ekstra pada sifat menimpa dari w.</aside>
+</section>
+
+<!-- ═══════════ 8 · WRITE ═══════════ -->
+<section>
+  <div class="kicker">File teks · menulis</div><h2><code class="mono">write()</code> tidak menambah baris otomatis</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">file = open("output.txt", "w")
+file.write("Baris pertama\n")
+file.write("Baris kedua\n")
+file.close()</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">isi output.txt</span></div><pre>Baris pertama
+Baris kedua</pre></div><div class="callout fragment fade-up"><span class="ico">✏️</span><span><code class="mono">\n</code> harus kita tulis sendiri untuk berpindah baris.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Sebelum membuka output, minta siswa memprediksi hasil jika kedua \n dihapus. Jawab: teks menempel menjadi satu baris. Hubungkan lagi ke escape character dari Bab 7.</aside>
+</section>
+
+<!-- ═══════════ 9 · WITH ═══════════ -->
+<section>
+  <div class="kicker">Cara yang direkomendasikan</div><h2><code class="mono">with</code>: selesai blok, file tertutup</h2>
+  <div class="cols">
+    <div class="col"><h3>Cara manual</h3><pre><code class="language-python">file = open("data.txt", "r")
+isi = file.read()
+file.close()
+print(isi)</code></pre></div>
+    <div class="col"><h3>Cara aman</h3><pre><code class="language-python">with open("data.txt", "r") as file:
+    isi = file.read()
+    print(isi)
+
+# file otomatis tertutup</code></pre></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">🛡️</span><span>Biasakan memakai <code class="mono">with</code>: penutupan tetap diurus bahkan jika terjadi error di dalam blok.</span></div>
+  <aside class="notes">⏱ ±2.5 menit. Sorot indentasi: file aktif di dalam blok with. Tanyakan baris mana yang hilang di versi kanan; close(). Jadikan with sebagai pola default untuk seluruh contoh berikutnya.</aside>
+</section>
+
+<!-- ═══════════ 10 · CHECKPOINT DEMO ═══════════ -->
+<section>
+  <div class="kicker">Checkpoint · demo langsung</div><h2>Lihat perubahan file, bukan hanya output</h2>
+  <div class="agenda" style="grid-template-columns:1fr;">
+    <div class="item"><span class="num">1</span><span><span class="t">Buka <code class="mono">catatan.txt</code></span><br><span class="s">isi awal: Belajar file</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Jalankan mode <code class="mono">"w"</code></span><br><span class="s">amati isi lama diganti</span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t">Jalankan mode <code class="mono">"a"</code></span><br><span class="s">amati teks baru muncul di akhir</span></span></div>
+  </div>
+  <div class="callout warn"><span class="ico">🔮</span><span>Sebelum setiap eksekusi, kelas harus <b>memprediksi isi file setelahnya</b>.</span></div>
+  <aside class="notes">⏱ ±2 menit. Lakukan live demo singkat dengan editor terbuka berdampingan. Jangan menambah konsep baru; targetnya membuktikan perbedaan w dan a secara visual.</aside>
+</section>
+
+<!-- ═══════════ 11 · JSON MODEL ═══════════ -->
+<section>
+  <div class="kicker">Format data · JSON</div><h2>Dictionary Python bertemu file terstruktur</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">data = {
+    "nama": "Budi",
+    "usia": 17,
+    "hobi": ["membaca", "coding"]
+}</code></pre></div>
+    <div class="col col-narrow"><div class="xform" style="flex-direction:column;margin-top:6px;"><span class="box hot">dict / list</span><span class="arr">⇅</span><span class="box">data.json</span></div></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">🔗</span><span>Struktur key–value dari Bab 10 dapat disimpan dan dibaca kembali tanpa merancang format teks sendiri.</span></div>
+  <aside class="notes">⏱ ±2 menit. Minta siswa menemukan jenis data bertingkat: dictionary berisi string, integer, dan list. Jelaskan JSON sebagai bentuk penyimpanan, bukan pengganti dictionary saat program berjalan.</aside>
+</section>
+
+<!-- ═══════════ 12 · JSON DUMP ═══════════ -->
+<section>
+  <div class="kicker">JSON · menyimpan</div><h2><code class="mono">json.dump()</code>: memori → file</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">import json
+
+data = {"nama": "Budi", "usia": 17}
+
+with open("data.json", "w") as file:
+    json.dump(data, file, indent=4)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">isi data.json</span></div><pre>{
+    "nama": "Budi",
+    "usia": 17
+}</pre></div><ul><li class="fragment fade-up"><code class="mono">data</code>: yang disimpan</li><li class="fragment fade-up"><code class="mono">file</code>: tujuan</li><li class="fragment fade-up"><code class="mono">indent=4</code>: agar rapi</li></ul></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Baca pemanggilan dump dari kiri ke kanan: buang data ke file. Tanyakan apakah indent=4 mengubah isi datanya; tidak, hanya kerapian tampilan.</aside>
+</section>
+
+<!-- ═══════════ 13 · JSON LOAD ═══════════ -->
+<section>
+  <div class="kicker">JSON · membaca</div><h2><code class="mono">json.load()</code>: file → data Python</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">import json
+
+with open("data.json", "r") as file:
+    data = json.load(file)
+
+print(data["nama"])
+print(data["usia"])</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>Budi
+17</pre></div><div class="xform"><span class="box" style="font-size:27px;">JSON</span><span class="arr">→</span><span class="box hot" style="font-size:27px;">dictionary</span></div></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">🔑</span><span>Setelah <code class="mono">load()</code>, data kembali diakses dengan key dictionary biasa.</span></div>
+  <aside class="notes">⏱ ±2 menit. Pasangkan istilah dump dan load dengan arah panah. Kuis: apa tipe data variabel data setelah load? Dictionary untuk contoh ini.</aside>
+</section>
+
+<!-- ═══════════ 14 · CSV ═══════════ -->
+<section class="compact">
+  <div class="kicker">Format data · CSV</div><h2>CSV: data berbentuk baris dan kolom</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python xs">import csv
+
+data = [
+    ["Nama", "Kelas", "Nilai"],
+    ["Budi", "10 TKJ", 85],
+    ["Siti", "10 MM", 92]
+]
+
+with open("siswa.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    for baris in data:
+        writer.writerow(baris)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">output csv.reader</span></div><pre>['Nama', 'Kelas', 'Nilai']
+['Budi', '10 TKJ', '85']
+['Siti', '10 MM', '92']</pre></div><div class="callout fragment fade-up"><span class="ico">📊</span><span><code class="mono">writerow()</code> menulis satu baris; <code class="mono">csv.reader</code> membacanya kembali sebagai list.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Hubungkan list multidimensi Bab 10 dengan tabel. Buka bagian CSV di buku; jangan membedah seluruh contoh. Sorot writerow untuk menulis dan csv.reader untuk membaca tiap baris.</aside>
+</section>
+
+<!-- ═══════════ 15 · PILIH FORMAT + TUGAS ═══════════ -->
+<section class="compact">
+  <div class="kicker">Ringkasan &amp; tugas</div><h2>Pilih bentuk yang sesuai dengan data</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="card"><h3>TXT</h3><p>Teks bebas: catatan, log, isi sederhana.</p></div>
+    <div class="card o"><h3>JSON</h3><p>Data terstruktur: dictionary dan list.</p></div>
+    <div class="card"><h3>CSV</h3><p>Data tabel: baris, kolom, spreadsheet.</p></div>
+  </div>
+  <div class="cards" style="grid-template-columns:1fr;gap:10px;">
+    <div class="card" style="padding:10px 18px;"><b>1.</b> Prediksi lalu buktikan perbedaan mode <code class="mono">"w"</code> dan <code class="mono">"a"</code>.</div>
+    <div class="card o" style="padding:10px 18px;"><b>2.</b> Simpan profil siswa sebagai JSON, lalu baca dan tampilkan salah satu key.</div>
+    <div class="card" style="padding:10px 18px;"><b>3.</b> Tulis tiga baris nilai ke CSV dan buka hasilnya sebagai teks.</div>
+  </div>
+  <div class="callout warn"><span class="ico">⚠️</span><span>Jebakan klasik: lupa <code class="mono">with</code> · mengira <code class="mono">write()</code> menambah newline · memakai <code class="mono">"w"</code> pada file penting.</span></div>
+  <aside class="notes">⏱ ±2 menit. Gunakan tiga skenario: jurnal harian → TXT, profil pengguna → JSON, rekap nilai → CSV. Jelaskan bahwa praktik terpisah akan menguji perubahan isi file, bukan menyalin kode panjang.</aside>
+</section>
+
+<!-- ═══════════ 16 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 11 · Bagian 1 selesai</div><h1 style="font-size:84px;">Data kini bisa bertahan.</h1>
+  <p class="sub">Buka dengan aman · pilih format · simpan · baca kembali</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;"><span class="chip">Selanjutnya →</span><span class="chip o">pathlib</span><span class="chip">sys.argv</span><span class="chip o">tool CLI</span></div>
+  <p class="credit">Berikutnya: Bab 11 · Path dan Command-Line</p>
+  <aside class="notes">⏱ ±1 menit. Tutup dengan empat kata kerja pada subjudul. Jembatani ke sesi berikutnya: setelah dapat menyimpan file, program perlu menemukan path dan menerima nama file dari terminal.</aside>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>
