@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bagian 2: Variabel &amp; Tipe Data</title>
+<!--
+  Presentasi 2/2 — Bab 5 "Dasar Pemrograman Python"
+  Durasi: ±30 menit | Layout: 1280x720 (720p)
+  Palet : ivory + biru (aksen utama) + kuning (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#243447;
+    --ink-soft:#5B6B7D;
+    --accent:#1565C0;        /* biru */
+    --accent-dark:#0D47A1;
+    --accent-tint:#E2EDF9;
+    --accent2:#F0A500;       /* kuning */
+    --accent2-dark:#8A6A00;
+    --accent2-tint:#FBF0CE;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#17293D;
+    --terminal-ink:#FFE18A;
+    --ok:#1565C0;
+    --err:#C62828;
+    --line:rgba(36,52,71,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    background:
+      radial-gradient(1100px 700px at 88% -8%, var(--accent-tint) 0, rgba(226,237,249,0) 60%),
+      radial-gradient(1000px 650px at -8% 108%, var(--accent2-tint) 0, rgba(251,240,206,0) 55%),
+      var(--bg);
+  }
+  .reveal{
+    font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;
+    font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;
+  }
+  .reveal .slides{ text-align:left; }
+  .reveal .slides section{
+    height:100%;width:100%;box-sizing:border-box;
+    padding:44px 64px 34px;display:flex;flex-direction:column;
+  }
+  .slide-center{align-items:center;justify-content:center;text-align:center;}
+
+  /* ---- Tipografi ---- */
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}
+  .reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}
+  .reveal h2::after{
+    content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);
+  }
+  .reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}
+  .reveal p{margin:12px 0 0;line-height:1.45;}
+  .kicker{
+    font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:4px;
+  }
+  .sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+
+  /* ---- Daftar ---- */
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}
+  .reveal li{margin:13px 0;line-height:1.4;}
+  .reveal ul li::marker{color:var(--accent);font-size:1.15em;}
+  .reveal ol li::marker{color:var(--accent);font-weight:700;}
+
+  /* ---- Kode ---- */
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}
+  .reveal pre code{
+    display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;
+    font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;
+    padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;
+    background:var(--code-bg);color:var(--ink);
+    border:2px solid var(--line);border-left:10px solid var(--accent);
+  }
+  .hljs{background:var(--code-bg);color:var(--ink);}
+  .hljs-keyword{color:var(--accent-dark);font-weight:600;}
+  .hljs-literal{color:var(--accent-dark);font-weight:600;}
+  .hljs-built_in{color:var(--accent2-dark);font-weight:600;}
+  .hljs-string{color:#A66B00;}
+  .hljs-number{color:#44546A;}
+  .hljs-comment{color:#8D99A6;font-style:italic;}
+  .hljs-params,.hljs-title{color:var(--ink);}
+
+  /* ---- Terminal / output ---- */
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}
+  .terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}
+  .dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}
+  .terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}
+  .terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}
+  .terminal .in{color:#FFFFFF;font-weight:600;}
+
+  /* ---- Tata letak ---- */
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}
+  .col{flex:1;min-width:0;}
+  .col-narrow{flex:0.85;}
+
+  /* ---- Kartu ---- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}
+  .card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}
+  .card.y{border-top-color:var(--accent2);}
+  .card h3{margin:0 0 6px;}
+  .card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}
+  .card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}
+
+  .ok{color:var(--ok);font-weight:600;}
+  .err{color:var(--err);font-weight:600;text-decoration:line-through;}
+
+  /* ---- Callout ---- */
+  .callout{
+    display:flex;gap:16px;align-items:flex-start;margin-top:16px;
+    background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;
+    padding:14px 20px;font-size:27px;line-height:1.4;
+  }
+  .callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}
+  .callout .ico{font-size:32px;line-height:1.15;}
+
+  /* ---- Chip ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
+  .chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}
+  .chip.y{border-color:var(--accent2);}
+
+  /* ---- Agenda ---- */
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+  .agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}
+  .agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .agenda .item:nth-child(even) .num{background:var(--accent2);color:#243447;}
+  .agenda .t{font-size:26px;font-weight:700;line-height:1.2;}
+  .agenda .s{font-size:20px;color:var(--ink-soft);}
+
+  /* ---- Slide judul ---- */
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}
+  .credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}
+
+  /* ---- Kontrol reveal ---- */
+  .reveal .controls{color:var(--accent);}
+  .reveal .progress{color:var(--accent);height:9px;}
+  .reveal .slide-number{
+    font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;
+    background:rgba(36,52,71,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;
+  }
+
+  /* ---- Kartu tipe data ---- */
+  .typecard{display:flex;gap:16px;align-items:flex-start;}
+  .typecard .tag{
+    flex:none;width:96px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-family:'Fira Code',monospace;font-size:25px;font-weight:700;color:#fff;background:var(--accent);
+  }
+  .typecard .tag.y{background:var(--accent2);color:#243447;}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 5</div>
+  <h1>Dasar Pemrograman Python</h1>
+  <p class="sub"><b>Bagian 2</b> — Variabel &amp; Tipe Data</p>
+  <div class="terminal title-terminal">
+    <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">python</span></div>
+    <pre>&gt;&gt;&gt; type("4")
+&lt;class 'str'&gt;</pre>
+  </div>
+  <div class="chips" style="justify-content:center;">
+    <span class="chip">Variabel</span>
+    <span class="chip y">Aturan nama</span>
+    <span class="chip">Tipe data</span>
+    <span class="chip y">type()</span>
+    <span class="chip">Konversi</span>
+  </div>
+  <p class="credit">Durasi ±30 menit · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Buka dengan teaser slide judul: "kenapa '4' dengan kutip berbeda dari 4 tanpa kutip? Itu inti sesi hari ini."</aside>
+</section>
+
+<!-- ═══════════ 2 · RECAP ═══════════ -->
+<section>
+  <div class="kicker">Pemanasan</div>
+  <h2>Rekap Bagian 1</h2>
+  <div class="cards">
+    <div class="card"><h3>Statement</h3><p>satu instruksi — umumnya satu baris kode</p></div>
+    <div class="card y"><h3>Indentasi = scope</h3><p>4 spasi menjorok = isi blok <code class="mono">for</code>/<code class="mono">if</code></p></div>
+    <div class="card y"><h3>Komentar</h3><p><code class="mono">#</code> — diabaikan Python</p></div>
+    <div class="card"><h3>print() &amp; input()</h3><p><code class="mono">end</code>, <code class="mono">sep</code> · input() → selalu string</p></div>
+  </div>
+  <div class="callout warn">
+    <span class="ico">🔑</span>
+    <span>Sesi lalu berakhir di pertanyaan: <b>bagaimana mengubah <code class="mono">"17"</code> menjadi angka <code class="mono">17</code>?</b> Hari ini kita jawab.</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Kuis kilat lisan: "apa output print('a','b',sep='-')?" → a-b. Lalu sambungkan ke pertanyaan kunci di atas.</aside>
+</section>
+
+<!-- ═══════════ 3 · VARIABEL: KONSEP ═══════════ -->
+<section>
+  <div class="kicker">Topik 1</div>
+  <h2>Variabel — label untuk nilai di memori</h2>
+  <div class="cols">
+    <div class="col">
+      <svg viewBox="0 0 620 440" style="width:100%;" role="img" aria-label="Diagram variabel menunjuk nilai di memori">
+        <defs>
+          <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker>
+        </defs>
+        <text x="330" y="24" text-anchor="middle" font-size="20" font-weight="700" fill="#5B6B7D" letter-spacing="3">MEMORI</text>
+        <!-- a -> 1 -->
+        <rect x="30" y="40" width="80" height="48" rx="24" fill="#1565C0"/>
+        <text x="70" y="74" text-anchor="middle" font-family="'Fira Code',monospace" font-size="27" font-weight="700" fill="#fff">a</text>
+        <line x1="114" y1="64" x2="326" y2="64" stroke="#1565C0" stroke-width="5" marker-end="url(#arrB)"/>
+        <rect x="330" y="26" width="120" height="76" rx="12" fill="#FFFDF6" stroke="#1565C0" stroke-width="3"/>
+        <text x="390" y="76" text-anchor="middle" font-family="'Fira Code',monospace" font-size="34" fill="#243447">1</text>
+        <!-- b -> 2 -->
+        <rect x="30" y="140" width="80" height="48" rx="24" fill="#1565C0"/>
+        <text x="70" y="174" text-anchor="middle" font-family="'Fira Code',monospace" font-size="27" font-weight="700" fill="#fff">b</text>
+        <line x1="114" y1="164" x2="326" y2="164" stroke="#1565C0" stroke-width="5" marker-end="url(#arrB)"/>
+        <rect x="330" y="126" width="120" height="76" rx="12" fill="#FFFDF6" stroke="#1565C0" stroke-width="3"/>
+        <text x="390" y="176" text-anchor="middle" font-family="'Fira Code',monospace" font-size="34" fill="#243447">2</text>
+        <!-- c = a + b -->
+        <text x="30" y="292" font-family="'Fira Code',monospace" font-size="24" fill="#8A6A00" font-weight="600">c = a + b</text>
+        <rect x="30" y="306" width="80" height="48" rx="24" fill="#F0A500"/>
+        <text x="70" y="340" text-anchor="middle" font-family="'Fira Code',monospace" font-size="27" font-weight="700" fill="#243447">c</text>
+        <path d="M 390 106 C 390 200, 375 230, 378 300" fill="none" stroke="#F0A500" stroke-width="5" marker-end="url(#arrB)"/>
+        <path d="M 390 206 C 390 250, 402 260, 402 300" fill="none" stroke="#F0A500" stroke-width="5" marker-end="url(#arrB)"/>
+        <rect x="330" y="306" width="120" height="76" rx="12" fill="#FBF0CE" stroke="#8A6A00" stroke-width="3"/>
+        <text x="390" y="356" text-anchor="middle" font-family="'Fira Code',monospace" font-size="34" font-weight="700" fill="#8A6A00">3</text>
+        <text x="20" y="425" font-size="23" fill="#5B6B7D">Variabel = nama yang menunjuk nilai — c dihitung dari nilai a dan b</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="callout" style="margin-top:4px;">
+        <span class="ico">💡</span>
+        <span><b>Variabel</b> = tempat penyimpanan bernama di memori. Nama dipakai untuk mengakses nilainya.</span>
+      </div>
+      <pre style="margin-top:18px;"><code class="language-python">a = 1
+b = 2
+c = a + b
+print(a, "+", b, "=", c)</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>1 + 2 = 3</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Analogi: variabel seperti label/penanda di kotak penyimpanan. c = a + b membaca nilai a dan b lalu menyimpan hasil baru.</aside>
+</section>
+
+<!-- ═══════════ 4 · ATURAN NAMA 1-2 ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · aturan 1–2 dari 4</div>
+  <h2>Aturan penamaan variabel</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>1 · Hanya huruf, angka, underscore</h3>
+      <p style="font-family:'Fira Code',monospace;font-size:27px;">
+        <span class="ok">nama</span> · <span class="ok">Nama2</span> · <span class="ok">nama_3</span><br>
+        <span class="err">$nama4</span> — simbol lain dilarang
+      </p>
+    </div>
+    <div class="card y">
+      <h3>2 · Tidak boleh diawali angka</h3>
+      <p style="font-family:'Fira Code',monospace;font-size:27px;">
+        <span class="err">3serangkai</span> — angka di depan = error<br>
+        <span class="ok">serangkai3</span> · <span class="ok">tiga_serangkai</span> ✓
+      </p>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="ico">🔍</span>
+    <span>Python menolak nama yang melanggar aturan dengan <b>SyntaxError</b> — coba sendiri di IDLE!</span>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Tulis nama-nama di papan, minta kelas menebak valid/tidak sebelum ditampilkan.</aside>
+</section>
+
+<!-- ═══════════ 5 · ATURAN NAMA 3-4 ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · aturan 3–4 dari 4</div>
+  <h2>Aturan penamaan variabel (lanjutan)</h2>
+  <div class="cards">
+    <div class="card y">
+      <h3>3 · Tidak boleh mengandung spasi</h3>
+      <p style="font-family:'Fira Code',monospace;font-size:27px;">
+        <span class="err">smk it</span> — spasi memisah jadi dua!<br>
+        <span class="ok">smk_it</span> — ganti spasi dengan underscore
+      </p>
+    </div>
+    <div class="card">
+      <h3>4 · Bukan kata kunci Python</h3>
+      <p style="font-family:'Fira Code',monospace;font-size:27px;">
+        <span class="err">for = 3</span> — <code class="mono">for</code> milik Python<br>
+        <span class="ok">nilai_for = 3</span> ✓
+      </p>
+    </div>
+  </div>
+  <div class="chips">
+    <span style="font-size:26px;font-weight:700;color:var(--ink-soft);margin-top:6px;">Kata kunci yang sering dipakai:</span>
+    <span class="chip">if</span><span class="chip y">else</span><span class="chip">for</span><span class="chip y">while</span><span class="chip">def</span><span class="chip y">class</span><span class="chip">import</span><span class="chip y">True</span><span class="chip">False</span>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Aturan praktis: buat nama yang bermakna — "nilai_ujian" lebih jelas daripada "x".</aside>
+</section>
+
+<!-- ═══════════ 6 · CASE-SENSITIVE ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · yang sering terlewat</div>
+  <h2>Python itu case-sensitive</h2>
+  <svg viewBox="0 0 1000 330" style="width:100%;flex:1;margin-top:6px;" role="img" aria-label="Diagram Nama dan nama adalah variabel berbeda">
+    <defs>
+      <marker id="arrB2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker>
+    </defs>
+    <!-- Baris 1: Nama -->
+    <rect x="40" y="50" width="170" height="58" rx="29" fill="#E2EDF9" stroke="#1565C0" stroke-width="3"/>
+    <text x="125" y="90" text-anchor="middle" font-family="'Fira Code',monospace" font-size="31" font-weight="700" fill="#0D47A1">Nama</text>
+    <line x1="218" y1="79" x2="296" y2="79" stroke="#1565C0" stroke-width="5" marker-end="url(#arrB2)"/>
+    <rect x="306" y="46" width="220" height="72" rx="12" fill="#FFFDF6" stroke="rgba(36,52,71,.16)" stroke-width="2"/>
+    <text x="416" y="93" text-anchor="middle" font-family="'Fira Code',monospace" font-size="30" fill="#243447">"upin"</text>
+    <!-- Baris 2: nama -->
+    <rect x="40" y="190" width="170" height="58" rx="29" fill="#FBF0CE" stroke="#8A6A00" stroke-width="3"/>
+    <text x="125" y="230" text-anchor="middle" font-family="'Fira Code',monospace" font-size="31" font-weight="700" fill="#8A6A00">nama</text>
+    <line x1="218" y1="219" x2="296" y2="219" stroke="#8A6A00" stroke-width="5" marker-end="url(#arrB2)"/>
+    <rect x="306" y="186" width="220" height="72" rx="12" fill="#FFFDF6" stroke="rgba(36,52,71,.16)" stroke-width="2"/>
+    <text x="416" y="233" text-anchor="middle" font-family="'Fira Code',monospace" font-size="30" fill="#243447">"ihsan"</text>
+    <!-- Pemisah -->
+    <text x="620" y="185" text-anchor="middle" font-size="110" font-weight="700" fill="#C62828">≠</text>
+    <text x="700" y="160" font-size="24" font-weight="700" fill="#243447">Dua variabel BERBEDA!</text>
+    <text x="700" y="200" font-size="19" fill="#5B6B7D">huruf besar ≠ huruf kecil</text>
+    <text x="40" y="315" font-size="24" fill="#5B6B7D">Kesalahan umum: membuat Nama lalu memanggil nama — NameError!</text>
+  </svg>
+  <aside class="notes">⏱ ±2 menit. Rekomendasi: pakai huruf kecil semua + underscore (snake_case) supaya konsisten, mis. nama_lengkap.</aside>
+</section>
+
+<!-- ═══════════ 7 · EMPAT TIPE DATA ═══════════ -->
+<section>
+  <div class="kicker">Topik 3</div>
+  <h2>Empat tipe data dasar</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="typecard"><span class="tag">int</span>
+        <p><b style="color:var(--ink);">Bilangan bulat</b><br><code class="mono">0, 10, -5, 1000</code><br>tanpa batas ukuran</p>
+      </div>
+    </div>
+    <div class="card y">
+      <div class="typecard"><span class="tag y">float</span>
+        <p><b style="color:var(--ink);">Bilangan pecahan</b><br><code class="mono">3.14, -0.001, 2.0</code><br>presisi ±15–17 digit</p>
+      </div>
+    </div>
+    <div class="card y">
+      <div class="typecard"><span class="tag y">str</span>
+        <p><b style="color:var(--ink);">Teks / string</b><br><code class="mono">"halo", '123', "4"</code><br>diapit tanda kutip</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="typecard"><span class="tag">bool</span>
+        <p><b style="color:var(--ink);">Nilai logika</b><br><code class="mono">True / False</code><br>hasil perbandingan</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="ico">⚠️</span>
+    <span><code class="mono">"4"</code> (string) dan <code class="mono">4</code> (integer) adalah <b>dua hal berbeda</b> — kutip membuat segalanya berbeda!</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Poin krusial: angka dalam kutip adalah teks. Minta contoh lain dari kelas: apakah '17' bisa dijumlahkan? (tidak)</aside>
+</section>
+
+<!-- ═══════════ 8 · INT & FLOAT ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · detail 1/2</div>
+  <h2>int &amp; float — angka</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">a = 4     # int
+b = 4.4   # float
+
+print(a + b)</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>8.4</pre>
+      </div>
+    </div>
+    <div class="col">
+      <ul>
+        <li class="fragment fade-up"><b>int</b> — bulat: positif, nol, negatif. Tak terbatas sebesar memori</li>
+        <li class="fragment fade-up"><b>float</b> — memakai <b>titik</b> desimal (bukan koma!): <code class="mono">3.14</code></li>
+        <li class="fragment fade-up">int + float → hasilnya <b>float</b></li>
+      </ul>
+      <div class="callout warn fragment fade-up">
+        <span class="ico">✏️</span>
+        <span>Di Indonesia kita menulis 3,14 — di Python harus <code class="mono">3.14</code></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Tunjukkan 3,14 vs 3.14 di interpreter — koma membuat tuple, titik membuat float.</aside>
+</section>
+
+<!-- ═══════════ 9 · STR & BOOL ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · detail 2/2</div>
+  <h2>str &amp; bool — teks dan logika</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">c = "4"       # str: teks
+d = (4 == 4)  # bool: logika
+
+print(c)
+print(d)</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>4
+True</pre>
+      </div>
+    </div>
+    <div class="col">
+      <ul>
+        <li class="fragment fade-up"><b>str</b> — kutip tunggal <code class="mono">'...'</code> atau ganda <code class="mono">"..."</code>, sama saja</li>
+        <li class="fragment fade-up"><b>bool</b> — hanya dua nilai: <code class="mono">True</code> / <code class="mono">False</code> (huruf besar di depan!)</li>
+        <li class="fragment fade-up">bool lahir dari perbandingan: <code class="mono">==</code>, <code class="mono">!=</code>, <code class="mono">&lt;</code>, <code class="mono">&gt;</code> …</li>
+      </ul>
+      <div class="callout fragment fade-up">
+        <span class="ico">🧠</span>
+        <span>bool adalah bahan bakar <code class="mono">if</code> dan <code class="mono">while</code> di bab-bab berikutnya</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Tekankan: 4 == 4 adalah pertanyaan "apakah sama?" — jawabannya True, bukan assignment (=).</aside>
+</section>
+
+<!-- ═══════════ 10 · TYPE() ═══════════ -->
+<section>
+  <div class="kicker">Topik 4</div>
+  <h2>type() — memeriksa tipe data</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">a = 4
+b = 4.4
+c = "4"
+d = (4 == 4)
+
+print("a bertipe", type(a))
+print("c bertipe", type(c))
+print("d bertipe", type(d))</code></pre>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>a bertipe &lt;class 'int'&gt;
+c bertipe &lt;class 'str'&gt;
+d bertipe &lt;class 'bool'&gt;</pre>
+      </div>
+      <div class="callout fragment fade-up">
+        <span class="ico">🔎</span>
+        <span>Di Python <b>semua adalah objek</b> — makanya tampil sebagai <code class="mono">&lt;class ...&gt;</code></span>
+      </div>
+      <p class="fragment fade-up" style="color:var(--ink-soft);font-size:26px;">Perhatikan lagi: <code class="mono">a</code> dan <code class="mono">c</code> sama-sama "4", tapi <b>tipenya beda!</b></p>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Ini alat diagnosis utama: kalau program berperilaku aneh, print(type(x)) dulu. Demonstrasikan live jika bisa.</aside>
+</section>
+
+<!-- ═══════════ 11 · KONVERSI TIPE ═══════════ -->
+<section>
+  <div class="kicker">Topik 5</div>
+  <h2>Konversi tipe data (casting)</h2>
+  <div class="chips" style="margin-top:6px;">
+    <span class="chip">int()</span><span class="chip y">float()</span><span class="chip">str()</span><span class="chip y">bool()</span>
+  </div>
+  <div class="cols" style="margin-top:8px;">
+    <div class="col">
+      <pre><code class="language-python">a = int(input("a: "))
+b = int(input("b: "))
+c = a + b
+print(a, "+", b, "=", c)</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Terminal — interaksi</span></div>
+        <pre>a: <span class="in">5</span>
+b: <span class="in">3</span>
+5 + 3 = 8</pre>
+      </div>
+      <div class="callout warn fragment fade-up" style="margin-top:14px;">
+        <span class="ico">🔑</span>
+        <span>Tanpa <code class="mono">int()</code>: <code class="mono">"5" + "3"</code> = <code class="mono">"53"</code>!</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Inilah jawaban pertanyaan pembuka sesi! int() membungkus input() — pola int(input()) wajib hafal. Tunjukkan "5"+"3"="53" sebagai kontras.</aside>
+</section>
+
+<!-- ═══════════ 12 · PIPELINE INT(INPUT()) ═══════════ -->
+<section>
+  <div class="kicker">Topik 5 · pola penting</div>
+  <h2>Perjalanan satu tombol ketikan</h2>
+  <svg viewBox="0 0 1120 310" style="width:100%;flex:1;margin-top:6px;" role="img" aria-label="Diagram pipeline input menjadi integer">
+    <defs>
+      <marker id="arrB3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1565C0"/></marker>
+    </defs>
+    <!-- Keyboard -->
+    <rect x="20" y="85" width="200" height="120" rx="14" fill="#FFFDF6" stroke="rgba(36,52,71,.16)" stroke-width="2"/>
+    <rect x="55" y="110" width="130" height="66" rx="8" fill="none" stroke="#243447" stroke-width="3"/>
+    <rect x="64" y="119" width="22" height="16" rx="3" fill="#E2EDF9"/><rect x="92" y="119" width="22" height="16" rx="3" fill="#E2EDF9"/><rect x="120" y="119" width="22" height="16" rx="3" fill="#E2EDF9"/><rect x="148" y="119" width="28" height="16" rx="3" fill="#FBF0CE"/>
+    <rect x="64" y="141" width="22" height="16" rx="3" fill="#E2EDF9"/><rect x="92" y="141" width="22" height="16" rx="3" fill="#E2EDF9"/><rect x="120" y="141" width="22" height="16" rx="3" fill="#E2EDF9"/><rect x="148" y="141" width="28" height="24" rx="3" fill="#FBF0CE"/>
+    <text x="120" y="232" text-anchor="middle" font-size="20" fill="#5B6B7D">pengguna mengetik 5</text>
+    <!-- arrow -->
+    <line x1="232" y1="145" x2="298" y2="145" stroke="#1565C0" stroke-width="5" marker-end="url(#arrB3)"/>
+    <text x="265" y="128" text-anchor="middle" font-family="'Fira Code',monospace" font-size="22" font-weight="600" fill="#1565C0">input()</text>
+    <!-- str box -->
+    <rect x="306" y="100" width="180" height="105" rx="14" fill="#FFFDF6" stroke="#1565C0" stroke-width="3"/>
+    <rect x="326" y="82" width="90" height="36" rx="18" fill="#1565C0"/>
+    <text x="371" y="107" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">str</text>
+    <text x="396" y="163" text-anchor="middle" font-family="'Fira Code',monospace" font-size="40" fill="#243447">"5"</text>
+    <!-- arrow -->
+    <line x1="496" y1="145" x2="562" y2="145" stroke="#1565C0" stroke-width="5" marker-end="url(#arrB3)"/>
+    <text x="529" y="128" text-anchor="middle" font-family="'Fira Code',monospace" font-size="22" font-weight="600" fill="#8A6A00">int()</text>
+    <!-- int box -->
+    <rect x="570" y="100" width="180" height="105" rx="14" fill="#FFFDF6" stroke="#F0A500" stroke-width="3"/>
+    <rect x="590" y="82" width="90" height="36" rx="18" fill="#F0A500"/>
+    <text x="635" y="107" text-anchor="middle" font-size="22" font-weight="700" fill="#243447">int</text>
+    <text x="660" y="163" text-anchor="middle" font-family="'Fira Code',monospace" font-size="40" fill="#243447">5</text>
+    <!-- arrow -->
+    <line x1="760" y1="145" x2="826" y2="145" stroke="#1565C0" stroke-width="5" marker-end="url(#arrB3)"/>
+    <text x="793" y="128" text-anchor="middle" font-family="'Fira Code',monospace" font-size="22" font-weight="600" fill="#1565C0">hitung</text>
+    <!-- result box -->
+    <rect x="834" y="100" width="266" height="105" rx="14" fill="#FBF0CE" stroke="#8A6A00" stroke-width="3"/>
+    <text x="967" y="150" text-anchor="middle" font-family="'Fira Code',monospace" font-size="36" font-weight="700" fill="#8A6A00">5 + 3 = 8 ✓</text>
+    <text x="967" y="188" text-anchor="middle" font-size="22" fill="#5B6B7D">siap untuk matematika</text>
+    <!-- caption -->
+    <text x="20" y="295" font-size="24" fill="#5B6B7D">input() selalu mengembalikan string — konversi dulu dengan int() sebelum dihitung!</text>
+  </svg>
+  <aside class="notes">⏱ ±2 menit. Bacakan alur dari kiri ke kanan. Pola hafalan: int(input("petunjuk: ")). Float juga bisa: float(input()).</aside>
+</section>
+
+<!-- ═══════════ 13 · RINGKASAN ═══════════ -->
+<section>
+  <div class="kicker">Penutup</div>
+  <h2>Ringkasan Bagian 2</h2>
+  <div class="cards">
+    <div class="card"><h3>Variabel</h3><p>nama yang menunjuk nilai di memori</p></div>
+    <div class="card y"><h3>Aturan penamaan</h3><p>huruf/angka/_ · tanpa angka depan · tanpa spasi · bukan kata kunci</p></div>
+    <div class="card y"><h3>Case-sensitive</h3><p><code class="mono">Nama</code> ≠ <code class="mono">nama</code></p></div>
+    <div class="card"><h3>4 tipe dasar</h3><p><code class="mono">int · float · str · bool</code> — cek dengan <code class="mono">type()</code></p></div>
+    <div class="card"><h3>Konversi</h3><p><code class="mono">int() float() str() bool()</code></p></div>
+    <div class="card y"><h3>Pola wajib hafal</h3><p><code class="mono">int(input("..."))</code> untuk angka</p></div>
+  </div>
+  <aside class="notes">⏱ ±1 menit. Kuis kilat: "type(4.0)?" → float. "type('4')?" → str. "bolehkah 4siswa?" → tidak.</aside>
+</section>
+
+<!-- ═══════════ 14 · LATIHAN ═══════════ -->
+<section>
+  <div class="kicker">Tugas</div>
+  <h2>Latihan mandiri</h2>
+  <div class="cards" style="grid-template-columns:1fr;">
+    <div class="card" style="display:flex;gap:18px;align-items:center;">
+      <span style="width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none;">1</span>
+      <span><b>Program sambutan</b> — minta <i>nama</i> (str) dan <i>usia</i> (int), tampilkan pesan berisi keduanya.</span>
+    </div>
+    <div class="card y" style="display:flex;gap:18px;align-items:center;">
+      <span style="width:54px;height:54px;border-radius:50%;background:var(--accent2);color:#243447;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none;">2</span>
+      <span><b>Kalkulator mini</b> — dua angka via <code class="mono">int(input())</code>, tampilkan hasil <code class="mono">+ − × ÷</code>.</span>
+    </div>
+    <div class="card" style="display:flex;gap:18px;align-items:center;">
+      <span style="width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none;">3</span>
+      <span><b>Detektif tipe</b> — buat variabel berisi int, float, str, bool lalu cetak <code class="mono">type()</code> masing-masing sebelum &amp; sesudah dikonversi.</span>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="ico">🏁</span>
+    <span>Simpan sebagai <code class="mono">latihan4.py</code>, <code class="mono">latihan5.py</code>, <code class="mono">latihan6.py</code></span>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Latihan 3 menggabungkan type() + casting — bagus untuk memantapkan konsep sesi ini.</aside>
+</section>
+
+<!-- ═══════════ 15 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 5 selesai 🎉</div>
+  <h1 style="font-size:84px;">Terima kasih! 🙌</h1>
+  <p class="sub">Ada pertanyaan? Mari diskusikan.</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;">
+    <span class="chip">Selanjutnya →</span>
+    <span class="chip y">Operator &amp; ekspresi</span>
+    <span class="chip">Percabangan if/else</span>
+    <span class="chip y">Perulangan</span>
+    <span class="chip">Fungsi</span>
+  </div>
+  <p class="credit">Bab 5 · Dasar Pemrograman Python — Buku Pegangan Python</p>
+  <aside class="notes">⏱ ±1 menit. Tutup dengan roadmap: fondasi Bab 5 dipakai di semua bab berikutnya. Kumpulkan latihan pertemuan depan.</aside>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>

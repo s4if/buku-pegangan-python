@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bab 8: Struktur Kontrol (2) Perulangan</title>
+<!--
+  Presentasi 6 — Bab 8 "Struktur Kontrol pada Python" · Bagian 2/2: Perulangan
+  Durasi: ±30 menit | Layout: 1280x720 (720p)
+  Palet : ivory + cokelat (aksen utama) + maroon (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#3A2620;
+    --ink-soft:#7A6A5E;
+    --accent:#795548;        /* cokelat */
+    --accent-dark:#5D4037;
+    --accent-tint:#F0E6DE;
+    --accent2:#800000;       /* maroon */
+    --accent2-dark:#560000;
+    --accent2-tint:#F7E3E3;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#2B1710;
+    --terminal-ink:#FFD9AE;
+    --ok:#2E7D32;
+    --err:#C62828;
+    --line:rgba(58,38,32,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    background:
+      radial-gradient(1100px 700px at 88% -8%, var(--accent-tint) 0, rgba(240,230,222,0) 60%),
+      radial-gradient(1000px 650px at -8% 108%, var(--accent2-tint) 0, rgba(247,227,227,0) 55%),
+      var(--bg);
+  }
+  .reveal{
+    font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;
+    font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;
+  }
+  .reveal .slides{ text-align:left; }
+  .reveal .slides section{
+    height:100%;width:100%;box-sizing:border-box;
+    padding:44px 64px 34px;display:flex;flex-direction:column;
+  }
+  .slide-center{align-items:center;justify-content:center;text-align:center;}
+
+  /* ---- Tipografi ---- */
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}
+  .reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}
+  .reveal h2::after{
+    content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);
+  }
+  .reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}
+  .reveal p{margin:12px 0 0;line-height:1.45;}
+  .kicker{
+    font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:4px;
+  }
+  .sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+
+  /* ---- Daftar ---- */
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}
+  .reveal li{margin:13px 0;line-height:1.4;}
+  .reveal ul li::marker{color:var(--accent);font-size:1.15em;}
+  .reveal ol li::marker{color:var(--accent);font-weight:700;}
+
+  /* ---- Kode ---- */
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}
+  .reveal pre code{
+    display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;
+    font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;
+    padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;
+    background:var(--code-bg);color:var(--ink);
+    border:2px solid var(--line);border-left:10px solid var(--accent);
+  }
+  .hljs{background:var(--code-bg);color:var(--ink);}
+  .hljs-keyword{color:var(--accent-dark);font-weight:600;}
+  .hljs-literal{color:var(--accent-dark);font-weight:600;}
+  .hljs-built_in{color:var(--accent2-dark);font-weight:600;}
+  .hljs-string{color:#A66B00;}
+  .hljs-number{color:#6D4C41;}
+  .hljs-comment{color:#A1887F;font-style:italic;}
+  .hljs-params,.hljs-title{color:var(--ink);}
+
+  /* ---- Terminal / output ---- */
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}
+  .terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}
+  .dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}
+  .terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}
+  .terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}
+  .terminal .in{color:#FFFFFF;font-weight:600;}
+
+  /* ---- Tata letak ---- */
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}
+  .col{flex:1;min-width:0;}
+  .col-narrow{flex:0.85;}
+
+  /* ---- Kartu ---- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}
+  .card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}
+  .card.o{border-top-color:var(--accent2);}
+  .card h3{margin:0 0 6px;}
+  .card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}
+  .card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}
+
+  .ok{color:var(--ok);font-weight:600;}
+  .err{color:var(--err);font-weight:600;text-decoration:line-through;}
+
+  /* ---- Callout ---- */
+  .callout{
+    display:flex;gap:16px;align-items:flex-start;margin-top:16px;
+    background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;
+    padding:14px 20px;font-size:27px;line-height:1.4;
+  }
+  .callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}
+  .callout .ico{font-size:32px;line-height:1.15;}
+
+  /* ---- Chip ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
+  .chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}
+  .chip.o{border-color:var(--accent2);}
+
+  /* ---- Agenda ---- */
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+  .agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}
+  .agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .agenda .item:nth-child(even) .num{background:var(--accent2);color:#fff;}
+  .agenda .t{font-size:26px;font-weight:700;line-height:1.2;}
+  .agenda .s{font-size:20px;color:var(--ink-soft);}
+
+  /* ---- Tabel referensi ---- */
+  .reveal table.truth{border-collapse:collapse;margin:14px auto 0;font-size:27px;}
+  .reveal table.truth th{padding:9px 26px;font-weight:700;color:#fff;}
+  .reveal table.truth th.r{background:var(--accent);}
+  .reveal table.truth th.o{background:var(--accent2);}
+  .reveal table.truth td{padding:8px 26px;border-bottom:2px solid var(--line);text-align:center;font-family:'Fira Code',monospace;}
+  .reveal table.truth tr:last-child td{border-bottom:none;}
+  .tv{color:var(--ok);font-weight:700;}
+  .fv{color:var(--err);font-weight:700;}
+
+  /* ---- Slide judul ---- */
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}
+  .credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}
+
+  /* ---- Transformasi before → after ---- */
+  .xform{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;}
+  .xform .box{
+    font-family:'Fira Code',monospace;font-size:34px;font-weight:600;
+    background:#FFFDF6;border:3px solid var(--line);border-radius:14px;padding:16px 30px;
+  }
+  .xform .box.hot{border-color:var(--accent);background:var(--accent-tint);}
+  .xform .arr{font-size:44px;font-weight:700;color:var(--accent2);}
+
+  /* ---- Kontrol reveal ---- */
+  .reveal .controls{color:var(--accent);}
+  .reveal .progress{color:var(--accent);height:9px;}
+  .reveal .slide-number{
+    font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;
+    background:rgba(58,38,32,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;
+  }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 8 · Bagian 2/2</div>
+  <h1>Struktur Kontrol pada Python</h1>
+  <p class="sub">Bagian 2 · Perulangan — program yang bekerja berulang-ulang</p>
+  <div class="terminal title-terminal">
+    <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">python</span></div>
+    <pre>&gt;&gt;&gt; for i in range(3):
+...     print("Halo!")
+Halo!
+Halo!
+Halo!</pre>
+  </div>
+  <div class="chips" style="justify-content:center;">
+    <span class="chip">while · for</span>
+    <span class="chip o">range()</span>
+    <span class="chip">Nested Loop</span>
+    <span class="chip o">break &amp; continue</span>
+  </div>
+  <p class="credit">Durasi ±30 menit · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Teaser slide judul: satu baris print, tiga kali muncul — tanpa copy-paste. Jembatan dari bagian 1: kemarin program bisa MEMILIH jalur; hari ini program bisa MENGULANG pekerjaan. Tanya: "kalau diminta cetak Halo 1000 kali, mau ketik manual?"</aside>
+</section>
+
+<!-- ═══════════ 2 · AGENDA ═══════════ -->
+<section>
+  <div class="kicker">Peta sesi</div>
+  <h2>Empat hal yang kita pelajari</h2>
+  <div class="agenda">
+    <div class="item"><span class="num">1</span><span><span class="t">Perulangan <code class="mono">while</code></span><br><span class="s">ulangi selama kondisi True — plus bahaya infinite loop</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Perulangan <code class="mono">for</code> &amp; <code class="mono">range()</code></span><br><span class="s">iterasi sequence &amp; menghasilkan deret angka</span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t">Nested Loop</span><br><span class="s">perulangan bersarang untuk tabel &amp; pola segitiga</span></span></div>
+    <div class="item"><span class="num">4</span><span><span class="t"><code class="mono">break</code>·<code class="mono">continue</code> + Studi Kasus</span><br><span class="s">kontrol alur loop &amp; menu CLI interaktif</span></span></div>
+  </div>
+  <div class="callout">
+    <span class="ico">🔗</span>
+    <span>Bagian 1: program memilih jalur. Bagian 2: program <b>mengulang</b> — gabungan keduanya = fondasi semua program nyata.</span>
+  </div>
+  <aside class="notes">⏱ ±1 menit. Bacakan agenda cepat. Benang merah sesi: while = "SELAMA", for = "UNTUK SETIAP". Semua contoh tetap memakai percabangan bagian 1 di dalamnya.</aside>
+</section>
+
+<!-- ═══════════ 3 · WHILE ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · perulangan while</div>
+  <h2>Perulangan <code class="mono">while</code>: selama kondisi terpenuhi</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">i = 1        # variabel kontrol
+while i &lt; 10:
+    print(i)
+    i += 1   # naikkan i</code></pre>
+      <div class="callout fragment fade-up">
+        <span class="ico">💡</span>
+        <span><code class="mono">i += 1</code> kependekan dari <code class="mono">i = i + 1</code>. Dipakai saat <b>jumlah iterasi belum pasti</b>.</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>1
+2
+3
+4
+5
+6
+7
+8
+9</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Analogi: menunggu air mendidih — "SELAMA belum 100°C, terus panaskan". Bedah tiga syarat loop sehat: inisialisasi (i=1), kondisi cek (i&lt;10), increment (i+=1). Trace manual di papan: i=1,2,…9 lalu i=10 kondisi False berhenti. Kenapa output berhenti di 9? Kuis!</aside>
+</section>
+
+<!-- ═══════════ 4 · INFINITE LOOP ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · peringatan</div>
+  <h2>Bahaya: <em>infinite loop</em> 🕳️</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python"># HATI-HATI: jangan dijalankan!
+# (terjadi infinite loop)
+i = 1
+while i &lt; 10:
+    print(i)
+    # lupa menambah nilai i,
+    # sehingga i selalu &lt; 10</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <ul>
+        <li class="fragment fade-up">Kondisi <b>selalu True</b> dan tak pernah jadi False</li>
+        <li class="fragment fade-up">Program "hang" — mencetak <code class="mono">1</code> tanpa akhir</li>
+        <li class="fragment fade-up">Hentikan paksa: <b>Ctrl + C</b> di terminal</li>
+      </ul>
+      <div class="callout warn fragment fade-up" style="margin-top:14px;">
+        <span class="ico">⚠️</span>
+        <span>Selalu pastikan ada yang membuat kondisi <b>berubah menuju False</b></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. JANGAN demo live ini di proyektor kecuali sudah siap Ctrl+C. Tanya kelas: baris mana yang hilang dibanding slide sebelumnya? (i += 1). Analogi: laci berisi barang terus ditanya "apakah masih ada?" tanpa pernah diambil — jawabannya selalu ya, bertanya tanpa henti.</aside>
+</section>
+
+<!-- ═══════════ 5 · FOR DASAR ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · perulangan for</div>
+  <h2>Perulangan <code class="mono">for</code>: untuk setiap item</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">arr = [1, 9, 4, 5]
+for i in arr:
+    print(i)</code></pre>
+      <ul>
+        <li class="fragment fade-up"><code class="mono">for</code> mengiterasi <b>sequence</b>: list, tuple, string…</li>
+        <li class="fragment fade-up">Dipakai saat jumlah iterasi <b>sudah diketahui</b></li>
+        <li class="fragment fade-up">Variabel <code class="mono">i</code> berganti nilai tiap putaran</li>
+      </ul>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>1
+9
+4
+5</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:14px;">
+        <span class="ico">🔑</span>
+        <span><code class="mono">while</code>: selama kondisi · <code class="mono">for</code>: sepanjang isi sequence</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Baca for sebagai kalimat: "untuk setiap i dalam arr, cetak i". Demo live: tambah angka di list, jumlah output ikut bertambah — tidak perlu ubah struktur loop. Bandingkan dengan while versi sama (butuh indeks &amp; increment manual).</aside>
+</section>
+
+<!-- ═══════════ 6 · RANGE() ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · deret angka</div>
+  <h2>Fungsi <code class="mono">range()</code>: tiga bentuk</h2>
+  <table class="truth" style="margin-top:22px;">
+    <tr><th class="r">Bentuk</th><th class="o">Arti</th><th class="r">Contoh</th><th class="o">Hasil</th></tr>
+    <tr><td>range(stop)</td><td>0 s.d. stop−1</td><td>range(5)</td><td>0 1 2 3 4</td></tr>
+    <tr><td>range(start, stop)</td><td>start s.d. stop−1</td><td>range(1, 6)</td><td>1 2 3 4 5</td></tr>
+    <tr><td>range(start, stop, step)</td><td>naik <b>+step</b> tiap langkah</td><td>range(1, 21, 4)</td><td>1 5 9 13 17</td></tr>
+    <tr><td>step negatif</td><td>hitung <b>mundur</b></td><td>range(10, 0, -1)</td><td>10 9 … 1</td></tr>
+  </table>
+  <div class="callout fragment fade-up">
+    <span class="ico">🔑</span>
+    <span><b><code class="mono">stop</code> tidak ikut!</b> Aturan yang sama dengan slicing Bab 7 — <code class="mono">range(5)</code> berhenti di 4, bukan 5</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Kuis cepat per baris: tebak hasil range(3, 8)? range(0, 10, 2)? range(5, 0, -1)? Tegaskan kesamaan aturan "batas atas tidak ikut" dengan slicing — siswa yang paham slicing akan cepat nangkap ini.</aside>
+</section>
+
+<!-- ═══════════ 7 · COUNTDOWN TIMER ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · contoh praktis</div>
+  <h2>Countdown timer: <code class="mono">for</code> + modul <code class="mono">time</code></h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">from time import sleep
+
+print("Countdown dimulai!")
+for i in range(10, 0, -1):
+    print(i)
+    sleep(1)  # jeda 1 detik
+
+print('Selamat Milad SMK!')</code></pre>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Countdown dimulai!
+10
+9
+8
+...
+1
+Selamat Milad SMK!</pre>
+      </div>
+    </div>
+  </div>
+  <div class="callout fragment fade-up">
+    <span class="ico">⚡</span>
+    <span>Step negatif <code class="mono">-1</code> membuat hitungan mundur; <code class="mono">sleep(1)</code> memberi jeda antar angka — wajib dicoba live!</span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Ini momen "wow": jalankan live, kelas ikut menghitung mundur bersama. Program mencetak 10→1 masing-masing berselang 1 detik lalu pesan penutup. Tanya: bagaimana ubah jadi countdown 1 menit? (range(60, 0, -1)). Import modul akan dibahas tuntas di bab lain — hari ini cukup tahu fungsinya.</aside>
+</section>
+
+<!-- ═══════════ 8 · NESTED LOOP ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · nested loop</div>
+  <h2>Perulangan bersarang</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">for i in range(5):
+    for j in range(1, 6):
+        print(j, end=" ")
+    print()</code></pre>
+      <ul>
+        <li class="fragment fade-up">Loop luar (<code class="mono">i</code>): berputar <b>5 kali</b></li>
+        <li class="fragment fade-up">Loop dalam (<code class="mono">j</code>): berputar <b>5 kali setiap</b> giliran loop luar</li>
+        <li class="fragment fade-up"><code class="mono">end=" "</code> agar tetap satu baris; <code class="mono">print()</code> kosong pindah baris</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5
+1 2 3 4 5</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:14px;">
+        <span class="ico">🧠</span>
+        <span>Analogi jam: jarum <b>menit</b> (dalam) harus berputar penuh dulu, baru jarum <b>jam</b> (luar) maju satu</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Trace pelan: giliran i=0, j menyapu 1..5 lalu print() turun baris; ulangi untuk i=1 dst. Total print(j) = 25 kali! Konsep ini bekal pengolahan data multidimensi (tabel, matriks) di bab-bab lanjutan.</aside>
+</section>
+
+<!-- ═══════════ 9 · POLA NESTED LOOP ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · membuat pola</div>
+  <h2>Membuat pola dengan nested loop</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Segitiga siku-siku</h3>
+      <pre><code class="language-python">tinggi = 5
+for i in range(1, tinggi + 1):
+    for j in range(1, i + 1):
+        print("*", end=" ")
+    print()</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>*
+* *
+* * *
+* * * *
+* * * * *</pre>
+      </div>
+    </div>
+    <div class="col">
+      <h3>Pola angka</h3>
+      <pre><code class="language-python">for i in range(1, 6):
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    print()</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Kuncinya di batas loop dalam: range(1, i+1) — panjang baris MENGIKUTI nomor baris. Baris ke-i berisi i buah bintang/angka. Tantangan kilat: bagaimana membuat segitiga terbalik? (range(i, 6)) — serahkan sebagai eksperimen mandiri.</aside>
+</section>
+
+<!-- ═══════════ 10 · KOMBINASI PERCABANGAN + PERULANGAN ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · kombinasi</div>
+  <h2>Percabangan <em>di dalam</em> perulangan</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">for i in range(1, 5):
+    if i % 2 == 0:
+        print(i, "bilangan genap")
+    else:
+        print(i, "bilangan ganjil")</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>1 bilangan ganjil
+2 bilangan genap
+3 bilangan ganjil
+4 bilangan genap</pre>
+      </div>
+    </div>
+    <div class="col">
+      <pre><code class="language-python"># Mencari bilangan prima antara 1-20
+print("Bilangan prima antara 1-20:")
+for num in range(1, 21):
+    if num &gt; 1:
+        is_prime = True
+        for i in range(2, num):
+            if num % i == 0:
+                is_prime = False
+                break
+        if is_prime:
+            print(num, end=" ")</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Bilangan prima antara 1-20:
+2 3 5 7 11 13 17 19</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Pola paling umum di dunia nyata: loop membungkus if. Kiri: cek genap/ganjil dengan % (Bab 6). Kanan: program "sungguhan" — loop dalam menguji pembagi; jika habis dibagi, bukan prima. Jelaskan is_prime sebagai "bendera" status. Break baru dibahas 2 slide lagi — sebut sekilas saja dulu.</aside>
+</section>
+
+<!-- ═══════════ 11 · BREAK ═══════════ -->
+<section>
+  <div class="kicker">Topik 4 · kontrol alur</div>
+  <h2><code class="mono">break</code>: keluar paksa</h2>
+  <div class="callout">
+    <span class="ico">🔑</span>
+    <span><code class="mono">break</code> = <b>hentikan</b> perulangan, langsung lompat ke baris setelah blok loop</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">while True:
+    password = input("Password: ")
+    if password == "python123":
+        print("Benar! Akses diberikan.")
+        break
+    else:
+        print("Salah. Coba lagi.")</code></pre>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Password: <span class="in">abc</span>
+Salah. Coba lagi.
+Password: <span class="in">123</span>
+Salah. Coba lagi.
+Password: <span class="in">python123</span>
+Benar! Akses diberikan.</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. while True terlihat menakutkan (ingat infinite loop?) tapi aman KARENA ada break sebagai pintu keluar. Demo live minta beberapa siswa menebak password. Pola "loop sampai user benar" dipakai di mana-mana: login, menu, validasi input.</aside>
+</section>
+
+<!-- ═══════════ 12 · CONTINUE ═══════════ -->
+<section>
+  <div class="kicker">Topik 4 · kontrol alur</div>
+  <h2><code class="mono">continue</code>: lewati iterasi ini</h2>
+  <div class="callout">
+    <span class="ico">🔑</span>
+    <span><code class="mono">continue</code> = <b>lompati sisa iterasi saat ini</b>, langsung lanjut ke iterasi berikutnya</span>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">for i in range(5):
+    if i == 3:
+        continue  # Lewati angka 3
+    print(i, end=" ")</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>0 1 2 4</pre>
+      </div>
+    </div>
+    <div class="col">
+      <pre><code class="language-python"># Cetak bilangan ganjil antara 1-10
+print("Bilangan ganjil antara 1-10:")
+for num in range(1, 11):
+    if num % 2 == 0:  # genap: lewati
+        continue
+    print(num, end=" ")</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Bilangan ganjil antara 1-10:
+1 3 5 7 9</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Kontraskan pasangan ini: break = keluar gedung; continue = skip satu antrian tapi tetap di gedung. Kuis: di contoh kiri kenapa 4 tetap tercetak? (continue hanya melompati putaran i=3). Contoh kanan: filter genap → tersisa ganjil.</aside>
+</section>
+
+<!-- ═══════════ 13 · STUDI KASUS MENU CLI ═══════════ -->
+<section>
+  <div class="kicker">Topik 5 · studi kasus</div>
+  <h2>Menu CLI interaktif: <code class="mono">while True</code> + <code class="mono">break</code></h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">while True:
+    print("\n=== MENU UTAMA ===")
+    print("1. Lihat daftar tugas")
+    print("2. Tambah tugas baru")
+    print("3. Hapus tugas")
+    print("4. Keluar")
+
+    pilihan = input("Pilih menu (1-4): ")</code></pre>
+      <div class="callout fragment fade-up">
+        <span class="ico">💡</span>
+        <span>Loop tak berujung itu <b>disengaja</b>: menu selalu tampil kembali — pintu keluarnya <code class="mono">break</code> di pilihan 4</span>
+      </div>
+    </div>
+    <div class="col">
+      <p class="fragment fade-up" style="margin:0;font-size:21px;color:var(--ink-soft);font-weight:700;">↓ lanjutan kode</p>
+      <pre><code class="language-python">if pilihan == "1":
+    print("&gt;&gt; Tampilkan daftar tugas...")
+elif pilihan == "2":
+    tugas = input("&gt;&gt; Tugas baru: ")
+    print(f"&gt;&gt; '{tugas}' ditambahkan!")
+elif pilihan == "3":
+    print("&gt;&gt; Menghapus tugas...")
+elif pilihan == "4":
+    print("&gt;&gt; Selesai. Sampai jumpa!")
+    break
+else:
+    print("&gt;&gt; Pilihan tidak valid.")</code></pre>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. DEMO LIVE WAJIB — jalankan programnya dan mainkan menu bersama kelas: pilih 2, tambah tugas "Belajar Python", lalu pilih 4 untuk keluar. (Versi buku memakai pesan lebih panjang — disingkat di slide agar muat.) Sorot: f-string dari Bab 7, else sebagai penolak pilihan aneh, dan pola while True+break yang akan terus dipakai di bab-bab berikutnya (tools CLI, ATM).</aside>
+</section>
+
+<!-- ═══════════ 14 · RINGKASAN ═══════════ -->
+<section>
+  <div class="kicker">Penutup bab</div>
+  <h2>Ringkasan Bab 8</h2>
+  <div class="cards">
+    <div class="card"><h3>Percabangan</h3><p><code class="mono">if / elif / else</code> — program mengambil keputusan berdasarkan kondisi</p></div>
+    <div class="card o"><h3><code class="mono">while</code> &amp; <code class="mono">for</code></h3><p>Selama kondisi True · untuk setiap item — eksekusi berulang yang efisien</p></div>
+    <div class="card o"><h3><code class="mono">range()</code> &amp; Nested Loop</h3><p>Deret start/stop/step; loop dalam loop untuk pola &amp; data multidimensi</p></div>
+    <div class="card"><h3><code class="mono">break</code> &amp; <code class="mono">continue</code></h3><p>Keluar paksa dari loop · lewati satu iterasi — kontrol alur di dalam loop</p></div>
+  </div>
+  <div class="callout">
+    <span class="ico">🧭</span>
+    <span>Jebakan klasik: lupa increment variabel kontrol → <b>infinite loop</b> · <code class="mono">stop</code> pada <code class="mono">range()</code> tidak ikut · <code class="mono">break</code> hanya keluar dari <b>satu</b> loop terdalam</span>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Kuis kilat penutup: (1) hasil range(2, 7)? (2–6). (2) beda break vs continue? (3) kapan while lebih cocok daripada for? (jumlah iterasi tak pasti, mis. minta password sampai benar). Struktur kontrol = tulang punggung semua program — kuasai sebelum masuk fungsi.</aside>
+</section>
+
+<!-- ═══════════ 15 · LATIHAN ═══════════ -->
+<section>
+  <div class="kicker">Tugas</div>
+  <h2>Latihan mandiri</h2>
+  <div class="cards" style="grid-template-columns:1fr;gap:14px;margin-top:14px;">
+    <div class="card" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">1</span>
+      <span><b>Papan catur 8×8</b> — cetak pola simbol <code class="mono">"O"</code> dan <code class="mono">"X"</code> berselang-seling</span>
+    </div>
+    <div class="card o" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">2</span>
+      <span><b>Cek bilangan prima</b> — input sebuah angka, laporkan prima atau bukan (<code class="mono">%</code> + <code class="mono">break</code>)</span>
+    </div>
+    <div class="card" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">3</span>
+      <span><b>Mesin ATM</b> — simulasi menu: cek saldo, tarik tunai, setor tunai (pola <code class="mono">while True</code> + <code class="mono">break</code>)</span>
+    </div>
+    <div class="card o" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">4</span>
+      <span><b>Segitiga Pascal</b> — hasilkan segitiga Pascal dengan tinggi tertentu (nested loop)</span>
+    </div>
+    <div class="card" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">5</span>
+      <span><b>Game tebak angka</b> — komputer memilih angka acak 1–9; pemain menebak, hanya punya <b>3 kesempatan</b></span>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:14px;">
+    <span class="ico">🏁</span>
+    <span>Pola umum semua soal: <b>perulangan membungkus percabangan</b> — variabel kontrol, kondisi, dan <code class="mono">break</code> bekerja sama</span>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Soal 1: gunakan nested loop + % untuk ganti O/X. Soal 2: daur ulang kode prima di slide 10. Soal 3: salin pola menu CLI slide 13. Soal 5 butuh sedikit riset (acak angka) — arahkan ke modul random sebagai tantangan mandiri. Kumpulkan pertemuan depan.</aside>
+</section>
+
+<!-- ═══════════ 16 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 8 selesai 🎉</div>
+  <h1 style="font-size:84px;">Terima kasih! 🙌</h1>
+  <p class="sub">Program kini bisa <b>memilih</b> DAN <b>mengulang</b> — dasar dari semua logika pemrograman.</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;">
+    <span class="chip">Selanjutnya →</span>
+    <span class="chip o">Bab 9: Fungsi pada Python</span>
+    <span class="chip">kode rapi &amp; reusable</span>
+  </div>
+  <p class="credit">Bab 8 · Struktur Kontrol pada Python — Buku Pegangan Python</p>
+  <aside class="notes">⏱ ±1 menit. Roadmap: struktur kontrol membuat logika, tapi semua masih ditulis berulang-ulang. Bab 9 (fungsi) mengajari membungkus logika jadi blok yang bisa dipakai berkali-kali — termasuk menu CLI hari ini yang nanti jadi fungsi. Ingatkan latihan 1–5 dikumpulkan.</aside>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>

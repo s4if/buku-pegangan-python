@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bab 8: Struktur Kontrol (1) Percabangan</title>
+<!--
+  Presentasi 5 — Bab 8 "Struktur Kontrol pada Python" · Bagian 1/2: Percabangan
+  Durasi: ±30 menit | Layout: 1280x720 (720p)
+  Palet : ivory + cokelat (aksen utama) + maroon (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#3A2620;
+    --ink-soft:#7A6A5E;
+    --accent:#795548;        /* cokelat */
+    --accent-dark:#5D4037;
+    --accent-tint:#F0E6DE;
+    --accent2:#800000;       /* maroon */
+    --accent2-dark:#560000;
+    --accent2-tint:#F7E3E3;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#2B1710;
+    --terminal-ink:#FFD9AE;
+    --ok:#2E7D32;
+    --err:#C62828;
+    --line:rgba(58,38,32,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    background:
+      radial-gradient(1100px 700px at 88% -8%, var(--accent-tint) 0, rgba(240,230,222,0) 60%),
+      radial-gradient(1000px 650px at -8% 108%, var(--accent2-tint) 0, rgba(247,227,227,0) 55%),
+      var(--bg);
+  }
+  .reveal{
+    font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;
+    font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;
+  }
+  .reveal .slides{ text-align:left; }
+  .reveal .slides section{
+    height:100%;width:100%;box-sizing:border-box;
+    padding:44px 64px 34px;display:flex;flex-direction:column;
+  }
+  .slide-center{align-items:center;justify-content:center;text-align:center;}
+
+  /* ---- Tipografi ---- */
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}
+  .reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}
+  .reveal h2::after{
+    content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);
+  }
+  .reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}
+  .reveal p{margin:12px 0 0;line-height:1.45;}
+  .kicker{
+    font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:4px;
+  }
+  .sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+
+  /* ---- Daftar ---- */
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}
+  .reveal li{margin:13px 0;line-height:1.4;}
+  .reveal ul li::marker{color:var(--accent);font-size:1.15em;}
+  .reveal ol li::marker{color:var(--accent);font-weight:700;}
+
+  /* ---- Kode ---- */
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}
+  .reveal pre code{
+    display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;
+    font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;
+    padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;
+    background:var(--code-bg);color:var(--ink);
+    border:2px solid var(--line);border-left:10px solid var(--accent);
+  }
+  .hljs{background:var(--code-bg);color:var(--ink);}
+  .hljs-keyword{color:var(--accent-dark);font-weight:600;}
+  .hljs-literal{color:var(--accent-dark);font-weight:600;}
+  .hljs-built_in{color:var(--accent2-dark);font-weight:600;}
+  .hljs-string{color:#A66B00;}
+  .hljs-number{color:#6D4C41;}
+  .hljs-comment{color:#A1887F;font-style:italic;}
+  .hljs-params,.hljs-title{color:var(--ink);}
+
+  /* ---- Terminal / output ---- */
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}
+  .terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}
+  .dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}
+  .terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}
+  .terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}
+  .terminal .in{color:#FFFFFF;font-weight:600;}
+
+  /* ---- Tata letak ---- */
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}
+  .col{flex:1;min-width:0;}
+  .col-narrow{flex:0.85;}
+
+  /* ---- Kartu ---- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}
+  .card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}
+  .card.o{border-top-color:var(--accent2);}
+  .card h3{margin:0 0 6px;}
+  .card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}
+  .card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}
+
+  .ok{color:var(--ok);font-weight:600;}
+  .err{color:var(--err);font-weight:600;text-decoration:line-through;}
+
+  /* ---- Callout ---- */
+  .callout{
+    display:flex;gap:16px;align-items:flex-start;margin-top:16px;
+    background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;
+    padding:14px 20px;font-size:27px;line-height:1.4;
+  }
+  .callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}
+  .callout .ico{font-size:32px;line-height:1.15;}
+
+  /* ---- Chip ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
+  .chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}
+  .chip.o{border-color:var(--accent2);}
+
+  /* ---- Agenda ---- */
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+  .agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}
+  .agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .agenda .item:nth-child(even) .num{background:var(--accent2);color:#fff;}
+  .agenda .t{font-size:26px;font-weight:700;line-height:1.2;}
+  .agenda .s{font-size:20px;color:var(--ink-soft);}
+
+  /* ---- Tabel referensi ---- */
+  .reveal table.truth{border-collapse:collapse;margin:14px auto 0;font-size:27px;}
+  .reveal table.truth th{padding:9px 26px;font-weight:700;color:#fff;}
+  .reveal table.truth th.r{background:var(--accent);}
+  .reveal table.truth th.o{background:var(--accent2);}
+  .reveal table.truth td{padding:8px 26px;border-bottom:2px solid var(--line);text-align:center;font-family:'Fira Code',monospace;}
+  .reveal table.truth tr:last-child td{border-bottom:none;}
+  .tv{color:var(--ok);font-weight:700;}
+  .fv{color:var(--err);font-weight:700;}
+
+  /* ---- Slide judul ---- */
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}
+  .credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}
+
+  /* ---- Transformasi before → after ---- */
+  .xform{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;}
+  .xform .box{
+    font-family:'Fira Code',monospace;font-size:34px;font-weight:600;
+    background:#FFFDF6;border:3px solid var(--line);border-radius:14px;padding:16px 30px;
+  }
+  .xform .box.hot{border-color:var(--accent);background:var(--accent-tint);}
+  .xform .arr{font-size:44px;font-weight:700;color:var(--accent2);}
+
+  /* ---- Kontrol reveal ---- */
+  .reveal .controls{color:var(--accent);}
+  .reveal .progress{color:var(--accent);height:9px;}
+  .reveal .slide-number{
+    font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;
+    background:rgba(58,38,32,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;
+  }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 8 · Bagian 1/2</div>
+  <h1>Struktur Kontrol pada Python</h1>
+  <p class="sub">Bagian 1 · Percabangan — program yang bisa mengambil keputusan</p>
+  <div class="terminal title-terminal">
+    <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">python</span></div>
+    <pre>&gt;&gt;&gt; cuaca = "hujan"
+&gt;&gt;&gt; if cuaca == "hujan":
+...     print("Bawa payung!")
+Bawa payung!</pre>
+  </div>
+  <div class="chips" style="justify-content:center;">
+    <span class="chip">Keputusan Program</span>
+    <span class="chip o">if · elif · else</span>
+    <span class="chip">Studi Kasus</span>
+  </div>
+  <p class="credit">Durasi ±30 menit · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Teaser slide judul: jalankan baris demi baris — "cuaca == 'hujan'" menghasilkan True (Bab 6), lalu if memakai True itu untuk mencetak pesan. Jembatan: bab-bab lalu program berjalan lurus dari atas ke bawah; hari ini program bisa MEMILIH jalan.</aside>
+</section>
+
+<!-- ═══════════ 2 · AGENDA ═══════════ -->
+<section>
+  <div class="kicker">Peta sesi</div>
+  <h2>Empat hal yang kita pelajari</h2>
+  <div class="agenda">
+    <div class="item"><span class="num">1</span><span><span class="t">Konsep Struktur Kontrol</span><br><span class="s">percabangan vs perulangan — dua cara mengatur alur</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Statement <code class="mono">if</code></span><br><span class="s">blok kode hanya berjalan jika kondisi <code class="mono">True</code></span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t"><code class="mono">if-else</code> &amp; <code class="mono">elif</code></span><br><span class="s">dua cabang, lalu banyak cabang keputusan</span></span></div>
+    <div class="item"><span class="num">4</span><span><span class="t">Studi Kasus</span><br><span class="s">bentuk air, konversi nilai huruf, gaji karyawan</span></span></div>
+  </div>
+  <div class="callout">
+    <span class="ico">🔗</span>
+    <span>Bab 6: perbandingan &amp; logika menghasilkan <b><code class="mono">True/False</code></b>. Hari ini nilai itulah yang menentukan arah jalan program.</span>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Bacakan agenda cepat. Benang merah: semua yang dipelajari di Bab 5–6 (variabel, input, operator perbandingan) langsung terpakai hari ini sebagai "kondisi". Sampaikan bahwa bagian 2 (perulangan) menyusul di pertemuan berikutnya.</aside>
+</section>
+
+<!-- ═══════════ 3 · KONSEP STRUKTUR KONTROL ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · konsep</div>
+  <h2>Apa itu struktur kontrol?</h2>
+  <p style="margin-top:10px;">Alat untuk <b>mengontrol alur eksekusi program</b> — tidak lagi lurus dari atas ke bawah. Python punya dua jenis utama:</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Percabangan</h3>
+      <p><code class="mono">if</code>, <code class="mono">elif</code>, <code class="mono">else</code> — program <b>memilih salah satu jalur</b> berdasarkan kondisi. <i>(Bahasan hari ini)</i></p>
+    </div>
+    <div class="card o">
+      <h3>Perulangan</h3>
+      <p><code class="mono">while</code>, <code class="mono">for</code> — program <b>mengulang tugas</b> berkali-kali tanpa copy-paste kode. <i>(Bagian 2)</i></p>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="ico">💡</span>
+    <span>Analogi sehari-hari: <b>jika hujan → bawa payung; jika tidak → tidak membawa</b>. Program mengambil keputusan dengan cara yang sama persis.</span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Tanya kelas: "pagi ini kalian sudah membuat berapa keputusan? bangun → kalau lapar makan…" Semua contoh mereka = struktur kontrol manusia. Tekankan kata kunci "JIKA" (percabangan) dan "SELAMA/Ulangi" (perulangan).</aside>
+</section>
+
+<!-- ═══════════ 4 · STATEMENT IF ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · percabangan dasar</div>
+  <h2>Statement <code class="mono">if</code></h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">if kondisi:
+    # kode yang dijalankan
+    # jika kondisi True</code></pre>
+    </div>
+    <div class="col">
+      <ul>
+        <li class="fragment fade-up"><code class="mono">kondisi</code> = ekspresi bernilai <b>boolean</b> (<code class="mono">True</code>/<code class="mono">False</code>)</li>
+        <li class="fragment fade-up"><span class="ok">True</span> → blok kode di dalam <code class="mono">if</code> dieksekusi</li>
+        <li class="fragment fade-up"><span class="err" style="text-decoration:none;">False</span> → blok dilewati, lanjut ke bawah</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn fragment fade-up">
+    <span class="ico">⚠️</span>
+    <span>Dua wajib <code class="mono">if</code>: titik dua <code class="mono">:</code> di akhir baris &amp; blok ditandai <b>indentasi</b> (4 spasi) — pelajaran Bab 5 terpakai lagi!</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Syntax generik dulu, belum contoh nyata. Kuis kilat: mana yang valid, `if a > 0` atau `if a > 0:`? Ingatkan hasil operator perbandingan Bab 6: 5 > 0 → True. Indentasi bukan gaya-gayaan — di Python ia penanda blok, seperti kurung kurawal {} di bahasa lain.</aside>
+</section>
+
+<!-- ═══════════ 5 · CONTOH IF ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · contoh</div>
+  <h2><code class="mono">if</code> dalam aksi</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">a = int(input('masukkan angka: '))
+if a &gt; 0:
+    print(a, 'adalah bilangan positif')</code></pre>
+      <ul>
+        <li class="fragment fade-up">Input dikonversi ke <code class="mono">int</code> dulu agar bisa dibandingkan</li>
+        <li class="fragment fade-up">Angka ≤ 0? Program <b>tidak melakukan apa-apa</b> — tidak ada cabang lain</li>
+      </ul>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>masukkan angka: <span class="in">5</span>
+5 adalah bilangan positif
+
+masukkan angka: <span class="in">-3</span>
+# Tidak ada output</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:14px;">
+        <span class="ico">💡</span>
+        <span>Tanpa <code class="mono">else</code>, kondisi gagal = diam saja</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Demo live kedua skenario (5 lalu -3). Minta siswa memprediksi output -3 SEBELUM dijalankan — banyak yang menduga ada pesan error; jelaskan "tidak melakukan apa-apa" itu perilaku normal if.</aside>
+</section>
+
+<!-- ═══════════ 6 · IF-ELSE ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · dua jalur</div>
+  <h2>Percabangan <code class="mono">if-else</code></h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">a = int(input('masukkan angka: '))
+if a &gt; 0:
+    print(a, 'adalah bilangan positif')
+else:
+    print(a, 'bukan bilangan positif')</code></pre>
+      <div class="callout fragment fade-up">
+        <span class="ico">🔑</span>
+        <span><code class="mono">else</code> menangkap <b>semua kasus</b> selain kondisi <code class="mono">if</code> — tepat satu blok pasti berjalan</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>masukkan angka: <span class="in">5</span>
+5 adalah bilangan positif
+
+masukkan angka: <span class="in">-3</span>
+-3 bukan bilangan positif
+
+masukkan angka: <span class="in">0</span>
+0 bukan bilangan positif</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Sorot kasus input 0: 0 > 0 bernilai False, jadi masuk else — "bukan bilangan positif" secara matematika memang benar! Kuis: bagaimana supaya 0 dapat perlakuan khusus? → jawabannya elif, materi slide berikutnya.</aside>
+</section>
+
+<!-- ═══════════ 7 · IF-ELIF-ELSE ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · banyak cabang</div>
+  <h2>Percabangan <code class="mono">if-elif-else</code></h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">a = int(input('masukkan angka: '))
+if a &gt; 0:
+    print(a, 'adalah bilangan positif')
+elif a &lt; 0:
+    print(a, 'adalah bilangan negatif')
+else:
+    print('bilangan nol, atau zero')</code></pre>
+    </div>
+    <div class="col">
+      <div class="terminal">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>masukkan angka: <span class="in">5</span>
+5 adalah bilangan positif
+
+masukkan angka: <span class="in">-3</span>
+-3 adalah bilangan negatif
+
+masukkan angka: <span class="in">0</span>
+bilangan nol, atau zero</pre>
+      </div>
+    </div>
+  </div>
+  <div class="callout fragment fade-up">
+    <span class="ico">🧠</span>
+    <span><code class="mono">elif</code> = "else if". Diperiksa <b>berurutan dari atas</b>; blok pertama yang <span class="ok">True</span> dijalankan, sisanya <b>dilewati</b>. Boleh tambah <code class="mono">elif</code> sebanyak perlu.</span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Demo tiga angka: 5, -3, 0. Tekankan urutan pemeriksaan atas→bawah dan "pertama True menang, sisanya kabur". Typo umum siswa: menulis `else if` ala JavaScript/C — di Python harus `elif`.</aside>
+</section>
+
+<!-- ═══════════ 8 · DIAGRAM ALUR ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · visualisasi</div>
+  <h2>Alur <code class="mono">if-elif-else</code>: satu jalur saja</h2>
+  <svg viewBox="0 0 920 430" style="display:block;width:100%;max-width:700px;margin:8px auto 0;">
+    <polygon points="185,35 280,88 185,141 90,88" fill="#F0E6DE" stroke="#795548" stroke-width="3"/>
+    <text x="185" y="97" text-anchor="middle" font-family="'Fira Code',monospace" font-size="25" font-weight="700" fill="#3A2620">a &gt; 0 ?</text>
+    <rect x="610" y="53" width="260" height="70" rx="14" fill="#F7E3E3" stroke="#800000" stroke-width="3"/>
+    <text x="740" y="97" text-anchor="middle" font-family="'Fira Code',monospace" font-size="23" fill="#3A2620">cetak "positif"</text>
+    <line x1="280" y1="88" x2="594" y2="88" stroke="#7A6A5E" stroke-width="3"/>
+    <polygon points="594,81 612,88 594,95" fill="#7A6A5E"/>
+    <text x="420" y="76" text-anchor="middle" font-size="24" font-weight="700" fill="#2E7D32" font-family="'Atkinson Hyperlegible',sans-serif">True</text>
+    <line x1="185" y1="141" x2="185" y2="183" stroke="#7A6A5E" stroke-width="3"/>
+    <polygon points="178,183 185,201 192,183" fill="#7A6A5E"/>
+    <text x="205" y="172" font-size="22" font-weight="700" fill="#7A6A5E" font-family="'Atkinson Hyperlegible',sans-serif">False</text>
+    <polygon points="185,203 280,256 185,309 90,256" fill="#F0E6DE" stroke="#795548" stroke-width="3"/>
+    <text x="185" y="265" text-anchor="middle" font-family="'Fira Code',monospace" font-size="25" font-weight="700" fill="#3A2620">a &lt; 0 ?</text>
+    <rect x="610" y="221" width="260" height="70" rx="14" fill="#F7E3E3" stroke="#800000" stroke-width="3"/>
+    <text x="740" y="265" text-anchor="middle" font-family="'Fira Code',monospace" font-size="23" fill="#3A2620">cetak "negatif"</text>
+    <line x1="280" y1="256" x2="594" y2="256" stroke="#7A6A5E" stroke-width="3"/>
+    <polygon points="594,249 612,256 594,263" fill="#7A6A5E"/>
+    <text x="420" y="244" text-anchor="middle" font-size="24" font-weight="700" fill="#2E7D32" font-family="'Atkinson Hyperlegible',sans-serif">True</text>
+    <line x1="185" y1="309" x2="185" y2="345" stroke="#7A6A5E" stroke-width="3"/>
+    <polygon points="178,345 185,363 192,345" fill="#7A6A5E"/>
+    <text x="205" y="340" font-size="22" font-weight="700" fill="#7A6A5E" font-family="'Atkinson Hyperlegible',sans-serif">False</text>
+    <rect x="50" y="352" width="270" height="64" rx="14" fill="#F7E3E3" stroke="#800000" stroke-width="3"/>
+    <text x="185" y="393" text-anchor="middle" font-family="'Fira Code',monospace" font-size="23" fill="#3A2620">cetak "nol"</text>
+  </svg>
+  <div class="callout fragment fade-up">
+    <span class="ico">🧭</span>
+    <span>Seperti peta jalan bercabang: Python menempuh <b>satu jalur saja</b> lalu keluar — tidak pernah menjalankan dua blok sekaligus</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Pakai diagram: tunjuk tiap belahan dan minta siswa "menjadi" datanya — "kalau a=-3 kamu lewat mana?" Latih dengan a=0 (dua kali False → jatuh ke nol). Ini bekal mental sebelum masuk studi kasus.</aside>
+</section>
+
+<!-- ═══════════ 9 · STUDI KASUS AIR ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · studi kasus 1</div>
+  <h2>Bentuk air berdasarkan suhu</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">suhu = float(input('Suhu air (C): '))
+
+if suhu &lt;= 0:
+    print(suhu, 'C: padat (es)')
+elif suhu &gt; 0 and suhu &lt; 100:
+    print(suhu, 'C: cair')
+else:
+    print(suhu, 'C: gas (uap)')</code></pre>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Suhu air (C): <span class="in">-5</span>
+-5.0 C: padat (es)
+
+Suhu air (C): <span class="in">25</span>
+25.0 C: cair</pre>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn fragment fade-up">
+    <span class="ico">🔍</span>
+    <span>Coba juga <code class="mono">105</code> → jatuh ke <code class="mono">else</code>: gas (uap). Operator <code class="mono">and</code> dari Bab 6 merangkai dua syarat sekaligus!</span>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Live coding bersama siswa: tanyakan dulu "air jadi apa di -5? 25? 105?" baru tulis kodenya. (Versi buku memakai prompt &amp; pesan lebih panjang — disingkat di slide agar muat.) Diskusi: bolehkah elif diganti `elif 0 &lt; suhu &lt; 100`? Catat bahwa float menampilkan -5 sebagai -5.0.</aside>
+</section>
+
+<!-- ═══════════ 10 · STUDI KASUS NILAI HURUF ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · studi kasus 2</div>
+  <h2>Konversi nilai angka ke huruf</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">nilai = float(input('Nilai angka: '))
+if nilai &gt;= 90:
+    grade = 'A'
+elif nilai &gt;= 80:
+    grade = 'B'
+elif nilai &gt;= 70:
+    grade = 'C'
+elif nilai &gt;= 60:
+    grade = 'D'
+else:
+    grade = 'E'
+
+print('Nilai huruf untuk', nilai, 'adalah', grade)</code></pre>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Nilai angka: <span class="in">85</span>
+Nilai huruf untuk 85.0 adalah B
+
+Nilai angka: <span class="in">72.5</span>
+Nilai huruf untuk 72.5 adalah C
+
+Nilai angka: <span class="in">55</span>
+Nilai huruf untuk 55.0 adalah E</pre>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn fragment fade-up">
+    <span class="ico">⚠️</span>
+    <span>Urutan batas harus <b>menurun</b> (90 → 80 → 70 → 60). Kalau <code class="mono">&gt;= 60</code> dicek duluan, nilai 85 langsung dapat D!</span>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Demo live "merusak" program: pindahkan cek &gt;= 60 ke atas, jalankan dengan 85 → D. Ini eksperimen aman yang membekas. Kuis balik: nilai minimal dapat A? (90) — dan 89.999? (B). Hubungkan ke rapor sekolah.</aside>
+</section>
+
+<!-- ═══════════ 11 · STUDI KASUS GAJI ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · studi kasus 3</div>
+  <h2>Perhitungan gaji karyawan</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">jam_kerja = int(input('Jam kerja: '))
+gaji_pokok = 1000000
+posisi = input('Posisi: ').lower()
+
+if posisi == 'karyawan':
+    gaji = gaji_pokok + jam_kerja * 10000
+    print(f'Gaji {posisi}: Rp. {gaji:,}')
+elif posisi == 'manajer':
+    gaji = gaji_pokok + jam_kerja * 15000
+    print(f'Gaji {posisi}: Rp. {gaji:,}')
+else:
+    print('Error, posisi tidak tersedia')</code></pre>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Jam kerja: <span class="in">40</span>
+Posisi: <span class="in">karyawan</span>
+Gaji karyawan: Rp. 1,400,000
+
+Jam kerja: <span class="in">45</span>
+Posisi: <span class="in">manajer</span>
+Gaji manajer: Rp. 1,675,000
+
+Jam kerja: <span class="in">35</span>
+Posisi: <span class="in">supervisor</span>
+Error, posisi tidak tersedia</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±3.5 menit. Puncak bab: percabangan dalam perhitungan nyata. (Versi buku memakai prompt panjang + .format — disingkat jadi f-string di slide agar muat.) Bedah rumus bareng: 1.000.000 + 40×10.000 = 1.400.000. Sorot `.lower()` — input "MANAJER" pun cocok. Sorot `{gaji:,}` pemisah ribuan. Else = penjaga: input aneh ditolak, bukan crash.</aside>
+</section>
+
+<!-- ═══════════ 12 · RINGKASAN ═══════════ -->
+<section>
+  <div class="kicker">Penutup bagian 1</div>
+  <h2>Ringkasan percabangan</h2>
+  <div class="cards">
+    <div class="card"><h3><code class="mono">if</code></h3><p>Satu kondisi — blok berjalan hanya jika <span class="ok">True</span>; jika tidak, diam</p></div>
+    <div class="card o"><h3><code class="mono">if-else</code></h3><p>Dua jalur — <b>tepat satu</b> blok selalu berjalan</p></div>
+    <div class="card o"><h3><code class="mono">if-elif-else</code></h3><p>Banyak cabang — diperiksa berurutan, yang pertama <span class="ok">True</span> menang</p></div>
+    <div class="card"><h3>Studi kasus</h3><p>Suhu air, konversi nilai, gaji — pola keputusan dunia nyata</p></div>
+  </div>
+  <div class="callout">
+    <span class="ico">🧭</span>
+    <span>Jebakan klasik: lupa titik dua <code class="mono">:</code> · indentasi melompat/lari · tertukar <code class="mono">=</code> (mengisi nilai) dengan <code class="mono">==</code> (membandingkan)</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Kuis kilat penutup: (1) kapan pakai elif, bukan if bertumpuk? (2) apa beda = dan ==? (3) kalau semua kondisi False dan tak ada else, apa yang terjadi? (tidak ada blok jalan). Sisakan 1 menit untuk transisi ke penutup.</aside>
+</section>
+
+<!-- ═══════════ 13 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 8 · Bagian 1/2 selesai 🎉</div>
+  <h1 style="font-size:84px;">Terima kasih! 🙌</h1>
+  <p class="sub">Program kini bisa <b>mengambil keputusan</b>. Pertemuan depan: mengulang tanpa lelah.</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;">
+    <span class="chip">Selanjutnya →</span>
+    <span class="chip o">Bagian 2: Perulangan</span>
+    <span class="chip">while &amp; for</span>
+    <span class="chip o">break · continue</span>
+  </div>
+  <p class="credit">Bab 8 · Struktur Kontrol pada Python — Buku Pegangan Python</p>
+  <aside class="notes">⏱ ±1 menit. Roadmap: hari ini program bisa MEMILIH; pertemuan depan program bisa MENGULANG — gabungan keduanya membuka semua kemungkinan (menu CLI, game, pengolahan data). Ingatkan siswa membaca ulang tiga studi kasus di rumah.</aside>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>

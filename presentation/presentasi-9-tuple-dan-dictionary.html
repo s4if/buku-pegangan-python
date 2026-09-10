@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bab 10: Tuple dan Dictionary</title>
+<!--
+  Presentasi 9 — Bab 10 "Struktur Data di Python" · Bagian 2/2: Tuple dan Dictionary
+  Durasi: ±30 menit | Layout: 1280x720 (720p)
+  Palet : ivory + navy (aksen utama) + cyan (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#3A2620;
+    --ink-soft:#7A6A5E;
+    --accent:#1A237E;
+    --accent-dark:#0E1445;
+    --accent-tint:#DFE3F9;
+    --accent2:#00838F;
+    --accent2-dark:#005662;
+    --accent2-tint:#DCF0F2;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#111A3D;
+    --terminal-ink:#BFE9F2;
+    --ok:#2E7D32;
+    --err:#C62828;
+    --line:rgba(58,38,32,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{background:radial-gradient(1100px 700px at 88% -8%,var(--accent-tint) 0,rgba(223,227,249,0) 60%),radial-gradient(1000px 650px at -8% 108%,var(--accent2-tint) 0,rgba(220,240,242,0) 55%),var(--bg);}
+  .reveal{font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;}
+  .reveal .slides{text-align:left;}.reveal .slides section{height:100%;width:100%;box-sizing:border-box;padding:44px 64px 34px;display:flex;flex-direction:column;}.slide-center{align-items:center;justify-content:center;text-align:center;}
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}.reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}.reveal h2::after{content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);}.reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}.reveal p{margin:12px 0 0;line-height:1.45;}.kicker{font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}.sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}.reveal li{margin:13px 0;line-height:1.4;}.reveal ul li::marker{color:var(--accent);font-size:1.15em;}.reveal ol li::marker{color:var(--accent);font-weight:700;}
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}.reveal pre code{display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;background:var(--code-bg);color:var(--ink);border:2px solid var(--line);border-left:10px solid var(--accent);}.hljs{background:var(--code-bg);color:var(--ink);}.hljs-keyword,.hljs-literal{color:var(--accent-dark);font-weight:600;}.hljs-built_in{color:var(--accent2-dark);font-weight:600;}.hljs-string{color:#A66B00;}.hljs-number{color:#6D4C41;}.hljs-comment{color:#A1887F;font-style:italic;}.hljs-params,.hljs-title{color:var(--ink);}
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}.terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}.terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}.dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}.terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}.terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}.terminal .in{color:#FFF;font-weight:600;}
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}.col{flex:1;min-width:0;}.col-narrow{flex:.85;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}.card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}.card.o{border-top-color:var(--accent2);}.card h3{margin:0 0 6px;}.card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}.card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}.ok{color:var(--ok);font-weight:600;}.err{color:var(--err);font-weight:600;}
+  .callout{display:flex;gap:16px;align-items:flex-start;margin-top:16px;background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;padding:14px 20px;font-size:27px;line-height:1.4;}.callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}.callout .ico{font-size:32px;line-height:1.15;}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}.chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}.chip.o{border-color:var(--accent2);}
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}.agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}.agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}.agenda .item:nth-child(even) .num{background:var(--accent2);}.agenda .t{font-size:26px;font-weight:700;line-height:1.2;}.agenda .s{font-size:20px;color:var(--ink-soft);}
+  .reveal table.truth{border-collapse:collapse;margin:14px auto 0;font-size:27px;}.reveal table.truth th{padding:9px 26px;font-weight:700;color:#fff;}.reveal table.truth th.r{background:var(--accent);}.reveal table.truth th.o{background:var(--accent2);}.reveal table.truth td{padding:8px 26px;border-bottom:2px solid var(--line);text-align:center;font-family:'Fira Code',monospace;}.reveal table.truth tr:last-child td{border-bottom:none;}.tv{color:var(--ok);font-weight:700;}.fv{color:var(--err);font-weight:700;}
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}.credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}.xform{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;}.xform .box{font-family:'Fira Code',monospace;font-size:34px;font-weight:600;background:#FFFDF6;border:3px solid var(--line);border-radius:14px;padding:16px 30px;}.xform .box.hot{border-color:var(--accent);background:var(--accent-tint);}.xform .arr{font-size:44px;font-weight:700;color:var(--accent2);}
+  .reveal .controls{color:var(--accent);}.reveal .progress{color:var(--accent);height:9px;}.reveal .slide-number{font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;background:rgba(58,38,32,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;}
+  .reveal section.compact{padding:34px 56px 26px;}.reveal .compact .cols{margin-top:10px;}.reveal .compact ul,.reveal .compact ol{margin-top:6px;}.reveal .compact li{margin:6px 0;}.reveal .compact h3{font-size:27px;margin-bottom:4px;}.reveal .compact .callout{margin-top:12px;padding:10px 18px;font-size:24px;line-height:1.35;}.reveal .compact .callout .ico{font-size:28px;}.reveal .compact .cards{margin-top:12px;}.reveal .compact .card{padding:12px 18px;}.reveal .compact .terminal{margin-top:12px;padding:12px 20px 14px;}.reveal .compact .terminal pre{font-size:21px;}.reveal pre code.sm{font-size:22px;}.reveal pre code.xs{font-size:19px;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 10 · Bagian 2/2</div>
+  <h1>Tuple &amp; Dictionary</h1>
+  <p class="sub">Data tetap dengan tuple · pasangan key–value dengan dictionary</p>
+  <div class="terminal title-terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">python</span></div><pre>&gt;&gt;&gt; posisi = (7, 12)
+&gt;&gt;&gt; pemain = {'nama': 'Nino', 'role': 'tank'}
+&gt;&gt;&gt; pemain['role']
+'tank'</pre></div>
+  <div class="chips" style="justify-content:center;"><span class="chip">tuple</span><span class="chip o">immutable</span><span class="chip">key : value</span><span class="chip o">data terstruktur</span></div>
+  <p class="credit">Durasi ±30 menit · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Teaser dua cara mencari data: tuple memakai posisi, dictionary memakai nama key. Tanyakan mana yang lebih mudah dipahami untuk mengambil role pemain: [1] atau ['role']?</aside>
+</section>
+
+<!-- ═══════════ 2 · AGENDA ═══════════ -->
+<section>
+  <div class="kicker">Peta sesi</div><h2>Empat hal yang kita pelajari</h2>
+  <div class="agenda">
+    <div class="item"><span class="num">1</span><span><span class="t">Mengenal tuple</span><br><span class="s">deklarasi, akses, immutable</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Kapan memakai tuple?</span><br><span class="s">data tetap, aman, efisien</span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t">Mengenal dictionary</span><br><span class="s">key–value, akses, ubah, hapus</span></span></div>
+    <div class="item"><span class="num">4</span><span><span class="t">Studi kasus pesanan</span><br><span class="s">list berisi dictionary</span></span></div>
+  </div>
+  <div class="callout"><span class="ico">🔗</span><span>Bagian 1: list <b>bisa diubah</b> dan dicari lewat indeks. Sekarang kita tambahkan pilihan untuk data <b>tetap</b> dan data <b>berlabel</b>.</span></div>
+  <aside class="notes">⏱ ±1.5 menit. Ulang singkat konsep list, lalu jelaskan dua pertanyaan sesi: bagaimana mengunci koleksi? bagaimana memberi label pada setiap nilai?</aside>
+</section>
+
+<!-- ═══════════ 3 · TUPLE DASAR ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · tuple</div><h2>Tuple: terurut, tetapi tidak berubah</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">tup = (1, 2, 3, 'a', 'b', 'c', True, 3.14)
+
+print(tup[0])
+print(tup[3])
+print(tup[-1])</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>1
+a
+3.14</pre></div><ul><li class="fragment fade-up">Dibuat dengan tanda kurung <code class="mono">()</code></li><li class="fragment fade-up">Akses indeks sama seperti list</li><li class="fragment fade-up">Boleh mencampur tipe data</li></ul></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">🔑</span><span>Mirip list saat <b>dibaca</b>; berbeda saat ingin <b>diubah</b>.</span></div>
+  <aside class="notes">⏱ ±2 menit. Bandingkan visual [] dan (). Kuis: tup[-2] bernilai apa? True. Tekankan indeks positif dan negatif masih berlaku.</aside>
+</section>
+
+<!-- ═══════════ 4 · IMMUTABLE ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · sifat utama</div><h2><em>Immutable</em>: isinya dikunci 🔒</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">tup = (1, 2, 3)
+print(tup[1])
+
+tup[1] = 20  # mencoba mengganti</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Terminal</span></div><pre>2
+<span style="color:#FF9B8A;">TypeError: 'tuple' object does not
+support item assignment</span></pre></div><div class="callout warn fragment fade-up"><span class="ico">⚠️</span><span>Tuple tidak punya operasi untuk mengganti, menambah, atau menghapus elemennya.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Demo error secara live dan ajak membaca bagian akhir pesan: tidak mendukung assignment item. Analogi: data dicetak di kartu laminasi, bukan ditulis dengan pensil.</aside>
+</section>
+
+<!-- ═══════════ 5 · KEUNTUNGAN ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · alasan memilih</div><h2>Mengapa memilih tuple?</h2>
+  <div class="cards">
+    <div class="card"><h3>🔒 Lebih aman</h3><p>Nilai tidak dapat berubah secara tidak sengaja; cocok untuk data konstan.</p></div>
+    <div class="card o"><h3>⚡ Ringan &amp; cepat</h3><p>Umumnya memakai memori lebih sedikit dan pembuatan lebih cepat daripada list.</p></div>
+    <div class="card o"><h3>🗝️ Bisa menjadi key</h3><p>Karena immutable, tuple dapat dipakai sebagai key dictionary.</p></div>
+    <div class="card"><h3>📍 Makna posisi tetap</h3><p>Contoh: koordinat <code class="mono">(x, y)</code> atau warna <code class="mono">(r, g, b)</code>.</p></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">💡</span><span>Untuk program kecil, pilih tuple terutama karena <b>makna “data ini tidak boleh diubah”</b>, bukan sekadar performa.</span></div>
+  <aside class="notes">⏱ ±2 menit. Jangan menjanjikan selisih performa besar; buku juga menyebut perbedaannya sering tidak signifikan untuk aplikasi kecil. Fokus utama adalah integritas data.</aside>
+</section>
+
+<!-- ═══════════ 6 · PILIH LIST/TUPLE ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · keputusan</div><h2>List atau tuple?</h2>
+  <table class="truth">
+    <thead><tr><th class="r">Pertanyaan</th><th class="o">List <code>[]</code></th><th class="r">Tuple <code>()</code></th></tr></thead>
+    <tbody>
+      <tr><td>Terurut &amp; berindeks?</td><td class="tv">Ya</td><td class="tv">Ya</td></tr>
+      <tr><td>Boleh berubah?</td><td class="tv">Ya</td><td class="fv">Tidak</td></tr>
+      <tr><td>Cocok untuk</td><td>pesanan, nilai</td><td>koordinat, konstanta</td></tr>
+      <tr><td>Method tambah/hapus?</td><td class="tv">Ada</td><td class="fv">Tidak ada</td></tr>
+    </tbody>
+  </table>
+  <div class="xform"><span class="box hot">isi akan berubah? → list</span><span class="arr">·</span><span class="box">isi harus tetap? → tuple</span></div>
+  <aside class="notes">⏱ ±2 menit. Beri skenario lisan: daftar belanja (list), titik lokasi (tuple), daftar siswa aktif (list), tanggal lahir (tuple). Minta kelas memilih dan menjelaskan alasan.</aside>
+</section>
+
+<!-- ═══════════ 7 · DICTIONARY DASAR ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · dictionary</div><h2>Data dengan pasangan <em>key–value</em></h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">dct = {
+    'assasin': 'dave',
+    'tank': 'nino'
+}
+
+print(dct)
+print(dct['assasin'])</code></pre></div>
+    <div class="col col-narrow">
+      <div class="cards" style="grid-template-columns:1fr;margin-top:0;"><div class="card"><h3>key 🔑</h3><p>Label unik untuk mencari data: <code class="mono">'assasin'</code>.</p></div><div class="card o"><h3>value 📦</h3><p>Nilai yang tersimpan: <code class="mono">'dave'</code>.</p></div></div>
+      <div class="terminal fragment fade-up"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output akhir</span></div><pre>dave</pre></div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Analogi kamus: cari kata (key), dapat arti (value). Sorot kurung kurawal, titik dua, dan koma. Kuis: key 'tank' mengarah ke value apa? nino.</aside>
+</section>
+
+<!-- ═══════════ 8 · LIST VS DICT ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · cara akses</div><h2>Indeks angka vs key bermakna</h2>
+  <div class="cols">
+    <div class="col"><h3>List</h3><pre><code class="language-python">pemain = ['Nino', 'tank', 95]
+print(pemain[1])</code></pre><p class="fragment fade-up" style="color:var(--ink-soft);"><code class="mono">[1]</code> perlu diingat artinya apa.</p></div>
+    <div class="col"><h3>Dictionary</h3><pre><code class="language-python">pemain = {
+    'nama': 'Nino',
+    'role': 'tank',
+    'hp': 95
+}
+print(pemain['role'])</code></pre><p class="fragment fade-up" style="color:var(--ink-soft);"><code class="mono">['role']</code> menjelaskan isi datanya.</p></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">🧠</span><span>Dictionary cocok untuk satu objek yang punya <b>atribut berlabel</b>.</span></div>
+  <aside class="notes">⏱ ±1.5 menit. Kedua contoh menghasilkan tank. Tanyakan kode mana yang dapat dipahami tanpa dokumentasi tambahan. Ini alasan dictionary terasa natural untuk objek dunia nyata.</aside>
+</section>
+
+<!-- ═══════════ 9 · UBAH TAMBAH ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · modifikasi</div><h2>Satu sintaks untuk ubah dan tambah</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">dct = {'assasin': 'dave', 'tank': 'nino'}
+
+dct['tank'] = 'naufal'  # key sudah ada: UBAH
+dct['mage'] = 'lemon'   # key baru: TAMBAH
+dct['toplaner'] = 'alief'
+
+print(dct)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>{'assasin': 'dave',
+ 'tank': 'naufal',
+ 'mage': 'lemon',
+ 'toplaner': 'alief'}</pre></div><div class="callout fragment fade-up"><span class="ico">🔑</span><span><b>Key ada</b> → value diganti · <b>key belum ada</b> → pasangan baru dibuat.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Trace dictionary setelah setiap assignment. Kuis: jumlah pasangan akhir? Empat, karena tank diperbarui dan dua key baru ditambah.</aside>
+</section>
+
+<!-- ═══════════ 10 · HAPUS ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · menghapus</div><h2><code class="mono">pop()</code> dan <code class="mono">del</code></h2>
+  <div class="cols">
+    <div class="col"><h3><code class="mono">pop(key)</code></h3><pre><code class="language-python">dct = {'assasin': 'dave',
+       'tank': 'naufal',
+       'mage': 'lemon'}
+
+dct.pop('tank')
+print(dct)</code></pre></div>
+    <div class="col"><h3><code class="mono">del dict[key]</code></h3><pre><code class="language-python">pengurus = {
+    'ketua': 'Prima',
+    'bendahara': 'Ziyad'
+}
+
+del pengurus['bendahara']
+print(pengurus)</code></pre></div>
+  </div>
+  <div class="callout warn fragment fade-up"><span class="ico">⚠️</span><span>Keduanya membutuhkan <b>key</b>, bukan value. Key yang tidak ada dapat menimbulkan error.</span></div>
+  <aside class="notes">⏱ ±2 menit. Bandingkan dengan list: pop pada dictionary memakai key, bukan indeks. Tanyakan hasil dictionary kiri dan kanan sebelum dijalankan.</aside>
+</section>
+
+<!-- ═══════════ 11 · GET ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · akses aman</div><h2><code class="mono">get()</code>: key hilang tanpa error</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">dct = {
+    'ketua': 'Prima',
+    'bendahara': 'Ziyad'
+}
+
+print(dct.get('sekertaris'))
+print(dct.get('sekertaris',
+              'Sekertaris belum diputuskan'))
+print(dct.get('bendahara',
+              'Bendahara belum diputuskan'))</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>None
+Sekertaris belum diputuskan
+Ziyad</pre></div><div class="callout fragment fade-up"><span class="ico">🛡️</span><span><code class="mono">get(key, default)</code> memberi nilai cadangan jika key belum tersedia.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Bedah tiga kasus: tanpa default → None; dengan default dan key hilang → pesan; key ada → value asli. Bandingkan dengan dct['sekertaris'] yang menghasilkan KeyError.</aside>
+</section>
+
+<!-- ═══════════ 12 · ITEM PESANAN ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 4 · objek dunia nyata</div><h2>Satu pesanan = satu dictionary</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">item = {
+    'nama': 'Bakso',
+    'jumlah': 2,
+    'harga': 10000
+}
+
+subtotal = item['harga'] * item['jumlah']
+print(item['nama'])
+print(subtotal)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>Bakso
+20000</pre></div><div class="cards" style="grid-template-columns:1fr;margin-top:12px;"><div class="card"><h3>🏷️ nama</h3><p>Teks identitas produk</p></div><div class="card o"><h3>🔢 jumlah &amp; harga</h3><p>Angka untuk perhitungan subtotal</p></div></div></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">💡</span><span>Key membuat setiap nilai punya <b>arti</b>, bukan hanya posisi.</span></div>
+  <aside class="notes">⏱ ±2.5 menit. Trace rumus subtotal: 10000 × 2. Tanyakan bagaimana menambah atribut catatan; jawab item['catatan'] = 'pedas'.</aside>
+</section>
+
+<!-- ═══════════ 13 · LIST OF DICT ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 4 · kombinasi struktur</div><h2>Banyak pesanan = list berisi dictionary</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python xs">pesanan = []
+nama = input('Masukkan Identitas: ')
+while True:
+    item = {
+        'nama': input('Nama pesanan: '),
+        'jumlah': int(input('Jumlah: ')),
+        'harga': int(input('Harga per item: '))
+    }
+    pesanan.append(item)
+    control = input('Pesan lagi? (y/n): ')
+    if control != 'y':
+        break</code></pre></div>
+    <div class="col col-narrow">
+      <svg viewBox="0 0 440 360" style="width:100%;max-height:330px;">
+        <rect x="15" y="20" width="410" height="320" rx="18" fill="#DFE3F9" stroke="#1A237E" stroke-width="4"/><text x="40" y="60" font-family="Atkinson Hyperlegible" font-size="28" font-weight="700" fill="#1A237E">pesanan [ list ]</text>
+        <rect x="42" y="82" width="356" height="98" rx="12" fill="#FFFDF6" stroke="#00838F" stroke-width="3"/><text x="60" y="113" font-family="Fira Code" font-size="19" fill="#3A2620">{'nama': 'Bakso',</text><text x="60" y="143" font-family="Fira Code" font-size="19" fill="#3A2620"> 'jumlah': 2, 'harga': 10000}</text>
+        <rect x="42" y="205" width="356" height="98" rx="12" fill="#FFFDF6" stroke="#00838F" stroke-width="3"/><text x="60" y="236" font-family="Fira Code" font-size="19" fill="#3A2620">{'nama': 'Es teh',</text><text x="60" y="266" font-family="Fira Code" font-size="19" fill="#3A2620"> 'jumlah': 1, 'harga': 3000}</text>
+      </svg>
+      <div class="callout fragment fade-up"><span class="ico">🪆</span><span>List mengatur <b>banyak item</b>; dictionary menjelaskan <b>isi tiap item</b>.</span></div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Hubungkan ke program list di bagian 1. Perubahan penting: yang di-append bukan teks, melainkan dictionary lengkap. Minta siswa sebut tipe pesanan (list) dan tipe item (dict).</aside>
+</section>
+
+<!-- ═══════════ 14 · HITUNG TOTAL ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 4 · memproses data</div><h2>Iterasi pesanan &amp; hitung total</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python xs">total_harga = 0
+for item in pesanan:
+    subtotal = item['harga'] * item['jumlah']
+    total_harga += subtotal
+    print(f'-&gt;&gt; {item["nama"]}')
+    print(f'   - jml: {item["jumlah"]}')
+    print(f'   - harga: {item["harga"]}')
+
+print(f'Total Harga: {total_harga}')</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>-&gt;&gt; Bakso
+   - jml: 2
+   - harga: 10000
+-&gt;&gt; Es teh
+   - jml: 1
+   - harga: 3000
+Total Harga: 23000</pre></div><div class="callout fragment fade-up"><span class="ico">⚡</span><span>Pola akumulasi: mulai <code class="mono">0</code>, tambah setiap <code class="mono">subtotal</code>.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Hitung manual bersama: 2×10000 + 1×3000 = 23000. Sorot dua lapis akses: for mengambil dictionary item, lalu ['harga'] mengambil nilainya.</aside>
+</section>
+
+<!-- ═══════════ 15 · RINGKASAN + LATIHAN ═══════════ -->
+<section class="compact">
+  <div class="kicker">Ringkasan &amp; tugas</div><h2>Tiga wadah, tiga kegunaan</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="card"><h3>List <code class="mono">[]</code></h3><p>Terurut, mutable. Untuk koleksi yang bertambah atau berubah.</p></div>
+    <div class="card o"><h3>Tuple <code class="mono">()</code></h3><p>Terurut, immutable. Untuk data tetap dan aman.</p></div>
+    <div class="card"><h3>Dict <code class="mono">{}</code></h3><p>Pasangan key–value. Untuk atribut berlabel.</p></div>
+  </div>
+  <div class="cards" style="grid-template-columns:1fr;gap:10px;">
+    <div class="card" style="padding:10px 18px;"><b>1.</b> Buat tuple koordinat <code class="mono">(10, 20)</code>; tampilkan x dan y, lalu buktikan bahwa nilainya tidak bisa diganti.</div>
+    <div class="card o" style="padding:10px 18px;"><b>2.</b> Buat dictionary profil berisi nama, kelas, dan jurusan; ubah kelas lalu akses key yang hilang dengan <code class="mono">get()</code>.</div>
+    <div class="card" style="padding:10px 18px;"><b>3.</b> Buat list 3 dictionary barang; hitung total <code class="mono">harga * jumlah</code> dengan <code class="mono">for</code>.</div>
+  </div>
+  <div class="callout warn"><span class="ico">⚠️</span><span>Jebakan: mencoba mengubah tuple · mencari dictionary dengan indeks · mengakses key yang belum ada tanpa <code class="mono">get()</code>.</span></div>
+  <aside class="notes">⏱ ±2 menit. Kuis penutup: data berubah? list. data tetap? tuple. data berlabel? dict. Jelaskan latihan 3 menggabungkan seluruh Bab 10.</aside>
+</section>
+
+<!-- ═══════════ 16 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 10 selesai 🎉</div><h1 style="font-size:84px;">Pilih wadah yang tepat!</h1>
+  <p class="sub">List untuk berubah · tuple untuk tetap · dictionary untuk data berlabel.</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;"><span class="chip">Selanjutnya →</span><span class="chip o">Bab 11: File</span><span class="chip">Path · baca · tulis</span></div>
+  <p class="credit">Bab 10 · Struktur Data — Bagian 2/2</p>
+  <aside class="notes">⏱ ±1 menit. Tutup dengan mantra tiga pilihan. Roadmap: struktur data saat ini hidup di memori; Bab 11 mengajarkan menyimpan data ke file agar tetap ada setelah program berhenti.</aside>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>

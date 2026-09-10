@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bab 9: Fungsi pada Python</title>
+<!--
+  Presentasi 7 — Bab 9 "Fungsi pada Python"
+  Durasi: ±38 menit (sesi panjang non-standar: 35–40 menit) | Layout: 1280x720 (720p)
+  Palet : ivory + hijau tua (aksen utama) + olive (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#3A2620;
+    --ink-soft:#7A6A5E;
+    --accent:#1B5E20;        /* hijau tua */
+    --accent-dark:#0E3B13;
+    --accent-tint:#E0EFE0;
+    --accent2:#556B2F;       /* olive */
+    --accent2-dark:#3F4F21;
+    --accent2-tint:#EEEFE1;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#1B2B19;
+    --terminal-ink:#D8E8C6;
+    --ok:#2E7D32;
+    --err:#C62828;
+    --line:rgba(58,38,32,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    background:
+      radial-gradient(1100px 700px at 88% -8%, var(--accent-tint) 0, rgba(224,239,224,0) 60%),
+      radial-gradient(1000px 650px at -8% 108%, var(--accent2-tint) 0, rgba(238,239,225,0) 55%),
+      var(--bg);
+  }
+  .reveal{
+    font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;
+    font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;
+  }
+  .reveal .slides{ text-align:left; }
+  .reveal .slides section{
+    height:100%;width:100%;box-sizing:border-box;
+    padding:44px 64px 34px;display:flex;flex-direction:column;
+  }
+  .slide-center{align-items:center;justify-content:center;text-align:center;}
+
+  /* ---- Tipografi ---- */
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}
+  .reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}
+  .reveal h2::after{
+    content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);
+  }
+  .reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}
+  .reveal p{margin:12px 0 0;line-height:1.45;}
+  .kicker{
+    font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:4px;
+  }
+  .sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+
+  /* ---- Daftar ---- */
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}
+  .reveal li{margin:13px 0;line-height:1.4;}
+  .reveal ul li::marker{color:var(--accent);font-size:1.15em;}
+  .reveal ol li::marker{color:var(--accent);font-weight:700;}
+
+  /* ---- Kode ---- */
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}
+  .reveal pre code{
+    display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;
+    font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;
+    padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;
+    background:var(--code-bg);color:var(--ink);
+    border:2px solid var(--line);border-left:10px solid var(--accent);
+  }
+  .hljs{background:var(--code-bg);color:var(--ink);}
+  .hljs-keyword{color:var(--accent-dark);font-weight:600;}
+  .hljs-literal{color:var(--accent-dark);font-weight:600;}
+  .hljs-built_in{color:var(--accent2-dark);font-weight:600;}
+  .hljs-string{color:#A66B00;}
+  .hljs-number{color:#6D4C41;}
+  .hljs-comment{color:#A1887F;font-style:italic;}
+  .hljs-params,.hljs-title{color:var(--ink);}
+
+  /* ---- Terminal / output ---- */
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}
+  .terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}
+  .dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}
+  .terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}
+  .terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}
+  .terminal .in{color:#FFFFFF;font-weight:600;}
+
+  /* ---- Tata letak ---- */
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}
+  .col{flex:1;min-width:0;}
+  .col-narrow{flex:0.85;}
+
+  /* ---- Kartu ---- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}
+  .card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}
+  .card.o{border-top-color:var(--accent2);}
+  .card h3{margin:0 0 6px;}
+  .card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}
+  .card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}
+
+  .ok{color:var(--ok);font-weight:600;}
+  .err{color:var(--err);font-weight:600;}
+
+  /* ---- Callout ---- */
+  .callout{
+    display:flex;gap:16px;align-items:flex-start;margin-top:16px;
+    background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;
+    padding:14px 20px;font-size:27px;line-height:1.4;
+  }
+  .callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}
+  .callout .ico{font-size:32px;line-height:1.15;}
+
+  /* ---- Chip ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
+  .chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}
+  .chip.o{border-color:var(--accent2);}
+
+  /* ---- Agenda ---- */
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+  .agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}
+  .agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .agenda .item:nth-child(even) .num{background:var(--accent2);color:#fff;}
+  .agenda .t{font-size:26px;font-weight:700;line-height:1.2;}
+  .agenda .s{font-size:20px;color:var(--ink-soft);}
+
+  /* ---- Tabel referensi ---- */
+  .reveal table.truth{border-collapse:collapse;margin:14px auto 0;font-size:27px;}
+  .reveal table.truth th{padding:9px 26px;font-weight:700;color:#fff;}
+  .reveal table.truth th.r{background:var(--accent);}
+  .reveal table.truth th.o{background:var(--accent2);}
+  .reveal table.truth td{padding:8px 26px;border-bottom:2px solid var(--line);text-align:center;font-family:'Fira Code',monospace;}
+  .reveal table.truth tr:last-child td{border-bottom:none;}
+  .tv{color:var(--ok);font-weight:700;}
+  .fv{color:var(--err);font-weight:700;}
+
+  /* ---- Slide judul ---- */
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}
+  .credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}
+
+  /* ---- Transformasi before → after ---- */
+  .xform{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;}
+  .xform .box{
+    font-family:'Fira Code',monospace;font-size:34px;font-weight:600;
+    background:#FFFDF6;border:3px solid var(--line);border-radius:14px;padding:16px 30px;
+  }
+  .xform .box.hot{border-color:var(--accent);background:var(--accent-tint);}
+  .xform .arr{font-size:44px;font-weight:700;color:var(--accent2);}
+
+  /* ---- Kontrol reveal ---- */
+  .reveal .controls{color:var(--accent);}
+  .reveal .progress{color:var(--accent);height:9px;}
+  .reveal .slide-number{
+    font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;
+    background:rgba(58,38,32,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;
+  }
+
+  /* ---- Varian kompak untuk slide padat ---- */
+  .reveal section.compact{padding:34px 56px 26px;}
+  .reveal .compact .cols{margin-top:10px;}
+  .reveal .compact ul,.reveal .compact ol{margin-top:6px;}
+  .reveal .compact li{margin:6px 0;}
+  .reveal .compact h3{font-size:27px;margin-bottom:4px;}
+  .reveal .compact .callout{margin-top:12px;padding:10px 18px;font-size:24px;line-height:1.35;}
+  .reveal .compact .callout .ico{font-size:28px;}
+  .reveal .compact .cards{margin-top:12px;}
+  .reveal .compact .card{padding:12px 18px;}
+  .reveal .compact .terminal{margin-top:12px;padding:12px 20px 14px;}
+  .reveal .compact .terminal pre{font-size:21px;}
+  .reveal pre code.sm{font-size:22px;}
+  .reveal pre code.xs{font-size:19px;}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 9</div>
+  <h1>Fungsi pada Python</h1>
+  <p class="sub">Tulis sekali, pakai berkali-kali — blok kode yang <b>reusable</b></p>
+  <div class="terminal title-terminal">
+    <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">python</span></div>
+    <pre>&gt;&gt;&gt; def sapa(nama):
+...     print(f"Halo {nama}!")
+&gt;&gt;&gt; sapa("Saiful")
+Halo Saiful!
+&gt;&gt;&gt; sapa("Ihsanul")
+Halo Ihsanul!</pre>
+  </div>
+  <div class="chips" style="justify-content:center;">
+    <span class="chip">def &amp; parameter</span>
+    <span class="chip o">return</span>
+    <span class="chip">*args &amp; **kwargs</span>
+    <span class="chip o">studi kasus + @decorator</span>
+  </div>
+  <p class="credit">Durasi ±38 menit (sesi panjang) · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Teaser: SATU definisi <code class="mono">def</code> dipanggil berkali-kali dengan input berbeda. Jembatan dari Bab 8: program kita kini bisa memilih dan mengulang, tapi kodenya masih ditulis berulang-ulang. Tanya kelas: "kalau pesan yang sama dicetak di 10 tempat lalu formatnya berubah, mau edit 10 kali?"</aside>
+</section>
+
+<!-- ═══════════ 2 · AGENDA ═══════════ -->
+<section>
+  <div class="kicker">Peta sesi</div>
+  <h2>Enam hal yang kita pelajari</h2>
+  <div class="agenda">
+    <div class="item"><span class="num">1</span><span><span class="t">Kenapa fungsi?</span><br><span class="s">masalah duplikasi kode &amp; code reuse</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Mendefinisikan &amp; memanggil</span><br><span class="s"><code class="mono">def</code>, nama, docstring, blok kode</span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t">Parameter &amp; argumen</span><br><span class="s">biasa · default · <code class="mono">*args</code> · <code class="mono">**kwargs</code></span></span></div>
+    <div class="item"><span class="num">4</span><span><span class="t">Nilai kembali</span><br><span class="s"><code class="mono">return</code>, bersyarat, multiple values</span></span></div>
+    <div class="item"><span class="num">5</span><span><span class="t">Best practices</span><br><span class="s">penamaan, satu tugas, dokumentasi</span></span></div>
+    <div class="item"><span class="num">6</span><span><span class="t">Studi kasus &amp; decorator</span><br><span class="s">kalkulator, data, <code class="mono">@</code> sekilas</span></span></div>
+  </div>
+  <div class="callout">
+    <span class="ico">🔗</span>
+    <span>Dari Bab 8: percabangan &amp; perulangan = <b>logika</b>. Fungsi = <b>kemasan</b> logika agar rapi dan bisa dipakai ulang.</span>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Bacakan agenda. Ingatkan sesi hari ini lebih panjang dari biasanya (±38 menit) karena topik parameter mendapat porsi terbesar. Semua contoh akan memakai materi Bab 5–8 (f-string, format, if, for, while).</aside>
+</section>
+
+<!-- ═══════════ 3 · MASALAH DUPLIKASI ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · kenapa fungsi?</div>
+  <h2>Masalah: kode yang di-copy-paste 📋</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">print('Halo!')
+print('Nama Saya Saiful,')
+print('apa kabarmu hari ini?')
+
+print('Halo!')
+print('Nama Saya Ihsanul,')
+print('apa kabarmu hari ini?')
+
+# ... blok yang SAMA untuk Fikri
+#     (dan 97 orang lagi...)</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <ul>
+        <li class="fragment fade-up">Tiga blok hampir <b>identik</b> — hanya nama yang beda</li>
+        <li class="fragment fade-up">Ingin ubah format pesan? Harus edit di <b>3 tempat</b></li>
+        <li class="fragment fade-up">Satu tempat kelewat = <b>bug</b></li>
+      </ul>
+      <div class="callout warn fragment fade-up" style="margin-top:14px;">
+        <span class="ico">⚠️</span>
+        <span>Duplikasi kode = tempat tersubur untuk error</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Minta siswa menghitung: kalau 100 orang, berapa baris? (300). Kalau "Halo!" diganti "Selamat pagi!"? Edit 100 kali. Analogi: menyalin PR teman — satu saja yang keliru menyalin, nilainya beda semua. Perkenalkan istilah <b>code reuse</b>.</aside>
+</section>
+
+<!-- ═══════════ 4 · SOLUSI FUNGSI ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 1 · solusinya</div>
+  <h2>Solusi: bungkus jadi fungsi</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def halo(nama):
+    print('Halo!')
+    print(f"Nama Saya {nama},")
+    print('apa kabarmu hari ini?')
+
+halo('Saiful')
+halo('Ihsanul')
+halo('Fikri')</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Halo!
+Nama Saya Saiful,
+apa kabarmu hari ini?
+Halo!
+Nama Saya Ihsanul,
+apa kabarmu hari ini?
+...</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:10px;">
+        <span class="ico">💡</span>
+        <span>Ubah format cukup di <b>satu tempat</b> — semua pemanggil ikut berubah</span>
+      </div>
+    </div>
+  </div>
+  <p class="fragment fade-up" style="margin-top:10px;font-size:25px;color:var(--ink-soft);"><b style="color:var(--ink);">Keuntungan fungsi:</b> kurang duplikasi · lebih mudah dibaca · mudah dirawat · modular</p>
+  <aside class="notes">⏱ ±2.5 menit. Bandingkan jumlah baris dengan slide sebelumnya — output PERSIS sama. Live demo: ubah 'Halo!' jadi 'Selamat pagi!' di dalam fungsi → tiga panggilan langsung ikut berubah. Bacakan 4 keuntungan fungsi dari buku.</aside>
+</section>
+
+<!-- ═══════════ 5 · ANATOMI FUNGSI ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 2 · anatomi</div>
+  <h2>Struktur dasar fungsi</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def nama_fungsi(param1, param2):
+    """Penjelasan fungsi."""
+    # blok kode: logika, dll.
+    return hasil  # opsional</code></pre>
+    </div>
+    <div class="col">
+      <ol>
+        <li class="fragment fade-up"><code class="mono">def</code> — kata kunci "mendefinisikan fungsi"</li>
+        <li class="fragment fade-up"><b>nama_fungsi</b> — aturannya seperti variabel</li>
+        <li class="fragment fade-up"><b>parameter</b> — penerima nilai; opsional</li>
+        <li class="fragment fade-up"><b>docstring</b> — dokumentasi fungsi</li>
+        <li class="fragment fade-up"><b>blok kode</b> — dibatasi indentasi (seperti <code class="mono">if</code>/<code class="mono">while</code>)</li>
+        <li class="fragment fade-up"><code class="mono">return</code> — nilai kembali; opsional</li>
+      </ol>
+    </div>
+  </div>
+  <div class="callout fragment fade-up">
+    <span class="ico">🔑</span>
+    <span>Semua komponen di luar <code class="mono">def</code>...<code class="mono">:</code> dan indentasinya <b>bukan bagian fungsi</b></span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Tunjuk satu per satu komponen di kode sambil menyebut namanya. Tekankan indentasi menentukan isi fungsi — sama seperti blok if/while di Bab 8. Kuis: mana yang WAJIB selalu ada? (def, nama, tanda kurung, titik dua, blok kode).</aside>
+</section>
+
+<!-- ═══════════ 6 · MEMANGGIL FUNGSI ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 2 · pemanggilan</div>
+  <h2>Memanggil fungsi</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def sapa(nama):
+    """Sapa pengguna."""
+    print(f"Halo {nama}!")
+
+sapa("Budi")</code></pre>
+      <ul>
+        <li class="fragment fade-up">Panggil = nama fungsi + <code class="mono">()</code> berisi argumen</li>
+        <li class="fragment fade-up">Argumen <code class="mono">"Budi"</code> mengisi parameter <code class="mono">nama</code></li>
+        <li class="fragment fade-up">Bisa dipanggil berkali-kali</li>
+      </ul>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Halo Budi!</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:14px;">
+        <span class="ico">💡</span>
+        <span><code class="mono">def</code> = menulis resep · <code class="mono">sapa("Budi")</code> = memasak. Fungsi baru <b>jalan saat dipanggil</b></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Live demo penting: tulis hanya <code class="mono">def</code>-nya tanpa memanggil → jalankan → TIDAK ADA output. Baru setelah <code class="mono">sapa("Budi")</code> pesan muncul. Ini sering membingungkan pemula.</aside>
+</section>
+
+<!-- ═══════════ 7 · PARAMETER BIASA ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · parameter biasa</div>
+  <h2>Parameter biasa: jumlah harus cocok</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def perkenalan(nama, asal):
+    print(f"Saya {nama}, dari {asal}")
+
+perkenalan("Ihsan Fikri", "Magelang")</code></pre>
+      <div class="callout fragment fade-up">
+        <span class="ico">🔑</span>
+        <span><b>Parameter</b> = di definisi · <b>argumen</b> = nilai nyata saat dipanggil</span>
+      </div>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Saya Ihsan Fikri, dari Magelang</pre>
+      </div>
+      <div class="terminal fragment fade-up" style="margin-top:14px;">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">kurang argumen!</span></div>
+        <pre>perkenalan("Ihsan")
+<span style="color:#FF9B8A;">TypeError: perkenalan() missing 1
+required positional argument: 'asal'</span></pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Live demo error-nya — siswa HARUS terbiasa membaca pesan TypeError; Python menyebut argumen apa yang kurang. Urutan argumen mengikuti urutan parameter. Kuis: berapa argumen minimum untuk perkenalan? (2).</aside>
+</section>
+
+<!-- ═══════════ 8 · PARAMETER DEFAULT ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 3 · nilai default</div>
+  <h2>Parameter default &amp; argumen keyword</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def print_nama(depan, belakang="-"):
+    print(f"Saya {depan} {belakang}.")
+
+print_nama('Saiful', 'Habib')
+print_nama(belakang='Hizutome',
+           depan='Rakuro')
+print_nama('Sutardjo')</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Saya Saiful Habib.
+Saya Rakuro Hizutome.
+Saya Sutardjo -.</pre>
+      </div>
+      <ul style="margin-top:10px;">
+        <li class="fragment fade-up"><b>Default</b> <code class="mono">"-"</code> dipakai kalau argumen tak dikirim</li>
+        <li class="fragment fade-up"><b>Keyword argumen</b>: sebut namanya → <b>urutan bebas</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn fragment fade-up">
+    <span class="ico">⚠️</span>
+    <span>Parameter default selalu di <b>belakang</b>: <code class="mono">(biasa, biasa, default)</code> — tidak boleh dibalik</span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Bedah baris per baris: (1) lengkap, (2) urutan dibalik tapi aman karena pakai nama parameter, (3) belakang kosong → muncul "-". Analogi default: produk dengan "warna default hitam" kalau tidak diminta warna lain.</aside>
+</section>
+
+<!-- ═══════════ 9 · *ARGS ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · argumen variabel</div>
+  <h2><code class="mono">*args</code>: berapa pun argumen</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def print_anak(*data_anak):
+    for anak in data_anak:
+        print(f"nama: {anak}")
+    print('----&lt;&lt;')
+
+print_anak()
+print_anak('Ismail', 'Ishaq')
+print_anak('Ihsan', 'Fikri', 'Fiki')</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>----&lt;&lt;
+nama: Ismail
+nama: Ishaq
+----&lt;&lt;
+nama: Ihsan
+nama: Fikri
+nama: Fiki
+----&lt;&lt;</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:14px;">
+        <span class="ico">💡</span>
+        <span><code class="mono">*args</code> menampung semua argumen posisi menjadi <b>tuple</b></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Satu fungsi, jumlah argumen bebas: 0, 2, atau 3 — semuanya jalan. Nama "args" cuma kebiasaan; bintang <code class="mono">*</code>-nya yang punya kekuatan. Kuis: panggilan pertama kenapa hanya mencetak ----&lt;&lt;? (tuple kosong → loop tak jalan).</aside>
+</section>
+
+<!-- ═══════════ 10 · **KWARGS ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · argumen bernama</div>
+  <h2><code class="mono">**kwargs</code>: argumen bernama</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def pesanan(**items):
+    total = 0
+    for key, harga in items.items():
+        print(f"{key} : {harga}")
+        total += harga
+    print(f"Total: {total}")
+
+pesanan(es_teh=3000,
+        bakso=10000, krupuk=1000)</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>es_teh : 3000
+bakso : 10000
+krupuk : 1000
+Total: 14000</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:14px;">
+        <span class="ico">🔑</span>
+        <span><code class="mono">**kwargs</code> menampung argumen <code class="mono">nama=nilai</code> menjadi <b>dictionary</b></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Analogi: struk belanja — pasangan "menu : harga". Tanya kelas: kenapa ditulis <code class="mono">es_teh=3000</code> bukan <code class="mono">'es_teh'=3000</code>? (keyword argument, bukan string). Pasangan lengkap: <code class="mono">*args</code> = posisi → tuple, <code class="mono">**kwargs</code> = nama → dict.</aside>
+</section>
+
+<!-- ═══════════ 11 · RETURN ═══════════ -->
+<section>
+  <div class="kicker">Topik 4 · nilai kembali</div>
+  <h2><code class="mono">return</code>: mengirim hasil keluar</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def fahrenheit(c):
+    return c * 9 / 5 + 32
+
+dieng = fahrenheit(9)
+print(f"Dieng: {dieng}")
+print(f"Jakarta: {fahrenheit(40)}")</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Dieng: 48.2
+Jakarta: 104.0</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:14px;">
+        <span class="ico">🔑</span>
+        <span>Hasil <code class="mono">return</code> bisa <b>disimpan</b> di variabel atau <b>dipakai langsung</b> dalam ekspresi</span>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn fragment fade-up">
+    <span class="ico">⚠️</span>
+    <span><b><code class="mono">print</code> ≠ <code class="mono">return</code></b> — print hanya menampilkan ke layar; return mengembalikan nilai untuk dipakai program</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Poin paling sering bikin jatuh pemula: print vs return. Demo: fungsi yang hanya print → hasilnya tak bisa dihitung (None); fungsi return → x = fahrenheit(9) lalu x * 2 jalan mulus. Rumus C→F bisa dihitung bareng di papan.</aside>
+</section>
+
+<!-- ═══════════ 12 · RETURN BERSYARAT + MULTIPLE ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 4 · variasi return</div>
+  <h2>Return bersyarat &amp; multiple values</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Beberapa <code class="mono">return</code> — pilih satu jalur</h3>
+      <pre><code class="language-python sm">def cek_angka(x):
+    if x &gt; 0:
+        return "Positif"
+    elif x &lt; 0:
+        return "Negatif"
+    else:
+        return "Nol"</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Positif
+Negatif
+Nol</pre>
+      </div>
+    </div>
+    <div class="col">
+      <h3>Satu <code class="mono">return</code>, banyak nilai</h3>
+      <pre><code class="language-python sm">def hitung(a, b):
+    tambah = a + b
+    kali = a * b
+    return tambah, kali
+x, y = hitung(3, 4)
+print("Jumlah:", x)
+print("Perkalian:", y)</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Jumlah: 7
+Perkalian: 12</pre>
+      </div>
+    </div>
+  </div>
+  <div class="callout fragment fade-up">
+    <span class="ico">💡</span>
+    <span>Koma pada <code class="mono">return tambah, kali</code> membentuk <b>tuple</b> — bisa di-<b>unpack</b> ke dua variabel</span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Kiri: return pertama yang tercapai menang — sisanya dilewati (butuh 3 pemanggilan untuk 3 output). Kanan: kuis — apa isi <code class="mono">hasil = hitung(5, 6)</code>? Tuple <code class="mono">(11, 30)</code>. Unpacking = membuka paket ke variabel terpisah.</aside>
+</section>
+
+<!-- ═══════════ 13 · BEST PRACTICES ═══════════ -->
+<section>
+  <div class="kicker">Topik 5 · best practices</div>
+  <h2>Menulis fungsi yang baik</h2>
+  <div class="cards" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="card">
+      <h3>✏️ Nama jelas</h3>
+      <p><span class="ok">✓</span> <code class="mono">hitung_rata_rata(nilai)</code><br><span class="err">✗</span> <code class="mono">hr(nl)</code><br>lowercase + underscore, mencerminkan tugasnya</p>
+    </div>
+    <div class="card o">
+      <h3>🎯 Satu fungsi, satu tugas</h3>
+      <p><span class="ok">✓</span> <code class="mono">hitung_rata_rata()</code> + <code class="mono">tentukan_kelulusan()</code><br><span class="err">✗</span> <code class="mono">proses_nilai()</code> yang mengerjakan semuanya</p>
+    </div>
+    <div class="card">
+      <h3>📄 Docstring</h3>
+      <p><code class="mono">"""Menghitung pangkat."""</code><br>Baca kembali via <code class="mono">f.__doc__</code> — dokumentasi ikut kode</p>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="ico">🧠</span>
+    <span>Fungsi = <b>alat di kotak perkakas</b>: label yang jelas, satu alat satu guna, ada buku panduan</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Tanya: mana yang lebih mudah dibaca 6 bulan lagi? Fungsi panjang yang "kerjain semua" terasa hebat saat ditulis, tapi sulit diuji dan dirawat. Docstring: 3 tanda kutip, baris pertama ringkas — tujuan, parameter, return.</aside>
+</section>
+
+<!-- ═══════════ 14 · STUDI KASUS KALKULATOR ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 6 · studi kasus</div>
+  <h2>Kalkulator sederhana: fungsi kecil bekerja sama</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python xs">def tambah(a, b):
+    return a + b
+def bagi(a, b):
+    if b == 0:
+        return "Error: Pembagian dengan nol"
+    return a / b
+def kalkulator(operasi, a, b):
+    if operasi == '+':
+        return tambah(a, b)
+    elif operasi == '/':
+        return bagi(a, b)
+    else:
+        return "Error: Operasi tidak valid"</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <pre><code class="language-python sm">print(kalkulator('+', 10, 5))
+print(kalkulator('/', 10, 5))
+print(kalkulator('/', 10, 0))
+print(kalkulator('%', 10, 5))</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>15
+2.0
+Error: Pembagian dengan nol
+Error: Operasi tidak valid</pre>
+      </div>
+    </div>
+  </div>
+  <div class="callout fragment fade-up">
+    <span class="ico">⚡</span>
+    <span>Modularitas nyata: <code class="mono">kalkulator()</code> memanggil <code class="mono">tambah()</code> &amp; <code class="mono">bagi()</code></span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Live demo jalankan test-nya. Sorot: bagi() menjaga diri sendiri dari pembagian nol; else menolak operasi aneh. Tantangan: lengkapi '-' dan '*' — akan jadi latihan. Ini persis pola program besar: fungsi besar mengoordinasikan fungsi kecil.</aside>
+</section>
+
+<!-- ═══════════ 15 · STUDI KASUS DATA ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 6 · studi kasus</div>
+  <h2>Memproses data: saring → hitung → tampilkan</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python xs">data = [
+    {"usia": 17, "kota": "Jakarta"},
+    {"usia": 16, "kota": "Bandung"},
+    {"usia": 18, "kota": "Surabaya"},
+    {"usia": 15, "kota": "Jakarta"},
+    {"usia": 17, "kota": "Bandung"},
+]
+
+def filter_kota(data, kota):
+    hasil = []
+    for item in data:
+        if item["kota"] == kota:
+            hasil.append(item)
+    return hasil</code></pre>
+    </div>
+    <div class="col">
+      <pre><code class="language-python xs">def rata_usia(data):
+    total = 0
+    for p in data:
+        total += p["usia"]
+    return total / len(data)
+jkt = filter_kota(data, "Jakarta")
+print("Semua:", len(data), "org,",
+      "rata-rata", rata_usia(data))
+print("Jakarta:", len(jkt), "org,",
+      "rata-rata", rata_usia(jkt))</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>Semua: 5 org, rata-rata 16.6
+Jakarta: 2 org, rata-rata 16.0</pre>
+      </div>
+    </div>
+  </div>
+  <div class="callout fragment fade-up">
+    <span class="ico">🔍</span>
+    <span>Pola umum di dunia nyata: nanti <code class="mono">data</code> dari file/API (Bab 11+) — fungsinya tetap sama</span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Tunjukkan reuse: <code class="mono">rata_usia()</code> dipanggil 2× dengan input beda — itu inti fungsi. Trace cepat filter: list kosong → isi yang cocok → return. Sebut: dictionary &amp; list dipelajari tuntas di Bab 10 — hari ini cukup pahami idenya.</aside>
+</section>
+
+<!-- ═══════════ 16 · DECORATOR ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 6 · sekilas lanjutan</div>
+  <h2>Sekilas: decorator <code class="mono">@</code></h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">def log(fn):
+    def bungkus():
+        print("--&gt; panggil", fn.__name__)
+        fn()
+        print("&lt;-- selesai")
+    return bungkus
+
+@log
+def sapa():
+    print("Halo!")
+sapa()</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>--&gt; panggil sapa
+Halo!
+&lt;-- selesai</pre>
+      </div>
+      <p class="fragment fade-up" style="font-size:25px;margin-top:14px;color:var(--ink-soft);">Baris <code class="mono">@log</code> sama saja dengan:</p>
+      <pre class="fragment fade-up"><code class="language-python">sapa = log(sapa)</code></pre>
+      <p class="fragment fade-up" style="font-size:25px;color:var(--ink-soft);">Fungsi adalah <b>objek</b> — bisa disimpan &amp; dikirim seperti data</p>
+    </div>
+  </div>
+  <div class="callout fragment fade-up">
+    <span class="ico">🔮</span>
+    <span><b><code class="mono">@sesuatu</code> = "ubah / daftarkan fungsi ini"</b> — contoh nyata: <code class="mono">@app.route("/")</code> di Flask (Bab 18). Cukup kenali dulu ✋</span>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Fungsi dalam Python adalah objek biasa — bisa dibungkus fungsi lain TANPA mengubah kodenya. Jelaskan alur: sapa() sekarang menunjuk bungkus → cetak pesan → panggil asli → cetak lagi. Tegaskan: belum wajib bisa menulis; cukup tidak panik saat melihat @ di kode orang.</aside>
+</section>
+
+<!-- ═══════════ 17 · RINGKASAN ═══════════ -->
+<section>
+  <div class="kicker">Penutup bab</div>
+  <h2>Ringkasan Bab 9</h2>
+  <div class="cards">
+    <div class="card"><h3>def &amp; pemanggilan</h3><p>Tulis sekali, panggil kapan saja — <code class="mono">def</code> + indentasi, aktif saat dipanggil</p></div>
+    <div class="card o"><h3>Parameter</h3><p>Biasa · default <code class="mono">"-"</code> · <code class="mono">*args</code> (tuple) · <code class="mono">**kwargs</code> (dict)</p></div>
+    <div class="card o"><h3>return</h3><p>Mengirim nilai keluar fungsi — bersyarat, multiple values, unpacking</p></div>
+    <div class="card"><h3>Best practices</h3><p>Nama jelas · satu fungsi satu tugas · docstring · fungsi = modularitas</p></div>
+  </div>
+  <div class="callout">
+    <span class="ico">🧭</span>
+    <span>Jebakan klasik: lupa <code class="mono">()</code> saat memanggil · jumlah argumen tak cocok → <b>TypeError</b> · mengira <code class="mono">print</code> = <code class="mono">return</code> · default sebelum parameter biasa</span>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Kuis kilat: (1) *args jadi tuple atau dict? (tuple). (2) Beda parameter vs argumen? (definisi vs nilai nyata). (3) print vs return? (tampilkan vs mengembalikan). Fungsi = bekal wajib untuk semua bab berikutnya.</aside>
+</section>
+
+<!-- ═══════════ 18 · LATIHAN ═══════════ -->
+<section class="compact">
+  <div class="kicker">Tugas</div>
+  <h2>Latihan mandiri</h2>
+  <div class="cards" style="grid-template-columns:1fr;gap:14px;margin-top:14px;">
+    <div class="card" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">1</span>
+      <span><b><code class="mono">luas_lingkaran(r)</code></b> — kembalikan hasil <code class="mono">3.14 * r * r</code>, tampilkan untuk r = 7</span>
+    </div>
+    <div class="card o" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">2</span>
+      <span><b><code class="mono">sapa_waktu(nama, waktu="pagi")</code></b> — uji dengan dan tanpa <code class="mono">waktu</code>, lalu pakai keyword argumen</span>
+    </div>
+    <div class="card" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">3</span>
+      <span><b><code class="mono">statistik(*angka)</code></b> — hitung rata-rata dari berapa pun angka via <code class="mono">*args</code></span>
+    </div>
+    <div class="card o" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">4</span>
+      <span><b><code class="mono">profil(**info)</code></b> — cetak pasangan <code class="mono">key : value</code> via <code class="mono">**kwargs</code></span>
+    </div>
+    <div class="card" style="display:flex;gap:18px;align-items:center;padding:11px 20px;">
+      <span style="width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">5</span>
+      <span><b>Kalkulator lengkap</b> — lengkapi studi kasus dengan <code class="mono">'-'</code> dan <code class="mono">'*'</code> + penanganan pembagian nol</span>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:10px;">
+    <span class="ico">🏁</span>
+    <span>Pola umum: <b>definisikan → panggil → cek hasil</b> — setiap latihan hanya satu fungsi kecil</span>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Latihan 1–2 melatih return &amp; default; 3–4 melatih *args/**kwargs; 5 melanjutkan kalkulator slide 14. Soal 5 bonus: bungkus dengan menu while True dari Bab 8. Kumpulkan pertemuan depan.</aside>
+</section>
+
+<!-- ═══════════ 19 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 9 selesai 🎉</div>
+  <h1 style="font-size:84px;">Terima kasih! 🙌</h1>
+  <p class="sub">Logika kini bisa <b>dibungkus</b> jadi blok reusable — fondasi semua proyek besar.</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;">
+    <span class="chip">Selanjutnya →</span>
+    <span class="chip o">Bab 10: Struktur Data</span>
+    <span class="chip">list · tuple · dict · set</span>
+  </div>
+  <p class="credit">Bab 9 · Fungsi pada Python — Buku Pegangan Python</p>
+  <aside class="notes">⏱ ±1 menit. Roadmap: fungsi + struktur data (list, tuple, dict, set) = dua alat utama program nyata — materi data eksternal tadi baru terasa lengkap setelah Bab 10. Ingatkan latihan 1–5 dikumpulkan pertemuan depan.</aside>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>

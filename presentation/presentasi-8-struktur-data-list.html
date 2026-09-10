@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bab 10: Struktur Data List</title>
+<!--
+  Presentasi 8 — Bab 10 "Struktur Data di Python" · Bagian 1/2: List
+  Durasi: ±30 menit | Layout: 1280x720 (720p)
+  Palet : ivory + navy (aksen utama) + cyan (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#3A2620;
+    --ink-soft:#7A6A5E;
+    --accent:#1A237E;
+    --accent-dark:#0E1445;
+    --accent-tint:#DFE3F9;
+    --accent2:#00838F;
+    --accent2-dark:#005662;
+    --accent2-tint:#DCF0F2;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#111A3D;
+    --terminal-ink:#BFE9F2;
+    --ok:#2E7D32;
+    --err:#C62828;
+    --line:rgba(58,38,32,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    background:
+      radial-gradient(1100px 700px at 88% -8%, var(--accent-tint) 0, rgba(223,227,249,0) 60%),
+      radial-gradient(1000px 650px at -8% 108%, var(--accent2-tint) 0, rgba(220,240,242,0) 55%),
+      var(--bg);
+  }
+  .reveal{font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;}
+  .reveal .slides{text-align:left;}
+  .reveal .slides section{height:100%;width:100%;box-sizing:border-box;padding:44px 64px 34px;display:flex;flex-direction:column;}
+  .slide-center{align-items:center;justify-content:center;text-align:center;}
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}
+  .reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}
+  .reveal h2::after{content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);}
+  .reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}
+  .reveal p{margin:12px 0 0;line-height:1.45;}
+  .kicker{font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+  .sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}
+  .reveal li{margin:13px 0;line-height:1.4;}
+  .reveal ul li::marker{color:var(--accent);font-size:1.15em;}
+  .reveal ol li::marker{color:var(--accent);font-weight:700;}
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}
+  .reveal pre code{display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;background:var(--code-bg);color:var(--ink);border:2px solid var(--line);border-left:10px solid var(--accent);}
+  .hljs{background:var(--code-bg);color:var(--ink);}
+  .hljs-keyword,.hljs-literal{color:var(--accent-dark);font-weight:600;}
+  .hljs-built_in{color:var(--accent2-dark);font-weight:600;}
+  .hljs-string{color:#A66B00;}.hljs-number{color:#6D4C41;}.hljs-comment{color:#A1887F;font-style:italic;}.hljs-params,.hljs-title{color:var(--ink);}
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}
+  .terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}.terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}
+  .dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}
+  .terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}
+  .terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}.terminal .in{color:#FFF;font-weight:600;}
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}.col{flex:1;min-width:0;}.col-narrow{flex:.85;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}
+  .card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}.card.o{border-top-color:var(--accent2);}.card h3{margin:0 0 6px;}.card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}.card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}
+  .ok{color:var(--ok);font-weight:600;}.err{color:var(--err);font-weight:600;}
+  .callout{display:flex;gap:16px;align-items:flex-start;margin-top:16px;background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;padding:14px 20px;font-size:27px;line-height:1.4;}.callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}.callout .ico{font-size:32px;line-height:1.15;}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}.chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}.chip.o{border-color:var(--accent2);}
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}.agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}.agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}.agenda .item:nth-child(even) .num{background:var(--accent2);}.agenda .t{font-size:26px;font-weight:700;line-height:1.2;}.agenda .s{font-size:20px;color:var(--ink-soft);}
+  .reveal table.truth{border-collapse:collapse;margin:14px auto 0;font-size:27px;}.reveal table.truth th{padding:9px 26px;font-weight:700;color:#fff;}.reveal table.truth th.r{background:var(--accent);}.reveal table.truth th.o{background:var(--accent2);}.reveal table.truth td{padding:8px 26px;border-bottom:2px solid var(--line);text-align:center;font-family:'Fira Code',monospace;}.reveal table.truth tr:last-child td{border-bottom:none;}.tv{color:var(--ok);font-weight:700;}.fv{color:var(--err);font-weight:700;}
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}.credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}
+  .xform{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;}.xform .box{font-family:'Fira Code',monospace;font-size:34px;font-weight:600;background:#FFFDF6;border:3px solid var(--line);border-radius:14px;padding:16px 30px;}.xform .box.hot{border-color:var(--accent);background:var(--accent-tint);}.xform .arr{font-size:44px;font-weight:700;color:var(--accent2);}
+  .reveal .controls{color:var(--accent);}.reveal .progress{color:var(--accent);height:9px;}.reveal .slide-number{font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;background:rgba(58,38,32,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;}
+  .reveal section.compact{padding:34px 56px 26px;}.reveal .compact .cols{margin-top:10px;}.reveal .compact ul,.reveal .compact ol{margin-top:6px;}.reveal .compact li{margin:6px 0;}.reveal .compact h3{font-size:27px;margin-bottom:4px;}.reveal .compact .callout{margin-top:12px;padding:10px 18px;font-size:24px;line-height:1.35;}.reveal .compact .callout .ico{font-size:28px;}.reveal .compact .cards{margin-top:12px;}.reveal .compact .card{padding:12px 18px;}.reveal .compact .terminal{margin-top:12px;padding:12px 20px 14px;}.reveal .compact .terminal pre{font-size:21px;}.reveal pre code.sm{font-size:22px;}.reveal pre code.xs{font-size:19px;}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 10 · Bagian 1/2</div>
+  <h1>Struktur Data: List</h1>
+  <p class="sub">Satu nama, banyak nilai — terurut dan bisa diubah</p>
+  <div class="terminal title-terminal">
+    <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">python</span></div>
+    <pre>&gt;&gt;&gt; lemari = ['buku', 2, True]
+&gt;&gt;&gt; lemari.append('pensil')
+&gt;&gt;&gt; lemari
+['buku', 2, True, 'pensil']</pre>
+  </div>
+  <div class="chips" style="justify-content:center;"><span class="chip">indeks</span><span class="chip o">mutable</span><span class="chip">method list</span><span class="chip o">list bersarang</span></div>
+  <p class="credit">Durasi ±30 menit · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Buka dengan analogi lemari berlaci: satu lemari dapat menyimpan banyak barang, tiap laci punya nomor. Teaser menunjukkan list dapat bertambah tanpa membuat variabel baru.</aside>
+</section>
+
+<!-- ═══════════ 2 · AGENDA ═══════════ -->
+<section>
+  <div class="kicker">Peta sesi</div><h2>Empat hal yang kita pelajari</h2>
+  <div class="agenda">
+    <div class="item"><span class="num">1</span><span><span class="t">Dari nilai ke koleksi</span><br><span class="s">primitif vs non-primitif</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Membuat &amp; mengakses</span><br><span class="s"><code class="mono">[]</code>, indeks positif dan negatif</span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t">Memodifikasi list</span><br><span class="s">ganti, tambah, hapus, gabung</span></span></div>
+    <div class="item"><span class="num">4</span><span><span class="t">Memakai list</span><br><span class="s">hari, pesanan, dan matriks</span></span></div>
+  </div>
+  <div class="callout"><span class="ico">🔗</span><span>Bab 9 memberi kita <b>fungsi</b>. Sekarang fungsi dan perulangan akan bekerja pada <b>sekumpulan data</b>.</span></div>
+  <aside class="notes">⏱ ±1.5 menit. Bacakan peta sesi. Ingatkan siswa bahwa list sudah sempat muncul pada split() dan contoh fungsi; sesi ini membedahnya secara khusus.</aside>
+</section>
+
+<!-- ═══════════ 3 · KATEGORI DATA ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · gambaran besar</div><h2>Satu nilai atau kumpulan nilai?</h2>
+  <div class="cards">
+    <div class="card"><h3>⚛️ Data sederhana</h3><p>Satu nilai: <code class="mono">5</code>, <code class="mono">3.14</code>, <code class="mono">True</code>. Di Python, satu karakter pun memakai string: <code class="mono">'A'</code>.</p></div>
+    <div class="card o"><h3>🧺 Struktur data</h3><p>Banyak nilai dalam satu wadah: <b>list</b>, tuple, dan dictionary. Isinya dapat diakses dan diolah bersama.</p></div>
+  </div>
+  <div class="xform"><span class="box">nilai1 · nilai2 · nilai3</span><span class="arr">⟶</span><span class="box hot">[nilai1, nilai2, nilai3]</span></div>
+  <div class="callout fragment fade-up"><span class="ico">💡</span><span>Struktur data mengurangi banyak variabel terpisah dan membuat data mudah diulang dengan <code class="mono">for</code>.</span></div>
+  <aside class="notes">⏱ ±2 menit. Gunakan analogi atom dan molekul dari buku. Tanya: untuk menyimpan 30 nilai siswa, lebih enak 30 variabel atau satu list? Tekankan Python tidak punya tipe char terpisah.</aside>
+</section>
+
+<!-- ═══════════ 4 · DEKLARASI ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · deklarasi</div><h2>List ditulis dengan kurung siku</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">lemari = ['a', 2, 2.2, 2 == 2, 'akhir']
+print(lemari)
+print(type(lemari))</code></pre></div>
+    <div class="col col-narrow">
+      <div class="terminal fragment fade-up"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>['a', 2, 2.2, True, 'akhir']
+&lt;class 'list'&gt;</pre></div>
+      <ul><li class="fragment fade-up">Elemen dipisahkan dengan <b>koma</b></li><li class="fragment fade-up">Satu list boleh berisi tipe yang <b>berbeda</b></li><li class="fragment fade-up"><code class="mono">2 == 2</code> dihitung menjadi <code class="mono tv">True</code></li></ul>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Tunjuk pasangan kurung siku dan koma. Kuis sebelum menjalankan: elemen keempat tersimpan sebagai ekspresi atau hasilnya? Jawab: hasil boolean True.</aside>
+</section>
+
+<!-- ═══════════ 5 · INDEKS ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 2 · akses</div><h2>Setiap elemen punya indeks</h2>
+  <svg viewBox="0 0 940 150" style="width:100%;margin-top:6px;">
+    <g font-family="Fira Code,monospace" text-anchor="middle">
+      <rect x="10" y="34" width="170" height="68" rx="10" fill="#DFE3F9" stroke="#1A237E" stroke-width="3"/><rect x="195" y="34" width="170" height="68" rx="10" fill="#FFFDF6" stroke="#C9BFAF" stroke-width="2"/><rect x="380" y="34" width="170" height="68" rx="10" fill="#FFFDF6" stroke="#C9BFAF" stroke-width="2"/><rect x="565" y="34" width="170" height="68" rx="10" fill="#FFFDF6" stroke="#C9BFAF" stroke-width="2"/><rect x="750" y="34" width="180" height="68" rx="10" fill="#DCF0F2" stroke="#00838F" stroke-width="3"/>
+      <g font-size="27" font-weight="700" fill="#3A2620"><text x="95" y="77">'a'</text><text x="280" y="77">2</text><text x="465" y="77">2.2</text><text x="650" y="77">True</text><text x="840" y="77">'akhir'</text></g>
+      <g font-size="21" font-weight="600" fill="#00838F"><text x="95" y="25">0</text><text x="280" y="25">1</text><text x="465" y="25">2</text><text x="650" y="25">3</text><text x="840" y="25">4</text><text x="95" y="135">-5</text><text x="280" y="135">-4</text><text x="465" y="135">-3</text><text x="650" y="135">-2</text><text x="840" y="135">-1</text></g>
+    </g>
+  </svg>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">print(lemari[0])
+print(lemari[3])
+print(lemari[-1])</code></pre></div>
+    <div class="col col-narrow"><div class="terminal fragment fade-up"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>a
+True
+akhir</pre></div><div class="callout fragment fade-up"><span class="ico">🔑</span><span>Awal = <code class="mono">0</code> · terakhir = <code class="mono">-1</code></span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Gunakan diagram untuk tebak cepat: indeks 2? -2? Minta siswa menunjuk sebelum fragmen output tampil. Tekankan indeks adalah posisi, bukan nomor urut manusia.</aside>
+</section>
+
+<!-- ═══════════ 6 · MUTABLE ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · sifat utama</div><h2>List bersifat <em>mutable</em></h2>
+  <div class="xform"><span class="box">lemari[4] = 'akhir'</span><span class="arr">⟶</span><span class="box hot">lemari[4] = 4000</span></div>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">lemari = ['a', 2, 2.2, True, 'akhir']
+lemari[4] = 4000
+print(lemari)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal fragment fade-up"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>['a', 2, 2.2, True, 4000]</pre></div><div class="callout fragment fade-up"><span class="ico">💡</span><span><b>Mutable</b> = isi dapat diubah setelah list dibuat.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Analogi laci: lemari tetap sama, barang di laci ke-4 diganti. Kuis: apakah jumlah elemen berubah? Tidak, tetap lima; yang berubah hanya nilainya.</aside>
+</section>
+
+<!-- ═══════════ 7 · TAMBAH ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · menambah</div><h2><code class="mono">append()</code> vs <code class="mono">insert()</code></h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">lemari = ['a', 2, 2.2, True, 4000]
+
+lemari.append('tambahan1')
+lemari.insert(3, 'tambahan2')
+print(lemari)</code></pre></div>
+    <div class="col col-narrow">
+      <div class="cards" style="grid-template-columns:1fr;margin-top:0;"><div class="card"><h3>append(nilai)</h3><p>Tambah satu elemen di <b>akhir</b>.</p></div><div class="card o"><h3>insert(indeks, nilai)</h3><p>Sisipkan elemen pada <b>posisi tertentu</b>.</p></div></div>
+      <div class="terminal fragment fade-up"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>['a', 2, 2.2, 'tambahan2',
+ True, 4000, 'tambahan1']</pre></div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Live trace: jalankan setelah append, lalu setelah insert. Tanyakan mengapa True bergeser dari indeks 3 ke 4: elemen baru disisipkan, bukan menimpa.</aside>
+</section>
+
+<!-- ═══════════ 8 · HAPUS ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 3 · menghapus</div><h2>Tiga cara mengurangi isi list</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python sm">data = ['a', 2, 2.2, True, 4000]
+
+data.remove(2)  # hapus NILAI 2
+print(data)
+
+data.pop()      # hapus elemen terakhir
+print(data)
+
+data.clear()    # hapus semua elemen
+print(data)</code></pre></div>
+    <div class="col col-narrow">
+      <div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output bertahap</span></div><pre>['a', 2.2, True, 4000]
+['a', 2.2, True]
+[]</pre></div>
+      <ul><li class="fragment fade-up"><code class="mono">remove(x)</code>: cari <b>nilai</b></li><li class="fragment fade-up"><code class="mono">pop()</code>: ambil elemen terakhir</li><li class="fragment fade-up"><code class="mono">clear()</code>: kosongkan list</li></ul>
+    </div>
+  </div>
+  <div class="callout warn fragment fade-up"><span class="ico">⚠️</span><span><code class="mono">remove(2)</code> berarti hapus <b>nilai 2</b>, bukan elemen pada indeks 2.</span></div>
+  <aside class="notes">⏱ ±2 menit. Ini jebakan utama. Tanya: setelah remove(2), apakah 2.2 ikut hilang? Tidak, Python mencocokkan nilai. Demo pop(0) sebagai variasi bila waktu cukup.</aside>
+</section>
+
+<!-- ═══════════ 9 · COPY EXTEND ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · menyalin &amp; menggabungkan</div><h2><code class="mono">copy()</code> lalu <code class="mono">extend()</code></h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">lst1 = [1, 2, 3]
+lst2 = [4, 5, 6]
+
+lst3 = lst1.copy()
+lst3.extend(lst2)
+
+print(lst1)
+print(lst3)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>[1, 2, 3]
+[1, 2, 3, 4, 5, 6]</pre></div><div class="callout fragment fade-up"><span class="ico">🔗</span><span><code class="mono">copy()</code> membuat list baru; <code class="mono">extend()</code> menambahkan semua elemen list lain.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±1.5 menit. Perhatikan lst1 tetap tiga elemen karena yang diperpanjang adalah salinannya. Bandingkan extend([4,5]) dengan append([4,5]): extend menambah elemen satu-satu, append memasukkan satu list bersarang.</aside>
+</section>
+
+<!-- ═══════════ 10 · METODE PETA ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · peta method</div><h2>Pilih operasi yang tepat</h2>
+  <table class="truth">
+    <thead><tr><th class="r">Tujuan</th><th class="o">Method</th><th class="r">Contoh</th></tr></thead>
+    <tbody>
+      <tr><td>Tambah di akhir</td><td>append</td><td>data.append('x')</td></tr>
+      <tr><td>Sisip di posisi</td><td>insert</td><td>data.insert(1, 'x')</td></tr>
+      <tr><td>Tambah banyak</td><td>extend</td><td>data.extend([4, 5])</td></tr>
+      <tr><td>Hapus nilai</td><td>remove</td><td>data.remove('x')</td></tr>
+      <tr><td>Ambil/hapus posisi</td><td>pop</td><td>data.pop()</td></tr>
+      <tr><td>Kosongkan</td><td>clear</td><td>data.clear()</td></tr>
+    </tbody>
+  </table>
+  <div class="callout fragment fade-up"><span class="ico">🧭</span><span>Tentukan dulu: <b>tambah, sisip, gabung, atau hapus?</b> Baru pilih method.</span></div>
+  <aside class="notes">⏱ ±2 menit. Jadikan kuis lisan: guru sebut tujuan, siswa jawab method. Contoh: “tambah pesanan di belakang?” append. “hapus nasi goreng berdasarkan nama?” remove.</aside>
+</section>
+
+<!-- ═══════════ 11 · HARI ═══════════ -->
+<section>
+  <div class="kicker">Topik 4 · studi kasus</div><h2>Nomor hari manusia → indeks Python</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python">hari = ['senin', 'selasa', 'rabu',
+        'kamis', "jum'at", 'sabtu', 'ahad']
+
+idx_hari = int(input("Masukkan Index Hari (1-7): "))
+if 1 &lt;= idx_hari &lt;= 7:
+    print('Hari ini adalah hari {}!'
+          .format(hari[idx_hari - 1]))</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Terminal</span></div><pre>Masukkan Index Hari (1-7): <span class="in">5</span>
+Hari ini adalah hari jum'at!</pre></div><div class="callout fragment fade-up"><span class="ico">🔑</span><span>Pengguna memilih 1–7, tetapi indeks list 0–6: gunakan <code class="mono">idx_hari - 1</code>.</span></div></div>
+  </div>
+  <aside class="notes">⏱ ±2.5 menit. Trace input 5: lolos validasi, 5-1=4, hari[4] adalah jum'at. Tanya: apa yang terjadi untuk 8? Tidak mencetak apa pun karena gagal kondisi.</aside>
+</section>
+
+<!-- ═══════════ 12 · PESANAN ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 4 · list bertumbuh</div><h2>Program pesanan: kumpulkan, lalu tampilkan</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python xs">pesanan = []
+control = 'y'
+nama = input('Masukkan Identitas: ')
+while control == 'y':
+    item = input('Pesanan: ')
+    pesanan.append(item)
+    control = input('Pesan lagi? (y/n) ')
+
+print(f'Pelanggan {nama} memesan:')
+for item in pesanan:
+    print('-&gt;&gt;', item)</code></pre></div>
+    <div class="col col-narrow"><div class="terminal"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Terminal</span></div><pre>Masukkan Identitas: <span class="in">Alya</span>
+Pesanan: <span class="in">bakso</span>
+Pesan lagi? (y/n) <span class="in">y</span>
+Pesanan: <span class="in">es teh</span>
+Pesan lagi? (y/n) <span class="in">n</span>
+Pelanggan Alya memesan:
+-&gt;&gt; bakso
+-&gt;&gt; es teh</pre></div></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">⚡</span><span>Pola penting: <b>list kosong → append dalam while → baca dengan for</b>.</span></div>
+  <aside class="notes">⏱ ±2.5 menit. Trace perubahan pesanan di papan: [] → ['bakso'] → ['bakso','es teh']. Tunjukkan while mengumpulkan, for menampilkan; list menjadi jembatan keduanya.</aside>
+</section>
+
+<!-- ═══════════ 13 · MULTIDIMENSI ═══════════ -->
+<section class="compact">
+  <div class="kicker">Topik 4 · list bersarang</div><h2>List di dalam list: matriks 3 × 3</h2>
+  <div class="cols">
+    <div class="col"><pre><code class="language-python sm">sudoku = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+print(sudoku[0][0])
+print(sudoku[1][2])</code></pre><div class="terminal fragment fade-up"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>1
+6</pre></div></div>
+    <div class="col"><pre><code class="language-python sm">for baris in sudoku:
+    for nilai in baris:
+        print(nilai, end=" ")
+    print()</code></pre><div class="terminal fragment fade-up"><div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div><pre>1 2 3
+4 5 6
+7 8 9</pre></div></div>
+  </div>
+  <div class="callout fragment fade-up"><span class="ico">🧠</span><span><code class="mono">sudoku[baris][kolom]</code> — indeks pertama memilih list baris, indeks kedua memilih nilai.</span></div>
+  <aside class="notes">⏱ ±2.5 menit. Gambar koordinat baris-kolom. Kuis: sudoku[2][1]? (8). Trace nested loop: loop luar berpindah baris, loop dalam mencetak setiap nilai.</aside>
+</section>
+
+<!-- ═══════════ 14 · RINGKASAN ═══════════ -->
+<section>
+  <div class="kicker">Ringkasan</div><h2>List dalam empat kartu</h2>
+  <div class="cards">
+    <div class="card"><h3>🧺 Koleksi</h3><p><code class="mono">[a, b, c]</code> menyimpan banyak nilai dan boleh mencampur tipe.</p></div>
+    <div class="card o"><h3>🔢 Terurut</h3><p>Akses dengan indeks mulai <code class="mono">0</code>; <code class="mono">-1</code> berarti elemen terakhir.</p></div>
+    <div class="card o"><h3>✏️ Mutable</h3><p>Isi dapat diganti, ditambah, dihapus, disalin, dan digabung.</p></div>
+    <div class="card"><h3>🪆 Bersarang</h3><p>List dapat berisi list lain: akses memakai <code class="mono">[baris][kolom]</code>.</p></div>
+  </div>
+  <div class="callout warn"><span class="ico">⚠️</span><span>Jebakan klasik: indeks mulai 0 · <code class="mono">remove(x)</code> menghapus nilai · <code class="mono">insert()</code> menyisipkan, bukan mengganti.</span></div>
+  <aside class="notes">⏱ ±1.5 menit. Kuis kilat empat jawaban: simbol list? []; indeks terakhir? -1; tambah akhir? append; kosongkan? clear.</aside>
+</section>
+
+<!-- ═══════════ 15 · LATIHAN ═══════════ -->
+<section class="compact">
+  <div class="kicker">Tugas</div><h2>Latihan mandiri</h2>
+  <div class="cards" style="grid-template-columns:1fr;gap:14px;margin-top:14px;">
+    <div class="card" style="display:flex;gap:18px;align-items:center;padding:11px 20px;"><span style="width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">1</span><span>Buat list <b>5 mata pelajaran</b>; tampilkan elemen pertama, ketiga, dan terakhir.</span></div>
+    <div class="card o" style="display:flex;gap:18px;align-items:center;padding:11px 20px;"><span style="width:50px;height:50px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">2</span><span>Mulai dari <code class="mono">belanja = []</code>; tambah 3 item, sisipkan 1 item di indeks 1, lalu hapus satu nilai.</span></div>
+    <div class="card" style="display:flex;gap:18px;align-items:center;padding:11px 20px;"><span style="width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">3</span><span>Buat program input <b>3 nilai</b> ke list, lalu hitung total dengan <code class="mono">for</code>.</span></div>
+    <div class="card o" style="display:flex;gap:18px;align-items:center;padding:11px 20px;"><span style="width:50px;height:50px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none;">4</span><span>Buat matriks 2 × 3 dan tampilkan semua elemennya dengan <b>nested loop</b>.</span></div>
+  </div>
+  <div class="callout"><span class="ico">🏁</span><span>Selalu cetak list setelah satu perubahan agar jejaknya mudah diperiksa.</span></div>
+  <aside class="notes">⏱ ±2 menit. Latihan dikerjakan berurutan. Nomor 1–2 fokus indeks dan method; nomor 3–4 menggabungkan list dengan perulangan Bab 8.</aside>
+</section>
+
+<!-- ═══════════ 16 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 10 · Bagian 1 selesai 🎉</div><h1 style="font-size:84px;">List siap dipakai!</h1>
+  <p class="sub">Kumpulkan data, ubah isinya, lalu olah dengan perulangan.</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;"><span class="chip">Selanjutnya →</span><span class="chip o">Tuple: data tetap</span><span class="chip">Dictionary: key → value</span></div>
+  <p class="credit">Bab 10 · Struktur Data — Bagian 1/2</p>
+  <aside class="notes">⏱ ±1 menit. Tutup dengan satu kalimat: list cocok saat isi data mungkin berubah. Teaser pertemuan berikutnya: bagaimana jika data harus tetap, atau ingin dicari memakai nama bukan nomor?</aside>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>

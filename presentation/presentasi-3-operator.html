@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dasar Pemrograman Python — Bab 6: Operator pada Python</title>
+<!--
+  Presentasi 3 — Bab 6 "Operator pada Python"
+  Durasi: ±30 menit | Layout: 1280x720 (720p)
+  Palet : ivory + merah (aksen utama) + oranye (aksen kedua)
+  Navigasi: ← → / spasi · Catatan pembicara: tekan S · Cetak PDF: tambah ?print-pdf
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<style>
+  :root{
+    --bg:#FAF5E9;
+    --ink:#3A2620;
+    --ink-soft:#7A6A5E;
+    --accent:#C62828;        /* merah */
+    --accent-dark:#8E1414;
+    --accent-tint:#FBE3DF;
+    --accent2:#EF6C00;       /* oranye */
+    --accent2-dark:#9C4A00;
+    --accent2-tint:#FDEBD8;
+    --code-bg:#FFFDF6;
+    --terminal-bg:#301B15;
+    --terminal-ink:#FFD9A6;
+    --ok:#2E7D32;
+    --err:#C62828;
+    --line:rgba(58,38,32,.16);
+  }
+  html,body{height:100%;margin:0;}
+  body{
+    background:
+      radial-gradient(1100px 700px at 88% -8%, var(--accent-tint) 0, rgba(251,227,223,0) 60%),
+      radial-gradient(1000px 650px at -8% 108%, var(--accent2-tint) 0, rgba(253,235,216,0) 55%),
+      var(--bg);
+  }
+  .reveal{
+    font-family:'Atkinson Hyperlegible','Trebuchet MS','Segoe UI',sans-serif;
+    font-size:30px;font-weight:400;color:var(--ink);letter-spacing:.2px;
+  }
+  .reveal .slides{ text-align:left; }
+  .reveal .slides section{
+    height:100%;width:100%;box-sizing:border-box;
+    padding:44px 64px 34px;display:flex;flex-direction:column;
+  }
+  .slide-center{align-items:center;justify-content:center;text-align:center;}
+
+  /* ---- Tipografi ---- */
+  .reveal h1{font-size:66px;line-height:1.06;font-weight:700;margin:0 0 18px;color:var(--ink);}
+  .reveal h2{font-size:46px;line-height:1.08;font-weight:700;margin:0 0 8px;color:var(--ink);}
+  .reveal h2::after{
+    content:"";display:block;width:150px;height:8px;border-radius:4px;margin-top:10px;
+    background:linear-gradient(90deg,var(--accent) 0 84px,var(--accent2) 84px 150px);
+  }
+  .reveal h3{font-size:30px;font-weight:700;margin:0 0 6px;color:var(--ink);}
+  .reveal p{margin:12px 0 0;line-height:1.45;}
+  .kicker{
+    font-size:21px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:4px;
+  }
+  .sub{font-size:34px;color:var(--ink-soft);margin-top:10px;}
+
+  /* ---- Daftar ---- */
+  .reveal ul,.reveal ol{margin:10px 0 0;padding-left:44px;}
+  .reveal li{margin:13px 0;line-height:1.4;}
+  .reveal ul li::marker{color:var(--accent);font-size:1.15em;}
+  .reveal ol li::marker{color:var(--accent);font-weight:700;}
+
+  /* ---- Kode ---- */
+  .reveal pre{box-shadow:none;width:100%;margin:14px 0 0;font-size:inherit;}
+  .reveal pre code{
+    display:block;font-family:'Fira Code','Cascadia Code',Consolas,monospace;
+    font-size:25px;line-height:1.5;text-align:left;white-space:pre;tab-size:4;
+    padding:20px 26px;border-radius:12px;max-height:none;overflow:visible;
+    background:var(--code-bg);color:var(--ink);
+    border:2px solid var(--line);border-left:10px solid var(--accent);
+  }
+  .hljs{background:var(--code-bg);color:var(--ink);}
+  .hljs-keyword{color:var(--accent-dark);font-weight:600;}
+  .hljs-literal{color:var(--accent-dark);font-weight:600;}
+  .hljs-built_in{color:var(--accent2-dark);font-weight:600;}
+  .hljs-string{color:#A66B00;}
+  .hljs-number{color:#6D4C41;}
+  .hljs-comment{color:#A1887F;font-style:italic;}
+  .hljs-params,.hljs-title{color:var(--ink);}
+
+  /* ---- Terminal / output ---- */
+  .terminal{margin:14px 0 0;background:var(--terminal-bg);border-radius:12px;padding:14px 22px 16px;color:var(--terminal-ink);}
+  .terminal .t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .terminal .dot{width:14px;height:14px;border-radius:50%;display:inline-block;}
+  .dot.r{background:#FF5F56}.dot.y{background:#FFBD2E}.dot.g{background:#27C93F}
+  .terminal .t-label{margin-left:8px;font-size:17px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);text-transform:uppercase;}
+  .terminal pre{margin:0;white-space:pre-wrap;font-family:'Fira Code',Consolas,monospace;font-size:24px;line-height:1.5;}
+  .terminal .in{color:#FFFFFF;font-weight:600;}
+
+  /* ---- Tata letak ---- */
+  .cols{display:flex;gap:32px;align-items:flex-start;margin-top:14px;flex:1;min-height:0;}
+  .col{flex:1;min-width:0;}
+  .col-narrow{flex:0.85;}
+
+  /* ---- Kartu ---- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}
+  .card{background:#FFFDF6;border:2px solid var(--line);border-top:8px solid var(--accent);border-radius:12px;padding:16px 20px;}
+  .card.o{border-top-color:var(--accent2);}
+  .card h3{margin:0 0 6px;}
+  .card p{margin:0;font-size:26px;line-height:1.4;color:var(--ink-soft);}
+  .card .mono,code.mono{font-family:'Fira Code',Consolas,monospace;}
+
+  .ok{color:var(--ok);font-weight:600;}
+  .err{color:var(--err);font-weight:600;text-decoration:line-through;}
+
+  /* ---- Callout ---- */
+  .callout{
+    display:flex;gap:16px;align-items:flex-start;margin-top:16px;
+    background:var(--accent-tint);border-left:8px solid var(--accent);border-radius:10px;
+    padding:14px 20px;font-size:27px;line-height:1.4;
+  }
+  .callout.warn{background:var(--accent2-tint);border-left-color:var(--accent2);}
+  .callout .ico{font-size:32px;line-height:1.15;}
+
+  /* ---- Chip ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
+  .chip{background:#FFFDF6;border:2.5px solid var(--accent);border-radius:999px;padding:5px 18px;font-size:24px;font-weight:700;color:var(--ink);}
+  .chip.o{border-color:var(--accent2);}
+
+  /* ---- Agenda ---- */
+  .agenda{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;}
+  .agenda .item{display:flex;align-items:center;gap:18px;background:#FFFDF6;border:2px solid var(--line);border-radius:14px;padding:12px 18px;}
+  .agenda .num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:27px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .agenda .item:nth-child(even) .num{background:var(--accent2);color:#fff;}
+  .agenda .t{font-size:26px;font-weight:700;line-height:1.2;}
+  .agenda .s{font-size:20px;color:var(--ink-soft);}
+
+  /* ---- Tabel kebenaran ---- */
+  .reveal table.truth{border-collapse:collapse;margin:14px auto 0;font-size:27px;}
+  .reveal table.truth th{padding:9px 26px;font-weight:700;color:#fff;}
+  .reveal table.truth th.r{background:var(--accent);}
+  .reveal table.truth th.o{background:var(--accent2);}
+  .reveal table.truth td{padding:8px 26px;border-bottom:2px solid var(--line);text-align:center;font-family:'Fira Code',monospace;}
+  .reveal table.truth tr:last-child td{border-bottom:none;}
+  .tv{color:var(--ok);font-weight:700;}
+  .fv{color:var(--err);font-weight:700;}
+
+  /* ---- Slide judul ---- */
+  .title-terminal{max-width:760px;margin-top:28px;text-align:left;}
+  .credit{margin-top:26px;font-size:24px;color:var(--ink-soft);}
+
+  /* ---- Transformasi operator gabungan ---- */
+  .xform{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap;}
+  .xform .box{
+    font-family:'Fira Code',monospace;font-size:34px;font-weight:600;
+    background:#FFFDF6;border:3px solid var(--line);border-radius:14px;padding:16px 30px;
+  }
+  .xform .box.hot{border-color:var(--accent);background:var(--accent-tint);}
+  .xform .arr{font-size:44px;font-weight:700;color:var(--accent2);}
+
+  /* ---- Kontrol reveal ---- */
+  .reveal .controls{color:var(--accent);}
+  .reveal .progress{color:var(--accent);height:9px;}
+  .reveal .slide-number{
+    font-size:20px;font-weight:700;font-family:'Atkinson Hyperlegible',sans-serif;
+    background:rgba(58,38,32,.08);color:var(--ink-soft);padding:3px 12px;border-radius:8px;
+  }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════ 1 · JUDUL ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Buku Pegangan Python · Bab 6</div>
+  <h1>Operator pada Python</h1>
+  <p class="sub">Mengolah nilai: hitung, bandingkan, gabungkan</p>
+  <div class="terminal title-terminal">
+    <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">python</span></div>
+    <pre>&gt;&gt;&gt; 7 ** 3
+343</pre>
+  </div>
+  <div class="chips" style="justify-content:center;">
+    <span class="chip">Aritmatika</span>
+    <span class="chip o">Perbandingan</span>
+    <span class="chip">Logika</span>
+    <span class="chip o">Gabungan</span>
+  </div>
+  <p class="credit">Durasi ±30 menit · SMK Ihsanul Fikri</p>
+  <aside class="notes">⏱ ±1 menit. Teaser slide judul: "7 ** 3 menghasilkan 343 — tanda bintang ganda itu apa?" Jembatan dari Bab 5: kita sudah punya variabel & tipe data, sekarang saatnya mengolahnya.</aside>
+</section>
+
+<!-- ═══════════ 2 · AGENDA ═══════════ -->
+<section>
+  <div class="kicker">Peta sesi</div>
+  <h2>Empat jenis operator hari ini</h2>
+  <div class="agenda">
+    <div class="item"><span class="num">1</span><span><span class="t">Operator Aritmatika</span><br><span class="s"><code class="mono">+ − * / // % **</code> — matematika dasar</span></span></div>
+    <div class="item"><span class="num">2</span><span><span class="t">Operator Perbandingan</span><br><span class="s"><code class="mono">== != &gt; &lt; &gt;= &lt;=</code> — hasil True/False</span></span></div>
+    <div class="item"><span class="num">3</span><span><span class="t">Operator Logika</span><br><span class="s"><code class="mono">and or not</code> — menggabungkan kondisi</span></span></div>
+    <div class="item"><span class="num">4</span><span><span class="t">Operator Gabungan</span><br><span class="s"><code class="mono">+= -= *= …</code> — operasi + penugasan</span></span></div>
+  </div>
+  <div class="callout">
+    <span class="ico">🔗</span>
+    <span>Bab 5: variabel menyimpan nilai. Hari ini: <b>operator memanipulasi nilainya</b> — fondasi percabangan &amp; perulangan.</span>
+  </div>
+  <aside class="notes">⏱ ±1 menit. Bacakan agenda cepat. Tekankan urutan: aritmatika dulu (dasar), lalu perbandingan & logika (pengambilan keputusan), terakhir jalan pintas penulisan.</aside>
+</section>
+
+<!-- ═══════════ 3 · ARITMATIKA DASAR ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · dasar</div>
+  <h2>Aritmatika: <code class="mono">+ − * /</code></h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">a = int(input("a: "))
+b = int(input("b: "))
+
+c = a + b   # penjumlahan
+d = a - b   # pengurangan
+e = a * b   # perkalian (* bukan x!)
+f = a / b   # pembagian biasa
+
+print(a, "+", b, "=", c)
+print(a, "-", b, "=", d)
+print(a, "*", b, "=", e)
+print(a, "/", b, "=", f)</code></pre>
+    </div>
+    <div class="col col-narrow">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Terminal — interaksi</span></div>
+        <pre>a: <span class="in">7</span>
+b: <span class="in">3</span>
+7 + 3 = 10
+7 - 3 = 4
+7 * 3 = 21
+7 / 3 = 2.3333333333333335</pre>
+      </div>
+      <div class="callout warn fragment fade-up" style="margin-top:14px;">
+        <span class="ico">✖️</span>
+        <span>Perkalian pakai <code class="mono">*</code> (asterisk), bukan huruf x — dan <code class="mono">/</code> selalu menghasilkan desimal!</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Demo live dengan 7 dan 3. Tunjukkan 7/3 = 2.333... panjang — itu float. Tanya kelas: kalau 6/3 berapa? (2.0, tetap float!)</aside>
+</section>
+
+<!-- ═══════════ 4 · ARITMATIKA KHUSUS ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · lanjutan</div>
+  <h2>Aritmatika khusus: <code class="mono">// % **</code></h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">g = a // b   # pembagian bulat
+h = a % b    # sisa bagi (modulus)
+i = a ** b   # pemangkatan
+
+print(a, "//", b, "=", g)
+print(a, "%", b, "=", h)
+print(a, "**", b, "=", i)</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output — a=7, b=3</span></div>
+        <pre>7 // 3 = 2
+7 % 3 = 1
+7 ** 3 = 343</pre>
+      </div>
+    </div>
+    <div class="col">
+      <ul>
+        <li class="fragment fade-up"><code class="mono">//</code> <b>floor division</b> — membulatkan <i>ke bawah</i>: <code class="mono">7 // 3 → 2</code></li>
+        <li class="fragment fade-up"><code class="mono">%</code> <b>modulus</b> — sisanya: <code class="mono">7 % 3 → 1</code>. Berguna untuk cek genap/ganjil!</li>
+        <li class="fragment fade-up"><code class="mono">**</code> <b>pemangkatan</b>: <code class="mono">7 ** 3 = 7×7×7 = 343</code></li>
+      </ul>
+      <div class="callout fragment fade-up">
+        <span class="ico">🧠</span>
+        <span>Analogi: 7 permen dibagi 3 anak → tiap anak <b>2</b> permen, sisa <b>1</b>. Itulah <code class="mono">//</code> dan <code class="mono">%</code>.</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Analogi permen sangat efektif untuk // dan %. Contoh nyata %: menentukan bilangan genap (n % 2 == 0), detik ke menit, giliran siklus.</aside>
+</section>
+
+<!-- ═══════════ 5 · TIPE HASIL OPERASI ═══════════ -->
+<section>
+  <div class="kicker">Topik 1 · penting!</div>
+  <h2>Tipe data hasil operasi</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">print(8 / 2, type(8 / 2))
+print(7 // 3, type(7 // 3))
+print(7.0 // 3, type(7.0 // 3))</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>4.0 &lt;class 'float'&gt;
+2 &lt;class 'int'&gt;
+2.0 &lt;class 'float'&gt;</pre>
+      </div>
+    </div>
+    <div class="col">
+      <ul>
+        <li class="fragment fade-up"><code class="mono">/</code> → <b>selalu float</b>, bahkan <code class="mono">8 / 2</code> = <code class="mono">4.0</code></li>
+        <li class="fragment fade-up"><code class="mono">//</code> → <b>int</b> jika kedua operand int…</li>
+        <li class="fragment fade-up">…tapi <b>float</b> jika salah satunya float: <code class="mono">7.0 // 3 → 2.0</code></li>
+      </ul>
+      <div class="callout warn fragment fade-up">
+        <span class="ico">⚠️</span>
+        <span>Cek tipe dengan <code class="mono">type()</code> — bekas Bab 5 masih terpakai!</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Poin yang sering keluar saat debugging: 8/2 bukan 2 melainkan 4.0. Hubungkan balik ke type() dari presentasi sebelumnya.</aside>
+</section>
+
+<!-- ═══════════ 6 · PERBANDINGAN ═══════════ -->
+<section>
+  <div class="kicker">Topik 2</div>
+  <h2>Perbandingan → selalu boolean</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">a = 3 == 3    # sama dengan?
+b = 4 &lt; 2     # kurang dari?
+c = 5 != 7    # tidak sama dengan?
+d = 9 &gt;= 10   # lebih besar/sama?
+
+print(a, b, c, d)
+
+e = 7 &lt; 7
+f = 7 &lt;= 7
+print(e, f)</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>True False True False
+False True</pre>
+      </div>
+    </div>
+    <div class="col">
+      <div class="chips" style="margin-top:0;">
+        <span class="chip">==</span><span class="chip o">!=</span><span class="chip">&gt;</span><span class="chip o">&lt;</span><span class="chip">&gt;=</span><span class="chip o">&lt;=</span>
+      </div>
+      <ul style="margin-top:14px;">
+        <li class="fragment fade-up">Perbandingan adalah <b>pertanyaan</b> — jawabannya <code class="mono">True</code>/<code class="mono">False</code></li>
+        <li class="fragment fade-up"><code class="mono">7 &lt; 7</code> → False, tapi <code class="mono">7 &lt;= 7</code> → True (<code class="mono">&lt;=</code> mengizinkan sama dengan)</li>
+        <li class="fragment fade-up">Hasil bool inilah bahan bakar <code class="mono">if</code> di bab berikutnya</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Minta kelas menebak output sebelum ditampilkan. Tekankan 7 < 7 vs 7 <= 7 — sumber kebingungan klasik.</aside>
+</section>
+
+<!-- ═══════════ 7 · = VS == ═══════════ -->
+<section>
+  <div class="kicker">Topik 2 · jangan tertukar!</div>
+  <h2><code class="mono">=</code> (simpan) vs <code class="mono">==</code> (tanya)</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>= · penugasan</h3>
+      <p style="font-family:'Fira Code',monospace;font-size:27px;">
+        nilai = 5<br>
+        <span style="color:var(--ink-soft);">→ menyimpan 5 ke variabel</span>
+      </p>
+    </div>
+    <div class="card o">
+      <h3>== · perbandingan</h3>
+      <p style="font-family:'Fira Code',monospace;font-size:27px;">
+        nilai == 5<span style="color:var(--ink-soft);"> → </span><span class="ok">True</span><br>
+        <span style="color:var(--ink-soft);">→ bertanya: apakah isinya 5?</span>
+      </p>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:6px;">
+    <div class="col">
+      <pre><code class="language-python">print(7 &lt; 7)    # False
+print(7 &lt;= 7)   # True</code></pre>
+    </div>
+    <div class="col">
+      <div class="callout warn" style="margin-top:14px;">
+        <span class="ico">⚠️</span>
+        <span><code class="mono">if x = 5:</code> → <b>SyntaxError</b>! Di dalam kondisi wajib <code class="mono">==</code></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Kesalahan pemula paling umum. Cara membaca: satu "=" adalah perintah, dua "==" adalah pertanyaan.</aside>
+</section>
+
+<!-- ═══════════ 8 · LOGIKA: AND ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · 1 dari 3</div>
+  <h2><code class="mono">and</code> — syarat ketat</h2>
+  <div class="cols">
+    <div class="col">
+      <table class="truth">
+        <tr><th class="r">A</th><th class="r">B</th><th class="r">A and B</th></tr>
+        <tr><td class="tv">True</td><td class="tv">True</td><td class="tv">True</td></tr>
+        <tr><td class="tv">True</td><td class="fv">False</td><td class="fv">False</td></tr>
+        <tr><td class="fv">False</td><td class="tv">True</td><td class="fv">False</td></tr>
+        <tr><td class="fv">False</td><td class="fv">False</td><td class="fv">False</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <ul>
+        <li class="fragment fade-up">True hanya jika <b>keduanya</b> True — semua syarat harus terpenuhi</li>
+      </ul>
+      <pre class="fragment fade-up"><code class="language-python">a = True and True
+b = True and False
+print(a, b, sep='__--__')</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>True__--__False</pre>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Ingatkan sep= dari Bab 5 muncul lagi di kode buku. AND = gerbang ketat: satu saja gagal, semuanya gagal.</aside>
+</section>
+
+<!-- ═══════════ 9 · LOGIKA: OR & NOT ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · 2–3 dari 3</div>
+  <h2><code class="mono">or</code> — syarat longgar · <code class="mono">not</code> — pembalik</h2>
+  <div class="cols">
+    <div class="col">
+      <table class="truth">
+        <tr><th class="o">A</th><th class="o">B</th><th class="o">A or B</th></tr>
+        <tr><td class="tv">True</td><td class="tv">True</td><td class="tv">True</td></tr>
+        <tr><td class="tv">True</td><td class="fv">False</td><td class="tv">True</td></tr>
+        <tr><td class="fv">False</td><td class="tv">True</td><td class="tv">True</td></tr>
+        <tr><td class="fv">False</td><td class="fv">False</td><td class="fv">False</td></tr>
+      </table>
+      <p class="fragment fade-up" style="text-align:center;color:var(--ink-soft);font-size:24px;">cukup <b>satu</b> True → hasil True</p>
+    </div>
+    <div class="col">
+      <table class="truth">
+        <tr><th class="r">A</th><th class="r">not A</th></tr>
+        <tr><td class="tv">True</td><td class="fv">False</td></tr>
+        <tr><td class="fv">False</td><td class="tv">True</td></tr>
+      </table>
+      <p class="fragment fade-up" style="text-align:center;color:var(--ink-soft);font-size:24px;">unary — hanya butuh satu operand</p>
+    </div>
+  </div>
+  <div class="callout fragment fade-up">
+    <span class="ico">💡</span>
+    <span><code class="mono">not True</code> → <code class="mono">False</code> · <code class="mono">not False</code> → <code class="mono">True</code> — seperti tombol negasi</span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Bandingkan dua tabel: OR longgar (cukup satu), AND ketat (harus semua). NOT hanya membalik. Minta contoh lain dari kelas.</aside>
+</section>
+
+<!-- ═══════════ 10 · LOGIKA DALAM PRAKTIK ═══════════ -->
+<section>
+  <div class="kicker">Topik 3 · studi kasus</div>
+  <h2>Menggabungkan perbandingan + logika</h2>
+  <div class="cols">
+    <div class="col">
+      <pre><code class="language-python">umur = 18
+punya_ktp = True
+
+boleh_voting = umur &gt;= 18 and punya_ktp
+print(boleh_voting)</code></pre>
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>True</pre>
+      </div>
+    </div>
+    <div class="col">
+      <ul>
+        <li class="fragment fade-up"><code class="mono">umur &gt;= 18</code> → <code class="mono">True</code></li>
+        <li class="fragment fade-up"><code class="mono">punya_ktp</code> → <code class="mono">True</code></li>
+        <li class="fragment fade-up"><code class="mono">True and True</code> → <code class="mono">True</code></li>
+      </ul>
+      <div class="callout fragment fade-up">
+        <span class="ico">🔮</span>
+        <span>Pola inilah isi dari <code class="mono">if umur &gt;= 18 and punya_ktp:</code> di bab percabangan</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Bedah langkah demi langkah di papan. Coba variasikan: umur 17 → False meski punya KTP (AND ketat). Ini jembatan langsung ke bab 7.</aside>
+</section>
+
+<!-- ═══════════ 11 · GABUNGAN: KONSEP ═══════════ -->
+<section>
+  <div class="kicker">Topik 4 · jalan pintas</div>
+  <h2>Operator gabungan: singkat &amp; rapi</h2>
+  <div class="xform">
+    <span class="box">a = a + 1</span>
+    <span class="arr">⟶</span>
+    <span class="box hot">a += 1</span>
+  </div>
+  <div class="cols" style="margin-top:10px;">
+    <div class="col">
+      <pre><code class="language-python">a = 0
+a += 1   # a = a + 1
+print(a)
+
+b = 2
+b -= 1   # b = b - 1
+print(b)</code></pre>
+    </div>
+    <div class="col">
+      <div class="terminal fragment fade-up">
+        <div class="t-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t-label">Output</span></div>
+        <pre>1
+1</pre>
+      </div>
+      <div class="callout fragment fade-up" style="margin-top:14px;">
+        <span class="ico">⚡</span>
+        <span>Variabel cukup ditulis <b>sekali</b> — lebih ringkas dan lebih sulit salah ketik</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Pola "operasi lalu simpan ke variabel yang sama" begitu umum sampai dibuatkan singkatan. a += 1 dibaca: "tambahkan 1 ke a".</aside>
+</section>
+
+<!-- ═══════════ 12 · GABUNGAN: DAFTAR LENGKAP ═══════════ -->
+<section>
+  <div class="kicker">Topik 4 · referensi</div>
+  <h2>7 operator gabungan</h2>
+  <table class="truth" style="font-size:26px;">
+    <tr><th class="r">Operator</th><th class="r">Contoh</th><th class="r">Setara dengan</th></tr>
+    <tr><td>a += b</td><td>a += 5</td><td>a = a + 5</td></tr>
+    <tr><td>a -= b</td><td>a -= 3</td><td>a = a - 3</td></tr>
+    <tr><td>a *= b</td><td>a *= 2</td><td>a = a * 2</td></tr>
+    <tr><td>a /= b</td><td>a /= 4</td><td>a = a / 4</td></tr>
+    <tr><td>a //= b</td><td>a //= 2</td><td>a = a // 2</td></tr>
+    <tr><td>a %= b</td><td>a %= 3</td><td>a = a % 3</td></tr>
+    <tr><td>a **= b</td><td>a **= 2</td><td>a = a ** 2</td></tr>
+  </table>
+  <div class="callout warn fragment fade-up">
+    <span class="ico">🔑</span>
+    <span>Semua bekerja dengan pola yang sama: <b>operasi dulu, simpan kembali ke variabel yang sama</b></span>
+  </div>
+  <aside class="notes">⏱ ±2 menit. Tidak perlu hafal semuanya sekarang — cukup pahami polanya, sisanya ikut logika aritmatika. Yang paling sering dipakai: += (penghitung/counter).</aside>
+</section>
+
+<!-- ═══════════ 13 · RINGKASAN ═══════════ -->
+<section>
+  <div class="kicker">Penutup</div>
+  <h2>Ringkasan Bab 6</h2>
+  <div class="cards">
+    <div class="card"><h3>Aritmatika</h3><p><code class="mono">+ − * / // % **</code> — dan <code class="mono">/</code> selalu menghasilkan float</p></div>
+    <div class="card o"><h3>Perbandingan</h3><p><code class="mono">== != &gt; &lt; &gt;= &lt;=</code> — pertanyaan, jawabannya boolean</p></div>
+    <div class="card o"><h3>Logika</h3><p><code class="mono">and</code> ketat · <code class="mono">or</code> longgar · <code class="mono">not</code> pembalik</p></div>
+    <div class="card"><h3>Gabungan</h3><p><code class="mono">+= -= *= /= //= %= **=</code> — operasi + penugasan sekaligus</p></div>
+  </div>
+  <div class="callout">
+    <span class="ico">🧭</span>
+    <span>Dua hal yang paling sering tertukar: <code class="mono">=</code> vs <code class="mono">==</code>, dan <code class="mono">/</code> vs <code class="mono">//</code></span>
+  </div>
+  <aside class="notes">⏱ ±1 menit. Kuis kilat: "type(10/2)?" → float. "7 % 2?" → 1. "= untuk apa? == untuk apa?". Tutup dengan callout dua jebakan klasik.</aside>
+</section>
+
+<!-- ═══════════ 14 · TUGAS ═══════════ -->
+<section>
+  <div class="kicker">Tugas</div>
+  <h2>Latihan mandiri</h2>
+  <div class="cards" style="grid-template-columns:1fr;">
+    <div class="card" style="display:flex;gap:18px;align-items:center;">
+      <span style="width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none;">1</span>
+      <span><b>Konversi suhu</b> — Celcius → Fahrenheit (input: suhu). Rumus: <code class="mono">F = 9/5 × C + 32</code></span>
+    </div>
+    <div class="card o" style="display:flex;gap:18px;align-items:center;">
+      <span style="width:54px;height:54px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none;">2</span>
+      <span><b>Luas sisi silinder</b> — input: jari-jari &amp; tinggi</span>
+    </div>
+    <div class="card" style="display:flex;gap:18px;align-items:center;">
+      <span style="width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none;">3</span>
+      <span><b>Volume bola</b> — input: jari-jari. Rumus: <code class="mono">V = 4/3 × π × r³</code> (coba dengan <code class="mono">**</code>!)</span>
+    </div>
+    <div class="card o" style="display:flex;gap:18px;align-items:center;">
+      <span style="width:54px;height:54px;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none;">4</span>
+      <span><b>Energi kinetik</b> — input: massa (m) &amp; kecepatan (v). Rumus: <code class="mono">E = ½ × m × v²</code></span>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="ico">🏁</span>
+    <span>Semua soal memakai pola yang sama: <code class="mono">input()</code> → konversi <code class="mono">int()/float()</code> → hitung dengan operator → <code class="mono">print()</code></span>
+  </div>
+  <aside class="notes">⏱ ±3 menit. Semua tugas hanya butuh materi hari ini + Bab 5. Soal 3 & 4 melatih ** dan prioritas operasi dengan tanda kurung. Kumpulkan pertemuan depan.</aside>
+</section>
+
+<!-- ═══════════ 15 · PENUTUP ═══════════ -->
+<section class="slide-center">
+  <div class="kicker">Bab 6 selesai 🎉</div>
+  <h1 style="font-size:84px;">Terima kasih! 🙌</h1>
+  <p class="sub">Ada pertanyaan? Mari diskusikan.</p>
+  <div class="chips" style="justify-content:center;margin-top:26px;">
+    <span class="chip">Selanjutnya →</span>
+    <span class="chip o">Percabangan if/else</span>
+    <span class="chip">Perulangan</span>
+    <span class="chip o">Fungsi</span>
+  </div>
+  <p class="credit">Bab 6 · Operator pada Python — Buku Pegangan Python</p>
+  <aside class="notes">⏱ ±1 menit. Roadmap: operator hari ini adalah isi dari setiap kondisi if dan setiap perhitungan loop. Ingatkan tugas 1–4 dikumpulkan.</aside>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,            // dioptimalkan untuk layar 720p
+    height: 720,
+    margin: 0.05,
+    minScale: 0.1,
+    maxScale: 1.5,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    progress: true,
+    plugins: [RevealHighlight, RevealNotes]
+  });
+
+  // Auto-fit: kecilkan font blok kode yang melebihi lebar kartu/slide-nya
+  function fitCode(root){
+    root.querySelectorAll('pre > code').forEach(function(code){
+      code.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(code).fontSize);
+      var guard = 0;
+      while (code.scrollWidth > code.clientWidth && size > 14 && guard++ < 60){
+        size -= 0.5;
+        code.style.fontSize = size + 'px';
+      }
+    });
+  }
+  function fitCurrent(){
+    var s = Reveal.getCurrentSlide();
+    if (s) fitCode(s);
+  }
+  Reveal.on('ready', fitCurrent);
+  Reveal.on('slidechanged', fitCurrent);
+  window.addEventListener('resize', fitCurrent);
+  if (/print-pdf/.test(window.location.search)) {
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal .slides > section').forEach(fitCode);
+    });
+  }
+</script>
+</body>
+</html>
